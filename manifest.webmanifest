@@ -1,15 +1,37 @@
 {
-  "name": "জয়ের সহজ ফ্রেঞ্চ ভাষা শিখা",
-  "short_name": "জয়ের ফ্রেঞ্চ",
-  "description": "বাংলা থেকে ফরাসি, ১২৫টি পাঠ, বেসিক থেকে মাস্টার",
-  "lang": "bn",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#1d43c4",
-  "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
-  ]
+ "name": "জয়ের সহজ ফ্রেঞ্চ ভাষা শিখা",
+ "short_name": "জয়ের ফ্রেঞ্চ",
+ "description": "বাংলা থেকে ফরাসি, ১২৫টি পাঠ, বেসিক থেকে মাস্টার",
+ "lang": "bn",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "logo.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ]
 }
