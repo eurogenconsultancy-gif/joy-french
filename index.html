@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>জয়ের সহজ ফ্রেঞ্চ ভাষা শিখা</title>
+<meta name="claude:search" content="A step-by-step French course for Bengali speakers: 125 vocabulary lessons in five levels from basic to master. Learners pick a daily study goal of 5, 10, 30 or 60 minutes, take a placement test that picks the best starting lesson, then study each lesson with a word list, spoken French audio, flashcards, a speaking check with the microphone, a quiz and a listening quiz. Wrong answers are collected and brought back for spaced review. Progress shows as a school-notebook grid of squares, with a daily timer ring and streak. Works like a language-learning app or phrasebook.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d43c4">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="জয়ের ফ্রেঞ্চ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;700&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: calm, encouraging, clear
+   IDEA a French school notebook (cahier) with blue squares and a red margin line
+   PICTURE today's ring and plan, then the progress map: 125 notebook squares inked deeper as mastery grows
+   COLOUR white paper, navy ink, notebook blue, margin red accent; night is navy paper
+   TYPE Anek Bangla display + Hind Siliguri text
+   LAYOUT laptop: title, today's panel (ring, plan, goal), map; phone: everything stacked in that order */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1330);--ink:light-dark(#151a38,#e8ecff);--soft:light-dark(#596182,#a7afd4);--line:light-dark(#cfdcf3,#27346a);--faint:light-dark(#eef3fd,#151d46);--panel:light-dark(#f4f7fe,#131a3f);--blue:light-dark(#1d43c4,#8aa5ff);--red:light-dark(#d32f2f,#ff7272);--ok:light-dark(#17804a,#62d69a);--bad:light-dark(#c42b2b,#ff7d7d);--on:light-dark(#ffffff,#0d1330);--l1:light-dark(#5f86e3,#6f8be0);--l2:light-dark(#3f6ad9,#8aa3f0);--l3:light-dark(#2a50c2,#a8bbf7);--l4:light-dark(#1c3b9c,#c5d3fb);--l5:light-dark(#12276b,#e3eaff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.fr,.big,.no,.stat b,.score,.rt b{font-family:"Anek Bangla","Hind Siliguri",system-ui,sans-serif}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{position:relative;border-bottom:1px solid var(--line)}
+.top::before{content:"";position:absolute;top:0;bottom:0;left:max(calc(5vw - 14px),5px);width:2px;background:var(--red);opacity:.75}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.08;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,34px);line-height:1.1;letter-spacing:-.01em;margin:0}
+h3{font-size:20px;margin:0 0 8px;line-height:1.25}
+.lead{color:var(--soft);margin:0;font-size:17px}
+.mt{color:var(--soft);font-size:14px}
+a{color:var(--blue)}
+.btn{font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:8px 18px;border-radius:10px;border:1.5px solid var(--blue);background:var(--blue);color:var(--on);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-align:left}
+.btn.ghost{background:transparent;color:var(--blue)}
+.btn.sm{padding:6px 12px;font-size:15px}
+.btn svg{width:18px;height:18px;flex:none}
+button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.today{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,15em);gap:18px 30px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:22px}
+.ring{width:128px;height:128px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.rt{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.15}
+.rt b{font-size:26px}
+.rt span{font-size:13px;color:var(--soft)}
+.facts{font-size:14px;color:var(--soft);margin-top:10px;text-align:center;line-height:1.5}
+.facts b{color:var(--ink)}
+.plan{display:grid;gap:8px}
+.pl{display:flex;gap:12px;align-items:center;text-align:left;font:inherit;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:54px;cursor:pointer;color:var(--ink)}
+.pl:hover{border-color:var(--blue)}
+.pl .ck{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:14px;font-weight:700;color:var(--soft)}
+.pl.dn .ck{background:var(--ok);border-color:var(--ok);color:var(--on)}
+.pl small{display:block;color:var(--soft);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chipb{font:inherit;font-size:15px;min-height:42px;padding:6px 14px;border-radius:21px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+.chipb[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.goal p{margin:8px 0 0}
+.map{display:grid;gap:12px;margin-top:26px}
+.mrow{display:grid;grid-template-columns:10em minmax(0,1fr);gap:14px;align-items:start}
+.mlab{font-weight:600;font-size:15px;line-height:1.3;padding-top:4px}
+.mlab small{display:block;color:var(--soft);font-weight:400;font-size:13px}
+.cells{display:flex;flex-wrap:wrap;gap:4px}
+.cell{width:36px;height:36px;border:1px solid var(--line);background:var(--bg);color:var(--soft);font:600 13px/1 "Hind Siliguri",sans-serif;border-radius:4px;cursor:pointer;padding:0;display:grid;place-items:center}
+.cell:hover{border-color:var(--c)}
+.cell.p{box-shadow:inset 0 -6px 0 var(--c)}
+.cell.d{background:var(--c);border-color:var(--c);color:var(--on)}
+.cell.cur{outline:2.5px solid var(--red);outline-offset:1px}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.rules{background:var(--panel);border-left:3px solid var(--red);border-radius:0 12px 12px 0;padding:16px 20px}
+.rules ol{margin:6px 0 0;padding-left:1.4em}
+.rules li{margin:5px 0}
+.tools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:14px}
+.srch label{display:block;font-weight:600;margin-bottom:6px}
+input[type=search]{font:inherit;font-size:16px;width:100%;min-height:46px;padding:8px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+#sr{margin-top:12px}
+.sri{display:grid;grid-template-columns:48px minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.lv{border-top:1px solid var(--line)}
+.lvh{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin-bottom:12px}
+.bar{height:8px;background:var(--faint);border-radius:4px;overflow:hidden;max-width:560px}
+.bar i{display:block;height:100%;background:var(--c)}
+.tip{background:var(--panel);border-left:3px solid var(--red);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0 18px;max-width:820px}
+.tip b{display:block;font-size:15px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:8px}
+.ls{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:58px;cursor:pointer}
+.ls:hover{border-color:var(--c)}
+.no{font-weight:700;font-size:20px;color:var(--c)}
+.tt{display:block;font-weight:600;line-height:1.3}
+.st{font-size:15px;color:var(--red);white-space:nowrap;letter-spacing:1px}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:16px}
+.chip{background:var(--c,var(--blue));color:var(--on);border-radius:20px;padding:3px 12px;font-size:14px;font-weight:600;white-space:nowrap}
+.tabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--line);margin:18px 0 8px}
+.tab{font:inherit;font-weight:600;background:none;border:0;border-bottom:3px solid transparent;padding:10px 12px;min-height:46px;color:var(--soft);cursor:pointer;margin-bottom:-1px}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red)}
+.order{font-size:14px;color:var(--soft);margin:0 0 18px}
+label.sw{display:inline-flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+label.sw input{width:20px;height:20px;accent-color:var(--red)}
+.words{border-top:1px solid var(--line)}
+.wd{display:grid;grid-template-columns:48px minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:center;padding:10px 6px;border-bottom:1px solid var(--line)}
+.wd.on{background:var(--faint)}
+.spk{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--blue);cursor:pointer;display:grid;place-items:center;padding:0;flex:none}
+.spk:hover{border-color:var(--blue)}
+.spk svg{width:20px;height:20px}
+.spk.big{width:72px;height:72px}
+.spk.big svg{width:32px;height:32px}
+.fr{font-size:22px;font-weight:700;color:var(--blue);line-height:1.25}
+.pr{font-size:14px;color:var(--soft)}
+.bn{font-size:17px}
+.vnote{font-size:14px;color:var(--soft);max-width:560px}
+.card{position:relative;border:1px solid var(--line);border-radius:14px;min-height:290px;display:grid;place-items:center;text-align:center;padding:28px 24px 28px 44px;background:var(--bg);max-width:760px;margin:0 auto}
+.card[data-flip]{cursor:pointer}
+.card::before{content:"";position:absolute;top:0;bottom:0;left:26px;width:2px;background:var(--red);opacity:.6}
+.big{font-size:clamp(26px,5vw,40px);line-height:1.15;font-weight:700}
+.ans{margin-top:16px;min-height:3.6em}
+.fnav{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:14px}
+.mic{width:78px;height:78px;border-radius:50%;border:0;background:var(--red);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+.mic svg{width:34px;height:34px}
+.mic.on{background:var(--ink);color:var(--bg)}
+.sprow{display:flex;gap:18px;align-items:center;justify-content:center;margin-top:18px;flex-wrap:wrap}
+#spres{min-height:5em;margin-top:14px}
+.qbox{max-width:780px}
+.qprog{height:6px;background:var(--faint);border-radius:3px;margin-bottom:14px;overflow:hidden}
+.qprog i{display:block;height:100%;background:var(--red)}
+.qask{font-size:15px;color:var(--soft)}
+.qword{font-size:clamp(26px,5vw,38px);font-weight:700;font-family:"Anek Bangla",sans-serif;margin:6px 0 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;line-height:1.2}
+.qword .fr{font-size:inherit}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{font:inherit;font-size:17px;text-align:left;min-height:58px;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt:disabled{cursor:default;opacity:1}
+.opt.fro{font-family:"Anek Bangla",sans-serif;font-weight:700;color:var(--blue);font-size:19px}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.good{color:var(--ok);font-weight:600;margin:14px 0 0}
+.badt{color:var(--bad);font-weight:600;margin:14px 0 0}
+.tally{display:flex;gap:16px;font-size:15px;margin-top:6px}
+.tally .g{color:var(--ok);font-weight:600}
+.tally .b{color:var(--bad);font-weight:600}
+.res{text-align:center;padding:20px 0}
+.score{font-size:64px;font-weight:700;line-height:1}
+.stars{font-size:34px;color:var(--red);letter-spacing:6px}
+.wrongs{text-align:left;max-width:560px;margin:16px auto 0;border-top:1px solid var(--line)}
+.wrongs div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
+.tc{text-align:center;margin-top:20px}
+.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+.foot{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+.foot p{max-width:820px;margin:0 0 8px}
+@media(prefers-reduced-motion:no-preference){.cell.d{animation:ink .45s ease-out both}@keyframes ink{from{transform:scale(.55);opacity:.3}}}
+@media(max-width:900px){.today{grid-template-columns:auto minmax(0,1fr)}.today .goal{grid-column:1/-1}.cols2{grid-template-columns:1fr}}
+@media(max-width:600px){.today{grid-template-columns:1fr;justify-items:stretch}.ringbox{justify-self:center}.mrow{grid-template-columns:1fr;gap:6px}.cell{width:32px;height:32px;font-size:12px}.wd,.sri{grid-template-columns:48px minmax(0,1fr)}.wd .bn,.sri .bn,.sri .btn{grid-column:2}.sri .btn{justify-self:start}.opts{grid-template-columns:1fr}.card{padding-left:40px}}
+</style>
+</head>
+<body>
+<main id="app"><p class="band">পাঠ লোড হচ্ছে…</p></main>
+<footer class="band foot"><div class="wrap">
+<p>পাঠের বিষয়গুলো LingoHut-এর বাংলা থেকে ফরাসি কোর্সের ১২৫টি পাঠ অনুসারে, তবে দ্রুত শেখার জন্য বেসিক থেকে মাস্টার পর্যন্ত ৫টি লেভেলে নতুন করে সাজানো। শব্দ, অনুবাদ ও উচ্চারণ এই অ্যাপের জন্য আলাদাভাবে লেখা। প্রতিটি পাঠে LingoHut-এর মূল পাঠের লিঙ্ক আছে।</p>
+<p>প্রতিটি শব্দ ও বাক্যের উচ্চারণ আগে থেকে রেকর্ড করা, ফ্রান্সের ফরাসি নিউরাল ভয়েস Denise (Microsoft) দিয়ে। বাংলা হরফে লেখা উচ্চারণ আনুমানিক, তাই শুনে শুনে বলুন। ফোনে ব্রাউজারের মেনু থেকে "Add to Home screen" চাপলে এটি হোম স্ক্রিনে অ্যাপের মতো থাকবে।</p>
+<p id="sync">আপনার অগ্রগতি এই ব্রাউজারে সেভ থাকে।</p>
+<div id="inst"></div>
+</div></footer>
+<script>window.L=[]</script>
+<script src="l1.js"></script>
+<script src="l2.js"></script>
+<script src="l3.js"></script>
+<script src="l4.js"></script>
+<script src="l5.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const DG='০১২৩৪৫৬৭৮৯',bd=s=>String(s).replace(/\d/g,d=>DG[d]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const PLAY='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
+const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>';
+const LES=(window.L||[]).map((x,i)=>({n:i+1,t:x[0],w:x[1].trim().split('\n').map((r,j)=>{const p=r.split('|');return{k:(i+1)+'-'+j,bn:(p[0]||'').trim(),fr:(p[1]||'').trim(),pr:(p[2]||'').trim()}})}));
+const KMAP={};LES.forEach(l=>l.w.forEach(x=>{KMAP[x.k]=x}));
+const EX={8:790226,9:790278,30:791328,34:791528,40:791828};
+const url=n=>'https://www.lingohut.com/bn/v'+(EX[n]||789877+50*(n-1));
+const LV=[
+{name:'বেসিক',sub:'একদম শুরু: শুভেচ্ছা, সংখ্যা, দিন, রং, পরিবার',ids:[1,2,8,9,6,7,17,34,116,118,5,113],tip:'ফরাসিতে প্রতিটি বিশেষ্য পুংলিঙ্গ বা স্ত্রীলিঙ্গ। le = পুংলিঙ্গ, la = স্ত্রীলিঙ্গ, স্বরবর্ণের আগে l\' আর বহুবচনে les। নতুন শব্দ সবসময় le বা la সহ মুখস্থ করুন।'},
+{name:'প্রাথমিক',sub:'দৈনন্দিন জীবন: সময়, খাবার, শরীর, বাড়ি',ids:[10,11,12,13,82,83,84,52,70,61,63,85,38,45,14,15,117,114,47,29],tip:'শব্দের শেষের s, t, d, x সাধারণত উচ্চারিত হয় না: petit = প্তি, les livres = লে লিভ্র। বহুবচনের s লেখা হয়, কিন্তু বলা হয় না।'},
+{name:'মধ্যম',sub:'শহর, বাজার, পথঘাট, প্রকৃতি ও আত্মীয়স্বজন',ids:[3,4,21,30,32,35,36,16,48,51,59,60,62,64,66,67,69,77,78,79,80,53,54,56],tip:'vous মানে "আপনি" (আবার "তোমরা"), আর tu মানে "তুমি"। অচেনা মানুষ, দোকান আর অফিসে সবসময় vous বলুন।'},
+{name:'উচ্চ-মধ্যম',sub:'ভ্রমণ, রেস্তোরাঁ, ডাক্তার ও বাক্য গঠন',ids:[115,123,124,125,71,72,73,74,75,76,55,57,58,81,86,88,89,90,91,92,93,94,95,96,97,98,99,100,120,121,122,119,37],tip:'না-বোধক বাক্যে ক্রিয়াকে ne … pas দিয়ে ঘিরে দিন: Je comprends → Je ne comprends pas। প্রশ্ন করতে বাক্যের শেষে স্বর ওপরে তুলুন, অথবা শুরুতে Est-ce que বসান।'},
+{name:'মাস্টার',sub:'কাজ, প্রযুক্তি, বিজ্ঞান ও বিশেষ শব্দভান্ডার',ids:[39,40,42,43,44,46,49,50,65,68,18,19,20,22,23,24,25,26,27,28,31,33,41,87,101,102,103,104,105,106,107,108,109,110,111,112],tip:'বিশেষণ সাধারণত বিশেষ্যের পরে বসে: une voiture rouge (একটা লাল গাড়ি)। তবে beau, grand, petit, bon, nouveau, vieux আগে বসে: un petit chat (একটা ছোট বিড়াল)।'}
+];
+const ORDER=[];LV.forEach((l,li)=>l.ids.forEach(n=>ORDER.push({n,li})));
+const stepOf={};ORDER.forEach((o,i)=>{stepOf[o.n]=i+1});
+const TOTAL=ORDER.length;
+const GOALS=[5,10,30,60],PER={5:.5,10:1,30:3,60:5};
+const IV={2:1,3:3,4:7,5:14};
+const dn=(d=new Date())=>Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5);
+
+const KEY='fr-bn-cahier-v1';
+let P={done:{},last:0};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.done&&typeof s.done==='object')P=s}catch(e){}
+P.done=P.done||{};P.srs=P.srs||{};P.hist=P.hist||{};P.dday=P.dday||{};
+for(const k of ['last','goal','start','placed','right','wrong','sr','sw'])P[k]=+P[k]||0;
+const stars=n=>+P.done[n]||0,complete=n=>stars(n)>=2;
+const todaySec=()=>+P.hist[dn()]||0;
+let ref=null,lastPushed='',pushing=Promise.resolve(),pt=0;
+function push(){clearTimeout(pt);if(!ref)return;const body=JSON.stringify(P);if(body===lastPushed)return;lastPushed=body;const data=JSON.parse(body);pushing=pushing.then(()=>ref.set(data)).catch(()=>{})}
+function save(now){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}if(!ref)return;clearTimeout(pt);if(now)push();else pt=setTimeout(push,15000)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')save(true)});
+
+function nextStep(){const from=Math.max(0,(P.start||1)-1);let i=ORDER.findIndex((o,j)=>j>=from&&!complete(o.n));if(i<0)i=ORDER.findIndex(o=>!complete(o.n));return i<0?0:i+1}
+function dueList(){const t=dn();return Object.keys(P.srs).filter(k=>KMAP[k]&&(+P.srs[k].d||0)<=t)}
+function streak(){if(!P.goal)return 0;const need=P.goal*60;let d=dn(),c=0;if((+P.hist[d]||0)<need)d--;while((+P.hist[d]||0)>=need){c++;d--}return c}
+function markWrong(x){if(!x||!x.k)return;P.srs[x.k]={b:1,d:dn()}}
+function markRight(x){if(!x||!x.k||!P.srs[x.k])return;const b=(+P.srs[x.k].b||1)+1;if(b>5)delete P.srs[x.k];else P.srs[x.k]={b,d:dn()+IV[b]}}
+
+/* sound: recorded neural French voice (audio/N.json, one clip per phrase); device voice only if a clip cannot play */
+const syn=window.speechSynthesis||null;let voice=null,slow=false,playTok=0,spTok=0;
+const FRK={};LES.forEach(l=>l.w.forEach((x,j)=>{if(!FRK[x.fr])FRK[x.fr]=[l.n,j]}));
+const AUD={},AUP={},AU=new Audio();AU.preload='auto';
+function loadAud(n){if(AUD[n])return Promise.resolve(AUD[n]);if(!AUP[n])AUP[n]=fetch('audio/'+n+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{AUD[n]=a;return a}).catch(()=>{delete AUP[n];return null});return AUP[n]}
+function pickV(){if(syn){let vs=[];try{vs=syn.getVoices()}catch(e){}voice=vs.find(v=>/^fr[-_]FR/i.test(v.lang))||vs.find(v=>/^fr/i.test(v.lang))||null}const vn=$('#vnote');if(vn)vn.textContent='উচ্চারণ: ফ্রান্সের ফরাসি নিউরাল ভয়েস (Denise)। "ধীরে বলুন" চালু করলে একটু আস্তে শোনাবে।'}
+if(syn){pickV();if(syn.addEventListener)syn.addEventListener('voiceschanged',pickV)}
+const clean=t=>t.replace(/\(.*?\)/g,' ').replace(/…|_+/g,' ').replace(/\s\/\s/g,', ').trim();
+function devSpeak(c,end){if(!syn){if(end)end();return}try{syn.cancel();const u=new SpeechSynthesisUtterance(c);u.lang='fr-FR';if(voice)u.voice=voice;u.rate=slow?.6:.9;if(end){u.onend=end;u.onerror=end}syn.speak(u)}catch(e){if(end)end()}}
+function playClip(b64,my,c,end){
+  if(my!==spTok)return;if(!b64){devSpeak(c,end);return}
+  let done=false;const fin=()=>{if(done)return;done=true;AU.onended=AU.onerror=null;if(my===spTok&&end)end()};
+  AU.onended=fin;AU.onerror=()=>{if(done)return;done=true;AU.onended=AU.onerror=null;if(my===spTok)devSpeak(c,end)};
+  AU.src='data:audio/mpeg;base64,'+b64;AU.playbackRate=slow?.75:1;if('preservesPitch' in AU)AU.preservesPitch=true;
+  const p=AU.play();if(p&&p.catch)p.catch(()=>{if(done)return;done=true;if(my===spTok)devSpeak(c,end)});
+}
+function speak(t,end){
+  const c=clean(t),my=++spTok;try{AU.pause()}catch(e){}if(syn)try{syn.cancel()}catch(e){}
+  const key=FRK[t];if(!key){devSpeak(c,end);return}
+  const [n,j]=key;if(AUD[n]){playClip(AUD[n][j],my,c,end);return}
+  loadAud(n).then(a=>playClip(a&&a[j],my,c,end));
+}
+function stopPlay(){playTok++;spTok++;$$('.wd.on').forEach(e=>e.classList.remove('on'));try{AU.pause()}catch(e){}if(syn)try{syn.cancel()}catch(e){}}
+
+/* French numbers, so spoken digits can be checked */
+const U=['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf'],TN={2:'vingt',3:'trente',4:'quarante',5:'cinquante',6:'soixante'};
+function frNum(n){if(n<20)return U[n];if(n<70){const t=TN[Math.floor(n/10)],u=n%10;return u?t+(u===1?' et un':'-'+U[u]):t}if(n<80)return 'soixante'+(n===71?' et onze':'-'+U[n-60]);if(n<100)return 'quatre-vingt'+(n===80?'s':'-'+U[n-80]);if(n<1000){const h=Math.floor(n/100),r=n%100;return (h===1?'cent':U[h]+' cent'+(r?'':'s'))+(r?' '+frNum(r):'')}if(n<1e6){const th=Math.floor(n/1000),r=n%1000;return (th===1?'mille':frNum(th)+' mille')+(r?' '+frNum(r):'')}return n===1e6?'un million':String(n)}
+const nz=s=>s.replace(/\d+/g,m=>+m<=1e6?frNum(+m):m).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/œ/g,'oe').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+function similar(heard,target){const h=nz(heard);let best=0;for(const t of clean(target).split(/[\/,]/).map(nz).filter(Boolean).concat([nz(clean(target))])){const s=1-lev(h,t)/Math.max(h.length,t.length,1);if(s>best)best=s;if(h.includes(t)&&t.length>2)best=1}return best}
+
+let view='home',tab='learn',curLes=null,curStep=0,F=null,Q=null,S=null,DI=null;
+const app=$('#app');
+const starStr=st=>'★'.repeat(st)+'☆'.repeat(3-st);
+
+function home(){
+  view='home';curLes=null;
+  const doneL=LES.filter(l=>complete(l.n)),words=doneL.reduce((a,l)=>a+l.w.length,0);
+  const ns=nextStep(),nx=ns?ORDER[ns-1]:null;
+  const tot=P.right+P.wrong,acc=tot?Math.round(P.right/tot*100):0;
+  app.innerHTML=`<header class="band top"><div class="wrap">
+  <h1>জয়ের সহজ ফ্রেঞ্চ ভাষা শিখা</h1>
+  <p class="lead">বাংলা থেকে ফরাসি · ${bd(TOTAL)}টি পাঠ · বেসিক থেকে মাস্টার, ধাপে ধাপে</p>
+  <div class="today" id="today">${todayHTML(ns,nx)}</div>
+  <div class="map" role="group" aria-label="অগ্রগতির মানচিত্র">${LV.map((l,li)=>{const d=l.ids.filter(complete).length;return `<div class="mrow" style="--c:var(--l${li+1})"><div class="mlab">লেভেল ${bd(li+1)} · ${esc(l.name)}<small>${bd(d)}/${bd(l.ids.length)} পাঠ শেষ</small></div><div class="cells">${l.ids.map(n=>{const s=stepOf[n];return `<button class="cell${complete(n)?' d':stars(n)?' p':''}${nx&&nx.n===n?' cur':''}" data-go="${s}" title="${esc(LES[n-1].t)}" aria-label="ধাপ ${bd(s)}: ${esc(LES[n-1].t)}${complete(n)?', শেষ':''}">${bd(s)}</button>`}).join('')}</div></div>`}).join('')}</div>
+  <p class="mt" style="margin:14px 0 0">মোট ${bd(doneL.length)}/${bd(TOTAL)} পাঠ শেষ · ${bd(words)}টি শব্দ ও বাক্য শেখা · কুইজে সঠিক ${bd(P.right)}, ভুল ${bd(P.wrong)}${tot?' · নির্ভুলতা '+bd(acc)+'%':''}</p>
+  </div></header>
+  <section class="band"><div class="wrap cols2">
+  <div class="rules"><h3>সবচেয়ে দ্রুত শেখার উপায়</h3><ol>
+  <li>প্রতিদিন পড়ুন, অল্প হলেও। এক দিনে অনেক পড়ার চেয়ে রোজ ১০ মিনিট বেশি কাজ করে।</li>
+  <li>শুরুতে আগের ভুলগুলো ঝালিয়ে নিন। ভুল শব্দ অ্যাপ নিজেই ১, ৩, ৭ আর ১৪ দিন পরপর ফিরিয়ে আনবে।</li>
+  <li>প্রতিটি পাঠ এই ক্রমে করুন: শিখুন, ফ্ল্যাশকার্ড, বলে দেখুন, কুইজ, শুনে চিনুন।</li>
+  <li>প্রতিটি শব্দ শুনে জোরে বলুন। শোনা আর বলা একসাথে করলে মনে থাকে অনেক বেশি।</li>
+  <li>কুইজে ৭০% না পেলে পরের ধাপে যাবেন না।</li>
+  <li>লেভেলগুলো সাজানো হয়েছে সবচেয়ে কাজের শব্দ আগে রেখে, তাই ক্রম মেনে এগোলেই সবচেয়ে দ্রুত কথা বলতে পারবেন।</li></ol></div>
+  <div><div class="srch"><label for="q">যেকোনো শব্দ খুঁজুন (বাংলা বা ফরাসি)</label><input id="q" type="search" placeholder="যেমন: ধন্যবাদ, merci, ট্রেন" autocomplete="off"></div><div id="sr"></div>
+  <div class="tools" style="margin-top:16px"><button class="btn ghost" data-review>মিশ্র অনুশীলন: ১৫টি প্রশ্ন</button><button class="btn ghost" data-place>লেভেল যাচাই পরীক্ষা</button></div></div>
+  </div></section>
+  ${LV.map((l,li)=>{const d=l.ids.filter(complete).length;return `<section class="band lv" id="level-${li+1}" style="--c:var(--l${li+1})"><div class="wrap">
+  <div class="lvh"><h2>লেভেল ${bd(li+1)} · ${esc(l.name)}</h2><span class="mt">${esc(l.sub)}</span></div>
+  <div class="bar"><i style="width:${Math.round(d/l.ids.length*100)}%"></i></div><p class="mt" style="margin:6px 0 0">${bd(d)}/${bd(l.ids.length)} পাঠ শেষ · ধাপ ${bd(stepOf[l.ids[0]])} থেকে ${bd(stepOf[l.ids[l.ids.length-1]])}</p>
+  <div class="tip"><b>ব্যাকরণ টিপ</b>${esc(l.tip)}</div>
+  <div class="list">${l.ids.map(n=>{const s=stepOf[n],le=LES[n-1],st=stars(n);return `<button class="ls" data-go="${s}"><span class="no">${bd(s)}</span><span><span class="tt">${esc(le.t)}</span><span class="mt">${bd(le.w.length)}টি শব্দ ও বাক্য</span></span><span class="st" aria-label="${bd(st)} তারা">${st?starStr(st):''}</span></button>`}).join('')}</div>
+  </div></section>`}).join('')}`;
+}
+
+function todayHTML(ns,nx){
+  const goalChips=`<div class="chips" role="group" aria-label="প্রতিদিনের লক্ষ্য">${GOALS.map(g=>`<button class="chipb" data-goal="${g}" aria-pressed="${P.goal===g}">${bd(g)} মিনিট</button>`).join('')}</div>`;
+  if(!P.goal)return `<div class="goal" style="grid-column:1/-1"><h3>শুরু করার আগে: প্রতিদিন কতক্ষণ পড়বেন?</h3>${goalChips}<p class="mt">যেকোনো সময় বদলাতে পারবেন। প্রতিদিন যতটুকু সময় দেবেন, সেই অনুযায়ী অ্যাপ আপনার দৈনিক পড়া ঠিক করে দেবে।</p></div>`;
+  if(!P.placed)return `<div class="goal" style="grid-column:1/-1"><h3>কোথা থেকে শুরু করবেন?</h3><div class="tools"><button class="btn" data-place>লেভেল যাচাই পরীক্ষা দিন (১৫টি প্রশ্ন, ৩ মিনিট)</button><button class="btn ghost" data-fresh>আমি একদম নতুন: ধাপ ১ থেকে শুরু</button></div><p class="mt">একটু ফরাসি জানলে পরীক্ষাটা দিন: যা জানেন তা বাদ দিয়ে ঠিক জায়গা থেকে শুরু করলে সবচেয়ে দ্রুত শিখবেন।</p></div>`;
+  const sec=todaySec(),need=P.goal*60,pct=Math.min(1,sec/need),C=2*Math.PI*52;
+  const due=dueList().length,stk=streak();
+  const per=PER[P.goal],k=Math.max(1,Math.floor(per)),t=dn();
+  const doneToday=Object.keys(P.dday).filter(n=>+P.dday[n]===t).length;
+  const items=[];
+  if(due)items.push(`<button class="pl" data-miss><span class="ck">১</span><span>আগের ভুলগুলো ঝালিয়ে নিন<small>${bd(due)}টি শব্দ আজ আবার দেখার সময় হয়েছে</small></span></button>`);
+  const steps=[];if(ns){for(let i=ns-1;i<ORDER.length&&steps.length<k;i++)if(!complete(ORDER[i].n))steps.push(i+1)}
+  steps.forEach((s,j)=>{const done=j<doneToday;items.push(`<button class="pl${done?' dn':''}" data-go="${s}"><span class="ck">${done?'✓':bd(items.length+1)}</span><span>নতুন পাঠ · ধাপ ${bd(s)}: ${esc(LES[ORDER[s-1].n-1].t)}<small>শিখুন → ফ্ল্যাশকার্ড → বলে দেখুন → কুইজ${P.goal===5&&j===0?' · ৫ মিনিটে: আজ অর্ধেক শব্দ, কাল বাকিটা আর কুইজ':''}</small></span></button>`)});
+  if(doneToday)LES.forEach(l=>{if(+P.dday[l.n]===t&&!steps.includes(stepOf[l.n]))items.push(`<button class="pl dn" data-go="${stepOf[l.n]}"><span class="ck">✓</span><span>আজ শেষ করেছেন · ধাপ ${bd(stepOf[l.n])}: ${esc(l.t)}</span></button>`)});
+  if(!ns)items.push(`<button class="pl" data-review><span class="ck">★</span><span>পুরো কোর্স শেষ! এখন মিশ্র অনুশীলন করুন</span></button>`);
+  const remain=ORDER.filter(o=>!complete(o.n)).length,days=Math.ceil(remain/per);
+  return `<div class="ringbox"><div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="60" cy="60" r="52" fill="none" stroke="${pct>=1?'var(--ok)':'var(--red)'}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}"/></svg><div class="rt"><b id="tmin">${bd(Math.floor(sec/60))}/${bd(P.goal)}</b><span>আজকের মিনিট</span></div></div>
+  <div class="facts">${pct>=1?'<b>আজকের লক্ষ্য পূরণ!</b><br>':''}টানা <b>${bd(stk)}</b> দিন</div></div>
+  <div><h3>আজকের পড়া</h3><div class="plan">${items.join('')}</div></div>
+  <div class="goal"><h3>প্রতিদিনের লক্ষ্য</h3>${goalChips}<p class="mt">${remain?`এই গতিতে (দিনে ${per<1?'অর্ধেক':bd(per)+'টি'} পাঠ) বাকি ${bd(remain)}টি পাঠ প্রায় ${bd(days)} দিনে${days>45?' (প্রায় '+bd(Math.round(days/30))+' মাসে)':''} শেষ হবে।`:'সব পাঠ শেষ, অভিনন্দন!'}</p><p class="mt">পাঠ বা কুইজে থাকার সময়টুকু নিজে থেকেই গোনা হয়।</p></div>`;
+}
+
+function lesson(s){
+  const o=ORDER[s-1];if(!o){home();return}
+  view='lesson';curStep=s;curLes=LES[o.n-1];const l=LV[o.li],le=curLes,st=stars(le.n);
+  if(P.last!==s){P.last=s;save()}
+  loadAud(le.n);
+  app.innerHTML=`<section class="band" style="--c:var(--l${o.li+1})"><div class="wrap">
+  <div class="crumbs"><button class="btn ghost sm" data-home>← সব পাঠ</button><span class="chip">লেভেল ${bd(o.li+1)} · ${esc(l.name)}</span><span class="mt">ধাপ ${bd(s)} / ${bd(TOTAL)}</span></div>
+  <h1>${esc(le.t)}</h1>
+  <p class="mt" style="margin:0">${bd(le.w.length)}টি শব্দ ও বাক্য${st?' · সেরা ফল '+starStr(st):''} · <a href="${url(le.n)}" target="_blank" rel="noopener">LingoHut-এ মূল পাঠ ${bd(le.n)} ↗</a></p>
+  <div class="tabs" role="tablist">${[['learn','১. শিখুন'],['flash','২. ফ্ল্যাশকার্ড'],['speak','৩. বলে দেখুন'],['quiz','৪. কুইজ'],['listen','৫. শুনে চিনুন']].map(([k,t])=>`<button class="tab" role="tab" data-tab="${k}" aria-selected="${k===tab}">${t}</button>`).join('')}</div>
+  <p class="order">দ্রুত শেখার জন্য ১ থেকে ৫ ক্রমে এগোন। কুইজে ৭০% পেলে পাঠটি শেষ হবে।</p>
+  <div id="pane"></div>
+  <div class="pager">${s>1?`<button class="btn ghost" data-go="${s-1}">← ধাপ ${bd(s-1)}</button>`:'<span></span>'}${s<TOTAL?`<button class="btn" data-go="${s+1}">ধাপ ${bd(s+1)} →</button>`:''}</div>
+  </div></section>`;
+  drawTab();
+}
+
+function shell(title,sub){app.innerHTML=`<section class="band"><div class="wrap"><div class="crumbs"><button class="btn ghost sm" data-home>← সব পাঠ</button></div><h1>${title}</h1><p class="mt">${sub}</p><div id="pane" style="margin-top:18px"></div></div></section>`}
+function review(){
+  view='review';const pool=[];LES.forEach(l=>{if(complete(l.n))pool.push(...l.w)});
+  const src=pool.length>=8?pool:LV[0].ids.flatMap(n=>LES[n-1].w);
+  curLes={n:0,t:'মিশ্র অনুশীলন',w:src};
+  shell('মিশ্র অনুশীলন',pool.length>=8?'আপনার শেষ করা পাঠগুলো থেকে এলোমেলো ১৫টি প্রশ্ন: পড়ে আর শুনে।':'এখনো কোনো পাঠ শেষ হয়নি, তাই বেসিক লেভেল থেকে প্রশ্ন আসছে।');
+  startQuiz('mix',src,15);
+}
+function mistakes(){
+  view='miss';let keys=dueList();const all=Object.keys(P.srs).filter(k=>KMAP[k]);if(!keys.length)keys=all;
+  const items=keys.map(k=>KMAP[k]);
+  shell('ভুলগুলো ঝালাই',items.length?`${bd(items.length)}টি শব্দ। সঠিক বললে শব্দটি পরে আবার আসবে (১, ৩, ৭, ১৪ দিন পর); চারবার টানা সঠিক হলে তালিকা থেকে বাদ যাবে।`:'');
+  if(!items.length){$('#pane').innerHTML='<p>এখন কোনো ভুল জমা নেই। দারুণ! কুইজে কোনো শব্দ ভুল হলে সেটা এখানে চলে আসবে।</p><button class="btn" data-home>সব পাঠ</button>';return}
+  const pool=[];new Set(items.map(x=>+x.k.split('-')[0])).forEach(n=>pool.push(...LES[n-1].w));
+  curLes={n:0,t:'ভুলগুলো ঝালাই',w:items};
+  startQuiz('miss',items,20,pool);
+}
+function placement(){
+  view='place';curLes={n:0,t:'লেভেল যাচাই',w:[]};
+  const items=[];LV.forEach((l,li)=>{shuffle(l.ids.slice()).slice(0,3).forEach(n=>{const w=LES[n-1].w;items.push(Object.assign({},pick(w),{_lv:li,_pool:w}))})});
+  shell('লেভেল যাচাই পরীক্ষা','প্রতিটি লেভেল থেকে ৩টি করে মোট ১৫টি প্রশ্ন, সহজ থেকে কঠিন। না জানলে আন্দাজে না দিয়ে "জানি না" চাপুন।');
+  Q={mode:'place',pool:[],items,i:0,score:0,ans:false,lvOk:[0,0,0,0,0],wrong:[]};drawQuiz();
+}
+
+function drawTab(){
+  stopPlay();stopDict();$$('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));
+  const pane=$('#pane'),w=curLes.w;
+  if(tab==='learn'){
+    pane.innerHTML=`<div class="tools"><button class="btn" data-playall>${PLAY} সব শুনুন</button><label class="sw"><input type="checkbox" id="slow"${slow?' checked':''}> ধীরে বলুন</label><span id="vnote" class="vnote"></span></div>
+    <div class="words">${w.map((x,i)=>`<div class="wd" data-i="${i}"><button class="spk" data-say="${i}" aria-label="শুনুন: ${esc(x.fr)}">${ICON}</button><div><div class="fr" lang="fr">${esc(x.fr)}</div><div class="pr">${esc(x.pr)}</div></div><div class="bn">${esc(x.bn)}</div></div>`).join('')}</div>
+    <p class="tc"><button class="btn" data-tab="flash">পরের ধাপ: ফ্ল্যাশকার্ড →</button></p>`;
+    pickV();
+  }else if(tab==='flash'){F={i:0,show:false,rev:false,order:w.map((_,i)=>i)};drawFlash()}
+  else if(tab==='speak'){S={i:0,order:shuffle(w.map((_,i)=>i)),heard:'',partial:'',listening:false,res:null,ok:0,bad:0,err:''};drawSpeak()}
+  else startQuiz(tab,w,10);
+}
+
+function drawFlash(){
+  const w=curLes.w,x=w[F.order[F.i]];
+  const frH=`<div class="big fr" lang="fr">${esc(x.fr)}</div><div class="pr">${esc(x.pr)}</div>`,bnH=`<div class="big">${esc(x.bn)}</div>`;
+  const last=F.i===w.length-1;
+  $('#pane').innerHTML=`<div class="card" data-flip role="button" tabindex="0" aria-label="উত্তর দেখতে চাপুন"><div>${F.rev?frH:bnH}<div class="ans">${F.show?(F.rev?bnH:frH):'<span class="mt">উত্তর দেখতে কার্ডে চাপুন</span>'}</div></div></div>
+  <div class="fnav"><button class="btn ghost" data-fl="-1">← আগের</button><span class="mt">${bd(F.i+1)} / ${bd(w.length)}</span>${last?'<button class="btn" data-tab="speak">পরের ধাপ: বলে দেখুন →</button>':'<button class="btn" data-fl="1">পরের →</button>'}</div>
+  <div class="fnav"><button class="btn ghost sm" data-fshuf>এলোমেলো করুন</button><button class="btn ghost sm" data-frev>${F.rev?'বাংলা আগে দেখান':'ফরাসি আগে দেখান'}</button></div>`;
+}
+function flip(){F.show=!F.show;drawFlash();if(F.show)speak(curLes.w[F.order[F.i]].fr);const c=$('.card');if(c)c.focus()}
+function moveFlash(d){const n=curLes.w.length;F.i=(F.i+d+n)%n;F.show=false;drawFlash();if(F.rev)speak(curLes.w[F.order[F.i]].fr)}
+
+/* speaking practice with dictation */
+function drawSpeak(){
+  const w=curLes.w,x=w[S.order[S.i]];
+  $('#pane').innerHTML=`<div class="card"><div><div class="mt">এই বাক্যটা ফরাসিতে জোরে বলুন</div><div class="big" style="margin:6px 0 10px">${esc(x.bn)}</div><div class="fr" lang="fr">${esc(x.fr)}</div><div class="pr">${esc(x.pr)}</div>
+  <div class="sprow"><button class="spk big" data-sayc aria-label="আগে শুনুন">${ICON}</button>${DI?`<button class="mic${S.listening?' on':''}" data-mic aria-label="${S.listening?'থামুন':'বলতে চাপুন'}">${MIC}</button>`:''}</div>
+  <div id="spres" aria-live="polite"></div></div></div>
+  <div class="fnav"><button class="btn ghost" data-sp="-1">← আগের</button><span class="mt">${bd(S.i+1)} / ${bd(w.length)}</span><button class="btn" data-sp="1">পরের →</button></div>
+  <div class="fnav tally"><span class="g">সঠিক ${bd(S.ok)}</span><span class="b">ভুল ${bd(S.bad)}</span><button class="btn ghost sm" data-tab="quiz">পরের ধাপ: কুইজ →</button></div>`;
+  drawSpeakRes();
+}
+function drawSpeakRes(){
+  const el=$('#spres');if(!el)return;const x=curLes.w[S.order[S.i]];
+  const m=$('[data-mic]');if(m){m.classList.toggle('on',S.listening);m.setAttribute('aria-label',S.listening?'থামুন':'বলতে চাপুন')}
+  if(!DI){el.innerHTML='<p class="mt">এই ব্রাউজারে মাইক্রোফোনে কথা শোনার সুবিধা নেই (অ্যান্ড্রয়েডে Chrome বা আইফোনে Safari দিয়ে খুললে পাবেন)। ততক্ষণ স্পিকারে শুনে নিজে জোরে বলে অনুশীলন করুন।</p>';return}
+  if(S.err){el.innerHTML=`<p class="badt">${esc(S.err)}</p>`;return}
+  if(S.listening){el.innerHTML=`<p class="mt">শুনছি… বলা শেষ হলে আবার লাল বোতাম চাপুন</p><p>${esc(S.heard+' '+S.partial)}</p>`;return}
+  if(S.res===null){el.innerHTML='<p class="mt">স্পিকারে শুনুন, তারপর লাল মাইক বোতাম চেপে বলুন।</p>';return}
+  el.innerHTML=`<p class="${S.res?'good':'badt'}">${S.res?'✓ সঠিক! খুব ভালো বলেছেন।':'✗ মেলেনি। আরেকবার শুনে চেষ্টা করুন।'}</p><p class="mt">আপনি বললেন: "${esc(S.heard||'(কিছু শোনা যায়নি)')}"</p>`;
+}
+function micClick(){
+  if(!DI)return;
+  if(S.listening){DI.stop().catch(()=>{});return}
+  stopPlay();S.heard='';S.partial='';S.res=null;S.err='';
+  let p;try{p=DI.start()}catch(e){p=Promise.reject(e)}
+  S.listening=true;drawSpeakRes();
+  if(p&&p.catch)p.catch(e=>{S.listening=false;S.err=e&&e.code==='not_granted'?'মাইক্রোফোনের অনুমতি দেওয়া হয়নি। ব্রাউজারের সেটিংস থেকে অনুমতি দিন।':'মাইক চালু করা গেল না, আবার চেষ্টা করুন।';drawSpeakRes()});
+}
+function evalSpeak(){if(!S||S.res!==null)return;const x=curLes.w[S.order[S.i]];const ok=!!S.heard&&similar(S.heard,x.fr)>=.72;S.res=ok;if(ok){S.ok++;P.sr++}else{S.bad++;P.sw++}save();drawSpeak()}
+function stopDict(){if(DI&&S&&S.listening){S.listening=false;DI.stop().catch(()=>{})}}
+
+/* quizzes */
+function startQuiz(mode,pool,count,optPool){Q={mode,pool:optPool||pool,items:shuffle(pool.slice()).slice(0,Math.min(count,pool.length)),i:0,score:0,ans:false,wrong:[]};new Set(Q.items.map(x=>(FRK[x.fr]||[0])[0]).filter(Boolean)).forEach(loadAud);drawQuiz()}
+function drawQuiz(){
+  const pane=$('#pane');if(Q.i>=Q.items.length){result();return}
+  const x=Q.items[Q.i],pool=x._pool||Q.pool;
+  const dir=Q.mode==='place'?'bn':Q.mode==='listen'?'listen':(Q.mode==='mix'||Q.mode==='miss')?['bn','fr','listen'][Q.i%3]:(Q.i%2?'fr':'bn');Q.dir=dir;
+  const opts=[x];for(const y of shuffle(pool.slice())){if(opts.length>=4)break;if(!opts.some(z=>z.fr===y.fr||z.bn===y.bn))opts.push(y)}
+  Q.opts=shuffle(opts);Q.ans=false;
+  const ask=dir==='bn'?'ফরাসিতে কোনটি?':dir==='fr'?'বাংলা অর্থ কোনটি?':'শুনে বাংলা অর্থ বেছে নিন';
+  const word=dir==='bn'?`<span>${esc(x.bn)}</span>`:dir==='fr'?`<span class="fr" lang="fr">${esc(x.fr)}</span><button class="spk" data-qsay aria-label="শুনুন">${ICON}</button>`:`<button class="spk big" data-qsay aria-label="আবার শুনুন">${ICON}</button><span class="mt">আবার শুনতে বোতাম চাপুন</span>`;
+  const right=Q.i-Q.wrong.length;
+  pane.innerHTML=`<div class="qbox"><div class="qprog"><i style="width:${Q.i/Q.items.length*100}%"></i></div><div class="qask">প্রশ্ন ${bd(Q.i+1)} / ${bd(Q.items.length)} · ${ask}</div>${Q.mode==='place'?'':`<div class="tally"><span class="g">সঠিক ${bd(right)}</span><span class="b">ভুল ${bd(Q.wrong.length)}</span></div>`}<div class="qword">${word}</div>
+  <div class="opts">${Q.opts.map((y,k)=>`<button class="opt${dir==='bn'?' fro':''}" data-opt="${k}"${dir==='bn'?' lang="fr"':''}>${esc(dir==='bn'?y.fr:y.bn)}</button>`).join('')}${Q.mode==='place'?'<button class="opt" data-opt="-1">জানি না</button>':''}</div><div id="qn"></div></div>`;
+  if(dir==='listen')speak(x.fr);
+}
+function answer(k){
+  if(Q.ans)return;Q.ans=true;const x=Q.items[Q.i],ok=k>=0&&Q.opts[k]===x;
+  if(ok)Q.score++;else Q.wrong.push(x);
+  if(Q.mode==='place'){if(ok)Q.lvOk[x._lv]++;Q.i++;drawQuiz();return}
+  if(ok){P.right++;markRight(x)}else{P.wrong++;markWrong(x)}save();
+  $$('.opt').forEach((b,j)=>{if(Q.opts[j]===x)b.classList.add('ok');else if(j===k)b.classList.add('no');b.disabled=true});
+  speak(x.fr);
+  $('#qn').innerHTML=`<p class="${ok?'good':'badt'}">${ok?'✓ সঠিক উত্তর!':'✗ ভুল হয়েছে। সঠিক উত্তর সবুজ রঙে দেখানো হলো; শব্দটি আপনার ভুলের তালিকায় যোগ হলো।'}</p><p class="pr" style="margin:4px 0 14px"><span lang="fr">${esc(x.fr)}</span> (${esc(x.pr)}) = ${esc(x.bn)}</p><button class="btn" data-qnext>${Q.i+1<Q.items.length?'পরের প্রশ্ন →':'ফলাফল দেখুন'}</button>`;
+  const nb=$('[data-qnext]');if(nb)nb.focus();
+}
+function result(){
+  const tot=Q.items.length,pct=Math.round(Q.score/tot*100);
+  if(Q.mode==='place'){
+    let li=Q.lvOk.findIndex(c=>c<2);if(li<0)li=4;
+    const s=stepOf[LV[li].ids[0]];P.start=s;P.placed=1;save(true);
+    $('#pane').innerHTML=`<div class="res"><div class="score">${bd(Q.score)}/${bd(tot)}</div><p>${LV.map((l,i)=>`${esc(l.name)}: ${bd(Q.lvOk[i])}/৩`).join(' · ')}</p><h3>আপনার জন্য সবচেয়ে ভালো শুরু: লেভেল ${bd(li+1)} · ${esc(LV[li].name)} (ধাপ ${bd(s)})</h3><p class="mt">যে লেভেলে ৩টির মধ্যে অন্তত ২টি পারেননি, সেখান থেকে শুরু করলে জানা জিনিস আবার পড়তে হবে না। আগের লেভেলগুলোও যেকোনো সময় খুলতে পারবেন।</p><div class="fnav"><button class="btn" data-go="${s}">ধাপ ${bd(s)} শুরু করুন →</button><button class="btn ghost" data-home>সব পাঠ</button></div></div>`;
+    return}
+  const st=pct>=90?3:pct>=70?2:pct>=50?1:0;
+  let saved=false;if(curLes.n&&st>stars(curLes.n)){if(st>=2&&!complete(curLes.n))P.dday[curLes.n]=dn();P.done[curLes.n]=st;saved=true}save(true);
+  const pass=st>=2,lessonMode=!!curLes.n;
+  const wl=Q.wrong.length?`<div class="wrongs"><p class="mt" style="margin:8px 0">যেগুলো ভুল হয়েছে (ভুলের তালিকায় রাখা হলো):</p>${Q.wrong.map(x=>`<div><span class="fr" lang="fr" style="font-size:18px">${esc(x.fr)}</span><span>${esc(x.bn)}</span></div>`).join('')}</div>`:'';
+  $('#pane').innerHTML=`<div class="res"><div class="score">${bd(pct)}%</div><div class="stars" aria-label="${bd(st)} তারা">${starStr(st)}</div><p><span class="good" style="margin:0">সঠিক ${bd(Q.score)}</span> · <span class="badt" style="margin:0">ভুল ${bd(Q.wrong.length)}</span></p><p>${lessonMode?(pass?'দারুণ! এই পাঠ শেষ হিসেবে চিহ্নিত হলো।':'পাঠ শেষ করতে অন্তত ৭০% দরকার। শব্দগুলো আরেকবার দেখে আবার চেষ্টা করুন।'):(pass?'চমৎকার, শব্দগুলো মনে আছে!':'আরও একটু অনুশীলন দরকার।')}${saved&&lessonMode?' নতুন সেরা ফল সেভ হয়েছে।':''}</p>
+  <div class="fnav"><button class="btn ghost" data-retry>আবার চেষ্টা করুন</button>${lessonMode&&!pass?'<button class="btn ghost" data-tab="learn">শব্দগুলো আবার দেখুন</button>':''}${lessonMode&&pass&&Q.mode==='quiz'?'<button class="btn ghost" data-tab="listen">শুনে চিনুন</button>':''}${lessonMode&&pass&&curStep<TOTAL?`<button class="btn" data-go="${curStep+1}">ধাপ ${bd(curStep+1)} শুরু করুন →</button>`:''}${!lessonMode?'<button class="btn" data-home>সব পাঠ</button>':''}</div>${wl}</div>`;
+}
+
+function playAll(){
+  stopPlay();const tok=playTok,w=curLes.w;let i=0;
+  const next=()=>{$$('.wd.on').forEach(e=>e.classList.remove('on'));if(tok!==playTok||i>=w.length||view!=='lesson'||tab!=='learn')return;const row=$(`.wd[data-i="${i}"]`);if(row){row.classList.add('on');row.scrollIntoView({block:'nearest',behavior:'smooth'})}speak(w[i].fr,()=>{if(tok!==playTok)return;i++;setTimeout(next,450)})};
+  next();
+}
+
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const IDX=[];LES.forEach(l=>l.w.forEach(x=>IDX.push({x,n:l.n,k:norm(x.bn+' '+x.fr+' '+x.pr)})));
+function search(q){
+  const sr=$('#sr');if(!sr)return;q=norm(q.trim());if(!q){sr.innerHTML='';return}
+  const hits=IDX.filter(h=>h.k.includes(q)).slice(0,24);
+  sr.innerHTML=hits.length?hits.map(h=>`<div class="sri"><button class="spk" data-sayx="${esc(h.x.fr)}" aria-label="শুনুন">${ICON}</button><div><div class="fr" lang="fr">${esc(h.x.fr)}</div><div class="pr">${esc(h.x.pr)}</div></div><div class="bn">${esc(h.x.bn)}</div><button class="btn ghost sm" data-go="${stepOf[h.n]}">ধাপ ${bd(stepOf[h.n])}</button></div>`).join(''):'<p class="mt">কিছু পাওয়া যায়নি। অন্য বানানে চেষ্টা করুন।</p>';
+}
+
+/* study timer: counts while a lesson or quiz is open and the viewer is active */
+let lastAct=Date.now(),tick=0;
+['click','keydown','touchstart','scroll'].forEach(ev=>addEventListener(ev,()=>{lastAct=Date.now()},{passive:true,capture:true}));
+setInterval(()=>{if(document.visibilityState!=='visible'||view==='home'||Date.now()-lastAct>120000)return;const d=dn();const before=+P.hist[d]||0;P.hist[d]=before+1;
+  if(P.goal&&before<P.goal*60&&before+1>=P.goal*60){save(true)}
+  if(++tick%15===0){const keep=d-90;for(const k in P.hist)if(+k<keep)delete P.hist[k];save()}},1000);
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,[data-flip]');if(!t)return;const d=t.dataset;
+  if(d.go){location.hash='step-'+d.go;return}
+  if('home' in d){location.hash='home';return}
+  if('review' in d){if(location.hash==='#review')review();else location.hash='review';return}
+  if('miss' in d){if(location.hash==='#mistakes')mistakes();else location.hash='mistakes';return}
+  if('place' in d){if(location.hash==='#placement')placement();else location.hash='placement';return}
+  if('fresh' in d){P.placed=1;P.start=1;save(true);location.hash='step-1';return}
+  if(d.goal){P.goal=+d.goal;save(true);const nt=$('#today');if(nt){const ns=nextStep();nt.innerHTML=todayHTML(ns,ns?ORDER[ns-1]:null)}return}
+  if(d.tab){tab=d.tab;drawTab();const p=$('#pane');if(p&&p.getBoundingClientRect().top<0)p.scrollIntoView({block:'start'});return}
+  if(d.say){stopPlay();speak(curLes.w[+d.say].fr);return}
+  if(d.sayx){stopPlay();speak(d.sayx);return}
+  if('sayc' in d){stopDict();speak(curLes.w[S.order[S.i]].fr);return}
+  if('mic' in d){micClick();return}
+  if(d.sp){stopDict();const n=curLes.w.length;S.i=(S.i+(+d.sp)+n)%n;S.heard='';S.partial='';S.res=null;S.err='';drawSpeak();return}
+  if('playall' in d){playAll();return}
+  if('flip' in d){flip();return}
+  if(d.fl){moveFlash(+d.fl);return}
+  if('fshuf' in d){shuffle(F.order);F.i=0;F.show=false;drawFlash();return}
+  if('frev' in d){F.rev=!F.rev;F.show=false;drawFlash();if(F.rev)speak(curLes.w[F.order[F.i]].fr);return}
+  if(d.opt!==undefined){answer(+d.opt);return}
+  if('qnext' in d){Q.i++;drawQuiz();return}
+  if('qsay' in d){speak(Q.items[Q.i].fr);return}
+  if('retry' in d){if(view==='review')review();else if(view==='miss')mistakes();else drawTab();return}
+  if('install' in d&&window.__inst){window.__inst().catch(()=>{});return}
+});
+document.addEventListener('change',e=>{if(e.target.id==='slow')slow=e.target.checked});
+document.addEventListener('input',e=>{if(e.target.id==='q')search(e.target.value)});
+document.addEventListener('keydown',e=>{
+  if(view!=='lesson'||tab!=='flash'||!F||e.target.closest('input'))return;
+  if(e.key==='ArrowRight'){moveFlash(1);e.preventDefault()}else if(e.key==='ArrowLeft'){moveFlash(-1);e.preventDefault()}else if((e.key===' '||e.key==='Enter')&&e.target.closest('[data-flip]')){flip();e.preventDefault()}
+});
+
+function route(){
+  stopPlay();stopDict();const h=location.hash;const m=h.match(/^#step-(\d+)$/);
+  if(m&&+m[1]>=1&&+m[1]<=TOTAL){tab='learn';lesson(+m[1])}
+  else if(h==='#review')review();else if(h==='#mistakes')mistakes();else if(h==='#placement')placement();else home();
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+if(LES.length!==125){app.innerHTML='<p class="band">পাঠগুলো লোড করা যায়নি। পাতাটি আবার খুলে দেখুন।</p>'}else route();
+setInterval(()=>{if(view==='home'){const el=$('#tmin');if(el&&P.goal)el.textContent=bd(Math.floor(todaySec()/60))+'/'+bd(P.goal)}},30000);
+
+const cl=window.claude&&window.claude.use?n=>window.claude.use(n).catch(()=>null):()=>Promise.resolve(null);
+/* outside Claude: the browser's own speech recognition, shaped like the dictation capability */
+const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
+function browserDI(){let rec=null;const cb={};const st=s=>{if(cb.s)cb.s({state:s})};
+  return{onPartial(f){cb.p=f},onFinal(f){cb.f=f},onState(f){cb.s=f},
+  start(){rec=new SRC();rec.lang='fr-FR';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+    let rej,ok;const p=new Promise((a,b)=>{ok=a;rej=b});
+    rec.onstart=()=>{st('listening');ok()};
+    rec.onresult=e=>{let fin='',part='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)fin+=r[0].transcript;else part+=r[0].transcript}if(part&&cb.p)cb.p({text:part});if(fin&&cb.f)cb.f({text:fin})};
+    rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed')rej({code:'not_granted'})};
+    rec.onend=()=>{st('idle');rej({code:'ended'})};
+    rec.start();return p},
+  stop(){try{if(rec)rec.stop()}catch(e){}return Promise.resolve()}}}
+cl('dictation').then(d=>{if(!d&&SRC)d=browserDI();if(!d)return;DI=d;
+  d.onPartial(({text})=>{if(S&&S.listening){S.partial=text||'';drawSpeakRes()}});
+  d.onFinal(({text})=>{if(S&&S.listening){S.heard=(S.heard+' '+(text||'')).trim();S.partial='';drawSpeakRes()}});
+  d.onState(({state})=>{if(!S)return;if(state==='listening'){S.listening=true;drawSpeakRes()}else if(state==='idle'){const was=S.listening;S.listening=false;if(was)evalSpeak();else drawSpeakRes()}});
+  if(view==='lesson'&&tab==='speak')drawSpeak()});
+(async()=>{try{
+  const [db,u]=await Promise.all([cl('db'),cl('user')]);if(!db||!u)return;
+  const id=await u.id();if(!id)return;
+  const r=db.doc('data/users/'+id+'/progress');const snap=await r.get();
+  if(snap.exists){const dd=snap.data()||{};let ch=false;
+    const mx=(o,s)=>{for(const k in s||{}){const v=+s[k]||0;if(v>(+o[k]||0)){o[k]=v;ch=true}}};
+    mx(P.done,dd.done);mx(P.hist,dd.hist);
+    for(const k in dd.srs||{})if(!P.srs[k]){P.srs[k]=dd.srs[k];ch=true}
+    for(const k in dd.dday||{})if(!P.dday[k]){P.dday[k]=dd.dday[k];ch=true}
+    for(const k of ['right','wrong','sr','sw'])if((+dd[k]||0)>P[k]){P[k]=+dd[k];ch=true}
+    if(!P.goal&&dd.goal){P.goal=+dd.goal;ch=true}
+    if(!P.placed&&dd.placed){P.placed=1;P.start=+dd.start||1;ch=true}
+    if(!P.last&&dd.last)P.last=+dd.last||0;
+    lastPushed=JSON.stringify(dd);try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}
+    if(ch&&view==='home')home()}
+  else if(snap.metadata&&snap.metadata.fromCache)return;
+  ref=r;push();
+  $('#sync').textContent='আপনার অগ্রগতি আপনার Claude অ্যাকাউন্টে সেভ হচ্ছে, তাই ফোন আর কম্পিউটারে একই অগ্রগতি দেখবেন।';
+}catch(e){}})();
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+cl('desktop').then(async dk=>{try{if(!dk||!dk.install)return;const st=await dk.install.state();if(st==='available'){window.__inst=()=>dk.install.request();$('#inst').innerHTML='<button class="btn ghost" data-install>কম্পিউটারে আলাদা অ্যাপ হিসেবে ইনস্টল করুন</button>'}}catch(e){}});
+}
+</script>
+</body>
+</html>
