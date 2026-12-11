@@ -41,6 +41,7 @@ h3{font-size:20px;margin:0 0 8px;line-height:1.25}
 .mt{color:var(--soft);font-size:14px}
 a{color:var(--blue)}
 .btn{font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:8px 18px;border-radius:10px;border:1.5px solid var(--blue);background:var(--blue);color:var(--on);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-align:left}
+a.btn{text-decoration:none}
 .btn.ghost{background:transparent;color:var(--blue)}
 .btn.sm{padding:6px 12px;font-size:15px}
 .btn svg{width:18px;height:18px;flex:none}
@@ -182,6 +183,7 @@ label.sw input{width:20px;height:20px;accent-color:var(--red)}
 <footer class="band foot"><div class="wrap">
 <p>পাঠের বিষয়গুলো LingoHut-এর বাংলা থেকে ফরাসি কোর্সের ১২৫টি পাঠ অনুসারে, তবে দ্রুত শেখার জন্য বেসিক থেকে মাস্টার পর্যন্ত ৫টি লেভেলে নতুন করে সাজানো। শব্দ, অনুবাদ ও উচ্চারণ এই অ্যাপের জন্য আলাদাভাবে লেখা। প্রতিটি পাঠে LingoHut-এর মূল পাঠের লিঙ্ক আছে।</p>
 <p>প্রতিটি শব্দ ও বাক্যের উচ্চারণ আগে থেকে রেকর্ড করা, ফ্রান্সের ফরাসি নিউরাল ভয়েস Denise (Microsoft) দিয়ে। বাংলা হরফে লেখা উচ্চারণ আনুমানিক, তাই শুনে শুনে বলুন। ফোনে ব্রাউজারের মেনু থেকে "Add to Home screen" চাপলে এটি হোম স্ক্রিনে অ্যাপের মতো থাকবে।</p>
+<p><a href="https://github.com/eurogenconsultancy-gif/joy-french#readme" target="_blank" rel="noopener">ব্যবহার নির্দেশিকা: ফোন ও কম্পিউটারে ইনস্টল আর ব্যবহারের নিয়ম ↗</a></p>
 <p id="sync">আপনার অগ্রগতি এই ব্রাউজারে সেভ থাকে।</p>
 <div id="inst"></div>
 </div></footer>
@@ -294,7 +296,7 @@ function home(){
   <li>কুইজে ৭০% না পেলে পরের ধাপে যাবেন না।</li>
   <li>লেভেলগুলো সাজানো হয়েছে সবচেয়ে কাজের শব্দ আগে রেখে, তাই ক্রম মেনে এগোলেই সবচেয়ে দ্রুত কথা বলতে পারবেন।</li></ol></div>
   <div><div class="srch"><label for="q">যেকোনো শব্দ খুঁজুন (বাংলা বা ফরাসি)</label><input id="q" type="search" placeholder="যেমন: ধন্যবাদ, merci, ট্রেন" autocomplete="off"></div><div id="sr"></div>
-  <div class="tools" style="margin-top:16px"><button class="btn ghost" data-review>মিশ্র অনুশীলন: ১৫টি প্রশ্ন</button><button class="btn ghost" data-place>লেভেল যাচাই পরীক্ষা</button></div></div>
+  <div class="tools" style="margin-top:16px"><button class="btn ghost" data-review>মিশ্র অনুশীলন: ১৫টি প্রশ্ন</button><button class="btn ghost" data-place>লেভেল যাচাই পরীক্ষা</button><a class="btn ghost" href="https://github.com/eurogenconsultancy-gif/joy-french#readme" target="_blank" rel="noopener">ব্যবহার নির্দেশিকা ↗</a></div></div>
   </div></section>
   ${LV.map((l,li)=>{const d=l.ids.filter(complete).length;return `<section class="band lv" id="level-${li+1}" style="--c:var(--l${li+1})"><div class="wrap">
   <div class="lvh"><h2>লেভেল ${bd(li+1)} · ${esc(l.name)}</h2><span class="mt">${esc(l.sub)}</span></div>
