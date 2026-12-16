@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Joy Map</title>
+<meta name="description" content="Map, driving navigation, public transit and offline maps, tuned for France.">
+<meta name="theme-color" content="#0b5cff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Joy Map">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map" aria-label="Map"></div>
+
+<!-- search bar -->
+<header id="top">
+  <div class="bar">
+    <button class="ib" data-act="menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <input id="q" type="search" autocomplete="off" enterkeyhint="search" spellcheck="false">
+    <button class="ib" id="qClear" data-act="clearSearch" aria-label="Clear" hidden><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <span id="net" class="chip" hidden></span>
+  </div>
+  <div id="results" hidden></div>
+</header>
+
+<!-- floating buttons -->
+<div id="fabs">
+  <button class="fab" data-act="layers" aria-label="Layers"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"/></svg></button>
+  <button class="fab" data-act="offline" aria-label="Offline maps"><svg viewBox="0 0 24 24"><path d="M12 4v11m-5-5l5 5 5-5M5 20h14"/></svg></button>
+  <button class="fab warn" data-act="report" aria-label="Report"><svg viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3zM12 10v5m0 3v.5"/></svg></button>
+  <button class="fab big" id="locBtn" data-act="locate" aria-label="My location"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg></button>
+</div>
+
+<!-- navigation UI -->
+<div id="navTop" hidden>
+  <div class="man"><div id="navIcon"></div><b id="navDist"></b></div>
+  <div class="txt"><div id="navText"></div><div id="navThen" class="then"></div></div>
+</div>
+<div id="speedBox" hidden>
+  <div id="limit" hidden></div>
+  <div id="speed"><b>0</b><small>km/h</small></div>
+</div>
+<div id="navBottom" hidden>
+  <div class="eta"><b id="navEta"></b><span id="navRem"></span></div>
+  <button class="ib" data-act="navReport" aria-label="Report"><svg viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3zM12 10v5m0 3v.5"/></svg></button>
+  <button class="ib" data-act="navVoice" id="navVoice" aria-label="Voice"></button>
+  <button class="ib" data-act="navOverview" aria-label="Overview"><svg viewBox="0 0 24 24"><path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2V6zM9 4v14m6-12v14"/></svg></button>
+  <button class="stop" data-act="navStop" id="navStopBtn"></button>
+</div>
+<button id="recenter" data-act="recenter" hidden></button>
+
+<!-- bottom sheet -->
+<section id="sheet" hidden>
+  <button class="handle" data-act="toggleSheet" aria-label="Expand"></button>
+  <div id="sheetBody"></div>
+</section>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="vendor/maplibre-gl.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
