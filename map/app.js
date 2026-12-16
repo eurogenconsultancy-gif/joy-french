@@ -12,7 +12,8 @@ const API = {
           walk: 'https://routing.openstreetmap.de/routed-foot/route/v1/driving/' },
   motis: 'https://api.transitous.org/api',                         // public transport, live departures (IDFM & all France)
   fuel: 'https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/prix-des-carburants-en-france-flux-instantane-v2/records',
-  overpass: 'https://overpass-api.de/api/interpreter'               // speed limits, parkings (OpenStreetMap)
+  overpass: 'https://overpass-api.de/api/interpreter',              // speed limits, parkings, places (OpenStreetMap)
+  meteo: 'https://api.open-meteo.com/v1/forecast'                  // weather
 };
 const LIBERTY = 'https://tiles.openfreemap.org/styles/liberty';
 const IGN = layer => `https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=${layer}&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&FORMAT=`;
@@ -36,7 +37,7 @@ bn: { where:'কোথায় যাবেন?', search:'জায়গা, �
   arrived:'আপনি গন্তব্যে পৌঁছে গেছেন', rerouting:'নতুন রুট খোঁজা হচ্ছে…', recenter:'আবার কেন্দ্রে', resume:'শেষ রুট আবার শুরু', copied:'কপি হয়েছে',
   locating:'অবস্থান খোঁজা হচ্ছে…', locErr:'অবস্থান পাওয়া যায়নি — লোকেশন পারমিশন চালু করুন', needLoc:'আগে আপনার অবস্থান চালু করুন', noResults:'কিছু পাওয়া যায়নি', offlineSearch:'অফলাইন — শুধু সংরক্ষিত জায়গা',
   transitOff:'বাস/মেট্রোর সময় দেখতে ইন্টারনেট লাগবে', transitErr:'যানবাহনের তথ্য এখন পাওয়া যাচ্ছে না', transfers:'বদল', walkMin:'হাঁটা', dir:'দিকে', stops:'স্টপ', live:'লাইভ',
-  pinned:'চিহ্নিত জায়গা', away:'দূরে', about:'ম্যাপ © OpenStreetMap, IGN · রুট OSRM, IGN · যানবাহন Transitous (IDFM, SNCF…) · তেলের দাম: prix-carburants.gouv.fr', offRoute:'অফলাইন — লাইন ধরে চলুন', fastest:'দ্রুততম', via:'হয়ে', noMotorway:'হাইওয়ে ছাড়া',
+  pinned:'চিহ্নিত জায়গা', away:'দূরে', about:'ম্যাপ © OpenStreetMap, IGN · রুট OSRM, IGN · যানবাহন Transitous (IDFM, SNCF…) · তেলের দাম: prix-carburants.gouv.fr · Open-Meteo · GBFS', offRoute:'অফলাইন — লাইন ধরে চলুন', fastest:'দ্রুততম', via:'হয়ে', noMotorway:'হাইওয়ে ছাড়া',
   nearby:'আমার আশেপাশে', favStops:'প্রিয় স্টপ', trafficInfo:'ট্রাফিক তথ্য', noAlerts:'আশেপাশের লাইনে কোনো সমস্যা নেই', now:'এখন', cancelled:'বাতিল', searchStop:'স্টপ বা স্টেশন খুঁজুন', planTrip:'যাত্রা পরিকল্পনা', goThere:'এখানে যান', refresh:'আপডেট',
   all:'সব', metro:'মেট্রো', rer:'RER/ট্রেন', tram:'ট্রাম', bus:'বাস', noDeps:'এখন কোনো যাত্রা নেই', addFav:'প্রিয়তে রাখুন', favAdded:'প্রিয় স্টপে যোগ হয়েছে', nearbyHint:'আশেপাশের স্টপ দেখতে লোকেশন চালু করুন',
   cheapest:'সবচেয়ে কম দাম', updated:'আপডেট', open24:'২৪ ঘণ্টা খোলা', fuelErr:'তেলের দাম আনা যায়নি', parkErr:'পার্কিং তথ্য এখন পাওয়া যাচ্ছে না', free:'ফ্রি', paid:'টাকা লাগে', places:'জায়গা', parkNear:'কাছের পার্কিং',
@@ -52,7 +53,7 @@ fr: { where:'Où allez-vous ?', search:'Lieu, adresse ou station', myLoc:'Ma pos
   arrived:'Vous êtes arrivé', rerouting:'Recalcul de l’itinéraire…', recenter:'Recentrer', resume:'Reprendre le dernier itinéraire', copied:'Copié',
   locating:'Localisation…', locErr:'Position introuvable — autorisez la localisation', needLoc:'Activez d’abord votre position', noResults:'Aucun résultat', offlineSearch:'Hors ligne — favoris uniquement',
   transitOff:'Les horaires nécessitent internet', transitErr:'Infos transports indisponibles', transfers:'corresp.', walkMin:'marche', dir:'vers', stops:'arrêts', live:'temps réel',
-  pinned:'Lieu épinglé', away:'', about:'Carte © OpenStreetMap, IGN · Itinéraires OSRM, IGN · Transports Transitous (IDFM, SNCF…) · Prix : prix-carburants.gouv.fr', offRoute:'Hors ligne — suivez la ligne', fastest:'Le plus rapide', via:'par', noMotorway:'Sans autoroute',
+  pinned:'Lieu épinglé', away:'', about:'Carte © OpenStreetMap, IGN · Itinéraires OSRM, IGN · Transports Transitous (IDFM, SNCF…) · Prix : prix-carburants.gouv.fr · Open-Meteo · GBFS', offRoute:'Hors ligne — suivez la ligne', fastest:'Le plus rapide', via:'par', noMotorway:'Sans autoroute',
   nearby:'Autour de moi', favStops:'Arrêts favoris', trafficInfo:'Info trafic', noAlerts:'Trafic normal sur les lignes proches', now:'à quai', cancelled:'supprimé', searchStop:'Chercher un arrêt ou une gare', planTrip:'Itinéraire', goThere:'Y aller', refresh:'Actualiser',
   all:'Tout', metro:'Métro', rer:'RER/Train', tram:'Tram', bus:'Bus', noDeps:'Aucun départ prochainement', addFav:'Ajouter aux favoris', favAdded:'Arrêt ajouté aux favoris', nearbyHint:'Activez la localisation pour voir les arrêts proches',
   cheapest:'Le moins cher', updated:'mis à jour', open24:'24h/24', fuelErr:'Prix des carburants indisponibles', parkErr:'Parkings indisponibles pour le moment', free:'gratuit', paid:'payant', places:'places', parkNear:'Parkings proches',
@@ -68,13 +69,31 @@ en: { where:'Where to?', search:'Place, address or station', myLoc:'My location'
   arrived:'You have arrived', rerouting:'Rerouting…', recenter:'Re-centre', resume:'Resume last route', copied:'Copied',
   locating:'Finding your location…', locErr:'Location unavailable — allow location access', needLoc:'Turn on your location first', noResults:'No results', offlineSearch:'Offline — saved places only',
   transitOff:'Timetables need an internet connection', transitErr:'Transit info unavailable right now', transfers:'transfers', walkMin:'walk', dir:'to', stops:'stops', live:'live',
-  pinned:'Dropped pin', away:'away', about:'Map © OpenStreetMap, IGN · Routing OSRM, IGN · Transit Transitous (IDFM, SNCF…) · Fuel: prix-carburants.gouv.fr', offRoute:'Offline — follow the line', fastest:'Fastest', via:'via', noMotorway:'No motorways',
+  pinned:'Dropped pin', away:'away', about:'Map © OpenStreetMap, IGN · Routing OSRM, IGN · Transit Transitous (IDFM, SNCF…) · Fuel: prix-carburants.gouv.fr · Open-Meteo · GBFS', offRoute:'Offline — follow the line', fastest:'Fastest', via:'via', noMotorway:'No motorways',
   nearby:'Near me', favStops:'Favourite stops', trafficInfo:'Service updates', noAlerts:'Good service on nearby lines', now:'now', cancelled:'cancelled', searchStop:'Search a stop or station', planTrip:'Plan a trip', goThere:'Go there', refresh:'Refresh',
   all:'All', metro:'Metro', rer:'RER/Train', tram:'Tram', bus:'Bus', noDeps:'No departures soon', addFav:'Add to favourites', favAdded:'Stop added to favourites', nearbyHint:'Turn on location to see nearby stops',
   cheapest:'Cheapest', updated:'updated', open24:'24/7', fuelErr:'Fuel prices unavailable', parkErr:'Parking info unavailable right now', free:'free', paid:'paid', places:'spaces', parkNear:'Nearby parking',
   etaShare:'I’ll arrive at', tooFast:'Slow down!', km:'km',
   tickets:'Tickets', buyTicket:'Buy ticket', ticketTrip:'Buy the ticket for this trip', ticketInfo:'Tickets are bought in the official app or website. Joy Map takes no payment and never sees your card.', officialSellers:'Official ticket sellers', localNets:'Transport networks here', idfmDesc:'Paris & Île-de-France: metro, RER, tram, bus, Navigo passes', ratpDesc:'Paris metro, bus and tram', sncfDesc:'Trains across France: TGV, TER, Intercités, OUIGO', ticketTip:'In Paris the easiest way: the official Île-de-France Mobilités app to buy and validate with Navigo Easy or your phone.' }
 };
+Object.assign(TXT.bn, { explore:'আশেপাশে', exploreSub:'কাছের দোকান, খাবার, সেবা', stays:'থাকার জায়গা', staysSub:'হোটেল, গেস্টহাউস, Airbnb', airbnb:'Airbnb-এ খুঁজুন', booking:'Booking-এ খুঁজুন', staysInfo:'বুকিং আর টাকা দেওয়া হবে Airbnb বা Booking-এর অফিসিয়াল সাইট/অ্যাপে। Joy Map টাকা নেয় না।', checkin:'চেক-ইন', checkout:'চেক-আউট', guests:'অতিথি', hotelsNear:'কাছের হোটেল ও গেস্টহাউস', staysHere:'এখানে থাকার জায়গা',
+  bikes:'সাইকেল ও স্কুটার', bikesSub:'Vélib\' ও অন্যান্য, লাইভ', bikesAvail:'সাইকেল আছে', docks:'স্টেশন', freeFloat:'রাস্তায় পার্ক করা', noBikes:'কাছে কোনো সাইকেল/স্কুটার পাওয়া যায়নি', bikeErr:'সাইকেল তথ্য এখন পাওয়া যাচ্ছে না',
+  weather:'আবহাওয়া', feels:'অনুভূত', wind:'বাতাস', next12:'পরের ১২ ঘণ্টা', days5:'৫ দিনের পূর্বাভাস', rain:'বৃষ্টি', weatherErr:'আবহাওয়া এখন পাওয়া যাচ্ছে না', today:'আজ',
+  sos:'জরুরি', sosSub:'ফ্রান্সের জরুরি নম্বর', sos112:'ইউরোপের জরুরি নম্বর (যেকোনো বিপদে)', sos15:'SAMU — অ্যাম্বুলেন্স / চিকিৎসা', sos17:'পুলিশ', sos18:'ফায়ার সার্ভিস (Pompiers)', sos114:'কথা বলতে না পারলে SMS', sos115:'রাতে থাকার জায়গা নেই (Samu social)', sos3624:'SOS Médecins — ডাক্তার বাসায় আসে', shareLoc:'আমার অবস্থান শেয়ার করুন', myPos:'আমার অবস্থান', nearHosp:'কাছের হাসপাতাল', nearPharm:'কাছের ফার্মেসি', sosNote:'নম্বরে চাপ দিলে ফোন কল শুরু হবে।',
+  restaurant:'রেস্টুরেন্ট', cafe:'ক্যাফে', bakery:'বেকারি', supermarket:'সুপারমার্কেট', pharmacy:'ফার্মেসি', hospital:'হাসপাতাল', atm:'ATM / ব্যাংক', toilets:'টয়লেট', ev:'ইলেকট্রিক চার্জিং', halal:'হালাল খাবার', desi:'দেশি খাবার', mosque:'মসজিদ', hotel:'হোটেল', wheelchair:'হুইলচেয়ার (সিঁড়ি ছাড়া রুট)', exploreErr:'তথ্য এখন পাওয়া যাচ্ছে না', openHours:'খোলা',
+  heatWarn:'খুব গরম', coldWarn:'খুব ঠান্ডা', wx:['পরিষ্কার','কিছুটা মেঘলা','মেঘলা','কুয়াশা','গুঁড়ি বৃষ্টি','বৃষ্টি','তুষার','ঝরো বৃষ্টি','বজ্রঝড়'] });
+Object.assign(TXT.fr, { explore:'À proximité', exploreSub:'Commerces, restos, services', stays:'Hébergement', staysSub:'Hôtels, chambres, Airbnb', airbnb:'Chercher sur Airbnb', booking:'Chercher sur Booking', staysInfo:'La réservation et le paiement se font sur le site ou l’app officiels d’Airbnb ou Booking. Joy Map ne prend aucun paiement.', checkin:'Arrivée', checkout:'Départ', guests:'Voyageurs', hotelsNear:'Hôtels et chambres proches', staysHere:'Dormir ici',
+  bikes:'Vélos et trottinettes', bikesSub:'Vélib’ et autres, en direct', bikesAvail:'vélos dispo', docks:'stations', freeFloat:'en libre-service', noBikes:'Aucun vélo ou trottinette à proximité', bikeErr:'Infos vélos indisponibles',
+  weather:'Météo', feels:'ressenti', wind:'vent', next12:'Prochaines 12 h', days5:'Prévisions 5 jours', rain:'pluie', weatherErr:'Météo indisponible', today:'Auj.',
+  sos:'Urgence', sosSub:'Numéros d’urgence en France', sos112:'Numéro d’urgence européen', sos15:'SAMU — urgence médicale', sos17:'Police secours', sos18:'Pompiers', sos114:'Urgence par SMS (sourds, ou si parler est dangereux)', sos115:'Hébergement d’urgence (Samu social)', sos3624:'SOS Médecins — médecin à domicile', shareLoc:'Partager ma position', myPos:'Ma position', nearHosp:'Hôpital proche', nearPharm:'Pharmacie proche', sosNote:'Touchez un numéro pour appeler.',
+  restaurant:'Restaurants', cafe:'Cafés', bakery:'Boulangeries', supermarket:'Supermarchés', pharmacy:'Pharmacies', hospital:'Hôpitaux', atm:'DAB / Banques', toilets:'Toilettes', ev:'Bornes électriques', halal:'Halal', desi:'Cuisine indienne', mosque:'Mosquées', hotel:'Hôtels', wheelchair:'Fauteuil roulant (sans escaliers)', exploreErr:'Infos indisponibles pour le moment', openHours:'Horaires',
+  heatWarn:'Forte chaleur', coldWarn:'Grand froid', wx:['Ciel dégagé','Partiellement nuageux','Couvert','Brouillard','Bruine','Pluie','Neige','Averses','Orage'] });
+Object.assign(TXT.en, { explore:'Nearby', exploreSub:'Shops, food, services', stays:'Places to stay', staysSub:'Hotels, guesthouses, Airbnb', airbnb:'Search on Airbnb', booking:'Search on Booking', staysInfo:'Booking and payment happen on the official Airbnb or Booking site or app. Joy Map takes no payment.', checkin:'Check-in', checkout:'Check-out', guests:'Guests', hotelsNear:'Nearby hotels & guesthouses', staysHere:'Stay here',
+  bikes:'Bikes & scooters', bikesSub:'Vélib’ and others, live', bikesAvail:'bikes', docks:'stations', freeFloat:'free-floating', noBikes:'No bikes or scooters nearby', bikeErr:'Bike info unavailable',
+  weather:'Weather', feels:'feels like', wind:'wind', next12:'Next 12 hours', days5:'5-day forecast', rain:'rain', weatherErr:'Weather unavailable', today:'Today',
+  sos:'Emergency', sosSub:'Emergency numbers in France', sos112:'European emergency number', sos15:'SAMU — medical emergency', sos17:'Police', sos18:'Fire brigade (Pompiers)', sos114:'Emergency by text (deaf, or if speaking is unsafe)', sos115:'Emergency shelter (Samu social)', sos3624:'SOS Médecins — home doctor visit', shareLoc:'Share my location', myPos:'My position', nearHosp:'Nearest hospital', nearPharm:'Nearest pharmacy', sosNote:'Tap a number to call.',
+  restaurant:'Restaurants', cafe:'Cafés', bakery:'Bakeries', supermarket:'Supermarkets', pharmacy:'Pharmacies', hospital:'Hospitals', atm:'ATM / Banks', toilets:'Toilets', ev:'EV charging', halal:'Halal food', desi:'Indian / Bangladeshi', mosque:'Mosques', hotel:'Hotels', wheelchair:'Wheelchair (step-free routes)', exploreErr:'Info unavailable right now', openHours:'Hours',
+  heatWarn:'Very hot', coldWarn:'Very cold', wx:['Clear','Partly cloudy','Cloudy','Fog','Drizzle','Rain','Snow','Showers','Thunderstorm'] });
 const VOICE_LANG = { bn: 'bn-BD', fr: 'fr-FR', en: 'en-GB' };
 const INS = {
   en: { depart:'Head out', arrive:'You have arrived', mod:{ left:'Turn left', right:'Turn right', 'slight left':'Bear left', 'slight right':'Bear right', 'sharp left':'Turn sharp left', 'sharp right':'Turn sharp right', straight:'Continue straight', uturn:'Make a U-turn' },
@@ -97,7 +116,7 @@ const store = {
 const navLang = (navigator.language || '').slice(0, 2);
 const S = {
   lang: store.get('lang', ['bn', 'fr', 'en'].includes(navLang) ? navLang : 'bn'),
-  voice: store.get('voice', true), avoidTolls: store.get('avoidTolls', false), avoidMotorways: store.get('avoidMotorways', false), speedBeep: store.get('speedBeep', true),
+  voice: store.get('voice', true), avoidTolls: store.get('avoidTolls', false), avoidMotorways: store.get('avoidMotorways', false), speedBeep: store.get('speedBeep', true), wheelchair: store.get('wheelchair', false), wxNow: null,
   styleKey: STY[store.get('style', 'joy')] ? store.get('style', 'joy') : 'joy', themeMode: store.get('themeMode', 'auto'), night: false,
   saved: store.get('saved', []), recent: store.get('recent', []), favStops: store.get('favStops', []), fuelType: store.get('fuelType', 'gazole'),
   reports: store.get('reports', []).filter(r => Date.now() - r.t < (r.type === 'works' || r.type === 'closed' ? 864e5 : 3 * 36e5)),
@@ -144,6 +163,7 @@ const P = {
   ok: '<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
   dl: '<path d="M12 4v11m-5-5l5 5 5-5M5 20h14"/>',
   ticket: '<path d="M3 8a2 2 0 002-2h14a2 2 0 002 2v2a2 2 0 000 4v2a2 2 0 00-2 2H5a2 2 0 00-2-2v-2a2 2 0 000-4V8z"/><path d="M14 6v12" stroke-dasharray="2 2"/>',
+  phone: '<path d="M5 3h4l2 5-2.5 1.5a11 11 0 005 5L15 12l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/>',
   ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/>',
   police: '<path d="M12 3l8 3v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-3z"/>',
   accident: '<path d="M4 15l3-7h10l3 7v3H4v-3zM12 3v2M5 4l1.5 1.5M19 4l-1.5 1.5"/>',
@@ -394,7 +414,7 @@ function onPos(g) {
   meEl.classList.toggle('hd', h != null);
   if (h != null) meMk.setRotation(h);
   updateAcc();
-  if (!themeChecked) { themeChecked = true; updateTheme(false); }
+  if (!themeChecked) { themeChecked = true; updateTheme(false); updateWx(0); }
   if (S.nav) navUpdate();
   else if (S.follow) map.easeTo({ center: [p.lon, p.lat], bearing: S.follow === 2 && h != null ? h : map.getBearing(), duration: 600 });
   if (first) { renderChips(); if (S.follow) map.easeTo({ center: [p.lon, p.lat], zoom: Math.max(map.getZoom(), 15.5) }); if (sheetView === 'transit') transitHub(); }
@@ -433,17 +453,17 @@ function openSheet(html, view, full) {
   if (view !== sheetView) stopRefresh();
   body.innerHTML = html; sheet.hidden = false; sheetView = view; sheet.classList.toggle('full', !!full);
   document.body.classList.add('sheet-open'); document.body.classList.toggle('sheetfull', !!full);
-  body.scrollTop = 0; syncH();
+  body.scrollTop = 0; syncH(); if (typeof updateWx === 'function') updateWx(400);
 }
 function closeSheet() {
   const was = sheetView;
   sheet.hidden = true; sheetView = null; sheet.classList.remove('navshow');
   document.body.classList.remove('sheet-open', 'sheetfull'); stopRefresh();
-  if (['fuel', 'parking'].includes(was)) clearPoi();
+  if (['fuel', 'parking', 'explore', 'stays', 'bikes'].includes(was)) clearPoi();
   if (was === 'dir' || was === 'steps') clearRoute();
   if (was === 'place' || was === 'board') pinMk.remove();
   if (S.tab !== 'map') { S.tab = 'map'; renderTabs(); setData('stops', []); }
-  syncH();
+  syncH(); updateWx(300);
 }
 function clearRoute() { S.routes = []; S.transit = []; S.tSel = -1; S.to = null; S.from = null; redrawRoutes(); drawTransit(); pinMk.remove(); startMk.remove(); }
 
@@ -456,8 +476,12 @@ function renderChips() {
     `<button class="cp" data-act="chipWork"><i style="--c:#7c4dff">${ico('work')}</i>${t('work')}${d(work)}</button>`,
     `<button class="cp" data-act="tab" data-t="transit"><i style="--c:#0fbf86">${ico('transit')}</i>${t('tabTransit')}</button>`,
     `<button class="cp" data-act="tickets"><i style="--c:#ff5d73">${ico('ticket')}</i>${t('tickets')}</button>`,
+    `<button class="cp" data-act="stays"><i class="em">🏠</i>${t('stays')}</button>`,
+    `<button class="cp" data-act="bikes"><i class="em">🚲</i>${t('bikes')}</button>`,
+    `<button class="cp" data-act="explore"><i class="em">🍽️</i>${t('explore')}</button>`,
     `<button class="cp" data-act="fuel"><i style="--c:#ff8a1f">${ico('fuel')}</i>${t('fuel')}</button>`,
     `<button class="cp" data-act="parking"><i style="--c:#2a6de0">${ico('park')}</i>${t('parking')}</button>`,
+    `<button class="cp sosc" data-act="sos"><i class="em">🆘</i>${t('sos')}</button>`,
     ...S.saved.filter(s => !s.kind).slice(0, 5).map(p => `<button class="cp" data-act="goSaved" data-i="${S.saved.indexOf(p)}"><i style="--c:#ffc531">${ico('star')}</i>${esc(p.name)}</button>`)
   ].join('');
 }
@@ -594,12 +618,15 @@ function showPlace(p, fly) {
   const isSaved = S.saved.some(s => s.lat === p.lat && s.lon === p.lon && !s.kind);
   const d = S.pos ? `${fmtDist(hav(here(), [p.lon, p.lat]))} ${t('away')}` : '';
   openSheet(`<h2>${esc(p.name)}</h2><p class="sub">${esc(p.addr || '')}${d ? ' · ' + esc(d) : ''}</p>
+    <button class="placewx" id="placeWx" data-act="wxHere">${S.online ? '🌤️ …' : ''}</button>
     ${p.extra || ''}
     <div class="btns"><button class="btn pri" style="flex:1" data-act="dirTo">${ico('dir')}${t('directions')}</button>
       <button class="btn" data-act="savePlace">${ico(isSaved ? 'starF' : 'star')}</button><button class="btn" data-act="sharePlace">${ico('share')}</button></div>
     <div class="btns"><button class="btn" data-act="setHome">${ico('home')}${t('setHome')}</button><button class="btn" data-act="setWork">${ico('work')}${t('setWork')}</button>
     <button class="btn" data-act="parkHere">${ico('park')}${t('parking')}</button></div>
+    <div class="btns"><button class="btn" data-act="staysHere">🏠 ${t('stays')}</button><button class="btn" data-act="wxHere">🌤️ ${t('weather')}</button><button class="btn" data-act="bikesHere">🚲 ${t('bikes')}</button></div>
     <p class="sub">${p.lat.toFixed(6)}, ${p.lon.toFixed(6)}</p>`, 'place');
+  if (S.online) wxFor([p.lon, p.lat]).then(w => { const el = $('placeWx'); if (el && S.place === p) el.innerHTML = `${wxIcon(w)} <b>${Math.round(w.temp)}°</b> · ${esc(wxName(w.code))} · ${t('feels')} ${Math.round(w.feels)}°${w.hi != null ? ` · ↑${Math.round(w.hi)}° ↓${Math.round(w.lo)}°` : ''}`; }).catch(() => {});
 }
 
 /* ================= directions ================= */
@@ -770,7 +797,7 @@ async function ticketsSheet() {
 }
 async function transitPlan(a, b) {
   const time = S.depTime ? new Date(S.depTime).toISOString() : new Date().toISOString();
-  const j = await getJSON(`${API.motis}/v5/plan?fromPlace=${a[1]},${a[0]}&toPlace=${b[1]},${b[0]}&time=${encodeURIComponent(time)}&arriveBy=false&numItineraries=5&language=${S.lang === 'fr' ? 'fr' : 'en'}`, 20000);
+  const j = await getJSON(`${API.motis}/v5/plan?fromPlace=${a[1]},${a[0]}&toPlace=${b[1]},${b[0]}&time=${encodeURIComponent(time)}&arriveBy=false&numItineraries=5${S.wheelchair ? '&pedestrianProfile=WHEELCHAIR' : ''}&language=${S.lang === 'fr' ? 'fr' : 'en'}`, 20000);
   const its = (j.itineraries || []).concat((j.direct || []).slice(0, 1));
   return its.slice(0, 6).map(it => {
     const legs = it.legs.map(l => {
@@ -980,6 +1007,261 @@ async function parkingSheet(at) {
 }
 let parkRows = [];
 function parkPlace(r) { showPlace({ name: r.tg.name || t('parking'), addr: [r.tg.capacity ? r.tg.capacity + ' ' + t('places') : '', r.tg.fee === 'no' ? t('free') : r.tg.fee === 'yes' ? t('paid') : ''].filter(Boolean).join(' · '), lat: r.lat, lon: r.lon }, true); }
+
+/* ================= explore nearby (OpenStreetMap) ================= */
+const OVERPASS = [API.overpass, 'https://overpass.private.coffee/api/interpreter'];
+const CATS = {
+  restaurant: { e: '🍽️', c: '#ff5d73', ov: '["amenity"~"^(restaurant|fast_food)$"]', ph: ['amenity:restaurant', 'amenity:fast_food'], q: 'restaurant' },
+  halal: { e: '🥙', c: '#0fbf86', ov: '["amenity"~"^(restaurant|fast_food)$"]["diet:halal"~"yes|only"]', ph: ['amenity:restaurant', 'amenity:fast_food'], q: 'halal' },
+  desi: { e: '🍛', c: '#ff8a1f', ov: '["amenity"~"^(restaurant|fast_food)$"]["cuisine"~"indian|bangladeshi|pakistani|nepalese|sri_lankan"]', ph: ['amenity:restaurant'], q: 'indien' },
+  cafe: { e: '☕', c: '#9a6a3a', ov: '[amenity=cafe]', ph: ['amenity:cafe'], q: 'café' },
+  bakery: { e: '🥖', c: '#e2a13a', ov: '[shop=bakery]', ph: ['shop:bakery'], q: 'boulangerie' },
+  supermarket: { e: '🛒', c: '#2a9d8f', ov: '["shop"~"^(supermarket|convenience)$"]', ph: ['shop:supermarket', 'shop:convenience'], q: 'supermarché' },
+  pharmacy: { e: '💊', c: '#0fbf86', ov: '[amenity=pharmacy]', ph: ['amenity:pharmacy'], q: 'pharmacie' },
+  hospital: { e: '🏥', c: '#e0243a', ov: '["amenity"~"^(hospital|clinic)$"]', ph: ['amenity:hospital', 'amenity:clinic'], q: 'hôpital' },
+  atm: { e: '🏧', c: '#0a6cff', ov: '["amenity"~"^(atm|bank)$"]', ph: ['amenity:atm', 'amenity:bank'], q: 'banque' },
+  toilets: { e: '🚻', c: '#5b6b82', ov: '[amenity=toilets]', ph: ['amenity:toilets'], q: 'toilettes' },
+  ev: { e: '🔌', c: '#14a44d', ov: '[amenity=charging_station]', ph: ['amenity:charging_station'], q: 'borne' },
+  mosque: { e: '🕌', c: '#00897b', ov: '[amenity=place_of_worship][religion=muslim]', ph: ['amenity:place_of_worship'], q: 'mosquée' },
+  hotel: { e: '🏨', c: '#7c4dff', ov: '["tourism"~"^(hotel|guest_house|hostel|apartment|motel)$"]', ph: ['tourism:hotel', 'tourism:guest_house', 'tourism:hostel', 'tourism:apartment'], q: 'hôtel' }
+};
+async function overpassNear(c, filter, radius, n) {
+  const ql = `[out:json][timeout:20];nwr(around:${radius},${c[1]},${c[0]})${filter};out center tags ${n};`;
+  let err;
+  for (const base of OVERPASS) {
+    try {
+      const j = await getJSON(base + '?data=' + encodeURIComponent(ql), 15000);
+      return (j.elements || []).map(e => ({ lat: e.lat ?? e.center?.lat, lon: e.lon ?? e.center?.lon, tg: e.tags || {}, id: e.type + e.id })).filter(r => r.lat != null);
+    } catch (e) { err = e; }
+  }
+  throw err;
+}
+async function photonNear(c, cat, radius, n) {
+  const dLat = radius / 111000, dLon = radius / (111000 * Math.cos(c[1] * Math.PI / 180));
+  const bbox = [c[0] - dLon, c[1] - dLat, c[0] + dLon, c[1] + dLat].map(v => v.toFixed(5)).join(',');
+  const tags = cat.ph.map(x => '&osm_tag=' + encodeURIComponent(x)).join('');
+  const j = await getJSON(`${API.photon}/api/?q=${encodeURIComponent(cat.q)}&bbox=${bbox}${tags}&limit=${n}&lat=${c[1]}&lon=${c[0]}`, 15000);
+  return (j.features || []).map(f => { const p = f.properties; return { lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0], id: 'p' + p.osm_id,
+    tg: { name: p.name, 'addr:street': p.street, 'addr:housenumber': p.housenumber, 'addr:city': p.city, [p.osm_key]: p.osm_value } }; });
+}
+/* OpenStreetMap places of one kind around c: Overpass and Photon race, the first non-empty answer wins. */
+async function findNear(key, c, radius = 1200, n = 40) {
+  const cat = CATS[key];
+  const nonEmpty = p => p.then(r => r.length ? r : Promise.reject(new Error('empty')));
+  let rows;
+  try { rows = await Promise.any([nonEmpty(overpassNear(c, cat.ov, radius, n)), nonEmpty(photonNear(c, cat, radius * 1.3, n))]); }
+  catch (e) { if (e.errors && e.errors.every(x => x.message === 'empty')) rows = []; else throw e; }
+  return rows.filter(r => r.tg.name || key === 'toilets' || key === 'atm' || key === 'ev').map(r => ({ ...r, d: hav(c, [r.lon, r.lat]) })).sort((a, b) => a.d - b.d).slice(0, 30);
+}
+const addrOf = tg => [[tg['addr:housenumber'], tg['addr:street']].filter(Boolean).join(' '), tg['addr:city']].filter(Boolean).join(', ');
+function poiExtra(r) {
+  const tg = r.tg, tel = (tg.phone || tg['contact:phone'] || '').split(';')[0].trim(), web = safeUrl(tg.website || tg['contact:website'] || '');
+  const bits = [];
+  if (tg.opening_hours) bits.push(`<p class="sub">🕒 ${t('openHours')}: ${esc(tg.opening_hours)}</p>`);
+  if (tg.stars) bits.push(`<p class="sub">${'★'.repeat(Math.min(5, parseInt(tg.stars) || 0))}</p>`);
+  const links = [tel ? `<a class="btn" href="tel:${esc(tel.replace(/[^\d+]/g, ''))}">📞 ${esc(tel)}</a>` : '', web ? `<a class="btn" href="${esc(web)}" target="_blank" rel="noopener noreferrer">🌐 ${esc(new URL(web).hostname.replace(/^www\./, ''))}${ico('ext')}</a>` : ''].filter(Boolean);
+  return bits.join('') + (links.length ? `<div class="btns">${links.join('')}</div>` : '');
+}
+let exploreRows = [], exploreKey = '';
+function poiPlace(r, key) {
+  const cat = CATS[key] || {};
+  showPlace({ name: r.tg.name || t(key), addr: [cat.e, addrOf(r.tg)].filter(Boolean).join(' '), lat: r.lat, lon: r.lon,
+    extra: poiExtra(r) + (key === 'hotel' ? `<div class="btns">${stayLinks(r.tg.name ? r.tg.name + ' ' + (r.tg['addr:city'] || '') : '')}</div>` : '') }, true);
+}
+function exploreSheet() {
+  S.tab = 'map'; renderTabs(); clearPoi();
+  const keys = ['restaurant', 'halal', 'desi', 'cafe', 'bakery', 'supermarket', 'pharmacy', 'hospital', 'atm', 'toilets', 'ev', 'mosque', 'hotel'];
+  openSheet(`<div class="hero"><span class="big" style="--c:linear-gradient(135deg,#ff5d73,#ffc531)">${ico('search')}</span><span><h2 style="margin:0">${t('explore')}</h2><span class="sub">${t('exploreSub')}</span></span></div>
+    <div class="grid3 cats">${keys.map(k => `<button class="cat" data-act="cat" data-k="${k}" style="--c:${CATS[k].c}"><i>${CATS[k].e}</i>${t(k)}</button>`).join('')}</div>
+    <p class="sub">OpenStreetMap</p>`, 'explore');
+}
+async function catSheet(key, at) {
+  S.tab = 'map'; renderTabs();
+  const c = at || centerOrHere(), cat = CATS[key];
+  const head = `<div class="hero"><button class="big" data-act="explore" style="--c:${cat.c};border:0;font-size:28px">${cat.e}</button><span><h2 style="margin:0">${t(key)}</h2><span class="sub">${t('explore')} · OpenStreetMap</span></span></div>`;
+  openSheet(head + `<p class="note">…</p>`, 'explore');
+  if (!S.online) { body.innerHTML = head + `<p class="note">${t('offline')}</p>`; return; }
+  try {
+    const rows = await findNear(key, c, key === 'hospital' || key === 'mosque' || key === 'desi' || key === 'halal' ? 3000 : 1200);
+    if (sheetView !== 'explore') return;
+    clearPoi(); exploreRows = rows; exploreKey = key;
+    rows.forEach(r => { const { el, m } = mk('poi', `<span>${cat.e}</span>`, 'bottom'); el.style.setProperty('--c', cat.c); el.addEventListener('click', ev => { ev.stopPropagation(); poiPlace(r, key); }); poiMks.push(m.setLngLat([r.lon, r.lat]).addTo(map)); });
+    body.innerHTML = head + (rows.length ? rows.map((r, i) => `<button class="row" style="padding-inline:0" data-act="poiGo" data-i="${i}"><span class="ic" style="font-size:20px">${cat.e}</span>
+      <span class="grow"><b>${esc(r.tg.name || t(key))}</b><small>${esc([addrOf(r.tg), r.tg.opening_hours === '24/7' ? '24/7' : ''].filter(Boolean).join(' · '))}</small></span><span class="d">${fmtDist(r.d)}</span></button>`).join('') : `<p class="note">${t('noResults')}</p>`);
+    if (rows.length) fitTo(rows.slice(0, 12).map(r => [r.lon, r.lat]).concat([c]));
+  } catch (e) { console.warn(e); if (sheetView === 'explore') body.innerHTML = head + `<p class="note">${t('exploreErr')}</p>`; }
+}
+
+/* ================= places to stay: hotels nearby + Airbnb / Booking search links ================= */
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const stay = { inD: '', outD: '', guests: 2, area: '', c: null };
+function stayUrls(q) {
+  const s = encodeURIComponent(q || stay.area || 'France'), dates = stay.inD && stay.outD && stay.outD > stay.inD;
+  return {
+    airbnb: `https://www.airbnb.fr/s/${s}/homes?adults=${stay.guests}${dates ? `&checkin=${stay.inD}&checkout=${stay.outD}` : ''}`,
+    booking: `https://www.booking.com/searchresults.html?ss=${s}&group_adults=${stay.guests}&no_rooms=1${dates ? `&checkin=${stay.inD}&checkout=${stay.outD}` : ''}`
+  };
+}
+const extA = (u, label, cls = '') => `<a class="btn ${cls}" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${label}${ico('ext')}</a>`;
+function stayLinks(q) { const u = stayUrls(q); return extA(u.airbnb, '🏠 ' + esc(t('airbnb')), 'stay-a') + extA(u.booking, '🛏️ ' + esc(t('booking')), 'stay-b'); }
+function renderStayLinks() { const el = $('stayLinks'); if (el) el.innerHTML = stayLinks(); const a = $('stayArea'); if (a) a.textContent = stay.area || '…'; }
+async function staysSheet(at) {
+  S.tab = 'map'; renderTabs();
+  const c = at || centerOrHere(); stay.c = c;
+  if (!stay.inD) { const d = new Date(); stay.inD = ymd(d); d.setDate(d.getDate() + 1); stay.outD = ymd(d); }
+  const head = `<div class="hero"><span class="big" style="--c:linear-gradient(135deg,#ff5d73,#ff8a5c)">🏠</span><span><h2 style="margin:0">${t('stays')}</h2><span class="sub" id="stayArea">${esc(stay.area || '…')}</span></span></div>
+    <div class="stayform"><label>${t('checkin')}<input type="date" id="sIn" value="${stay.inD}" min="${ymd(new Date())}"></label>
+      <label>${t('checkout')}<input type="date" id="sOut" value="${stay.outD}" min="${stay.inD}"></label>
+      <label>${t('guests')}<select id="sG">${[1, 2, 3, 4, 5, 6, 8].map(n => `<option ${n === stay.guests ? 'selected' : ''}>${n}</option>`).join('')}</select></label></div>
+    <div class="btns" id="stayLinks">${stayLinks()}</div>
+    <p class="note" style="padding:0 0 6px">${t('staysInfo')}</p>
+    <h3>${t('hotelsNear')}</h3><div id="stayList"><p class="note">…</p></div>`;
+  openSheet(head, 'stays');
+  const sync = () => { stay.inD = $('sIn').value; stay.outD = $('sOut').value; stay.guests = +$('sG').value; $('sOut').min = stay.inD; if (stay.outD <= stay.inD) { const d = new Date(stay.inD); d.setDate(d.getDate() + 1); stay.outD = $('sOut').value = ymd(d); } renderStayLinks(); };
+  ['sIn', 'sOut', 'sG'].forEach(id => $(id).addEventListener('change', sync));
+  if (!S.online) { $('stayList').innerHTML = `<p class="note">${t('offline')}</p>`; return; }
+  reverseCity(c).then(city => { if (city && stay.c === c) { stay.area = city; renderStayLinks(); } });
+  try {
+    const rows = await findNear('hotel', c, 1500);
+    if (sheetView !== 'stays') return;
+    clearPoi(); exploreRows = rows; exploreKey = 'hotel';
+    rows.forEach(r => { const { el, m } = mk('poi', '<span>🏨</span>', 'bottom'); el.style.setProperty('--c', CATS.hotel.c); el.addEventListener('click', ev => { ev.stopPropagation(); poiPlace(r, 'hotel'); }); poiMks.push(m.setLngLat([r.lon, r.lat]).addTo(map)); });
+    const kind = tg => ({ hotel: t('hotel'), guest_house: 'Guest house', hostel: 'Hostel', apartment: 'Apartment', motel: 'Motel' }[tg.tourism] || '');
+    $('stayList').innerHTML = rows.length ? rows.map((r, i) => `<button class="row" style="padding-inline:0" data-act="poiGo" data-i="${i}"><span class="ic" style="font-size:20px">🏨</span>
+      <span class="grow"><b>${esc(r.tg.name || t('hotel'))}</b><small>${esc([kind(r.tg), r.tg.stars ? '★'.repeat(Math.min(5, parseInt(r.tg.stars) || 0)) : '', addrOf(r.tg)].filter(Boolean).join(' · '))}</small></span><span class="d">${fmtDist(r.d)}</span></button>`).join('') : `<p class="note">${t('noResults')}</p>`;
+    if (rows.length) fitTo(rows.slice(0, 12).map(r => [r.lon, r.lat]).concat([c]));
+  } catch (e) { console.warn(e); if (sheetView === 'stays') $('stayList').innerHTML = `<p class="note">${t('exploreErr')}</p>`; }
+}
+async function reverseCity(c) {
+  try {
+    const j = await getJSON(`${API.geoFR}/reverse?lat=${c[1]}&lon=${c[0]}&limit=1`, 6000), p = j.features?.[0]?.properties;
+    if (p && p.city) return p.city.replace(/ \d+e Arrondissement$/i, '');
+  } catch {}
+  try { const j = await getJSON(`${API.photon}/reverse?lat=${c[1]}&lon=${c[0]}`, 8000), p = j.features?.[0]?.properties; return p ? (p.city || p.county || p.state || '') : ''; } catch { return ''; }
+}
+
+/* ================= bike & scooter sharing (Vélib' and others, live via Transitous / GBFS) ================= */
+const FF = { BICYCLE: '🚲', CARGO_BICYCLE: '🚲', SCOOTER_STANDING: '🛴', SCOOTER_SEATED: '🛵', SCOOTER: '🛵', MOPED: '🛵', CAR: '🚗' };
+const provColor = name => { let h = 0; for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) % 360; return `hsl(${h} 70% 42%)`; };
+let bikeRows = [];
+async function bikesSheet(at) {
+  S.tab = 'map'; renderTabs();
+  const c = at || centerOrHere();
+  const head = `<div class="hero"><span class="big" style="--c:linear-gradient(135deg,#0fbf86,#0a9f6e)">🚲</span><span><h2 style="margin:0">${t('bikes')}</h2><span class="sub">${t('bikesSub')}</span></span></div>`;
+  openSheet(head + `<p class="note">…</p>`, 'bikes');
+  if (!S.online) { body.innerHTML = head + `<p class="note">${t('offline')}</p>`; return; }
+  try {
+    const dLat = 0.0075, dLon = 0.011;
+    const j = await getJSON(`${API.motis}/v1/rentals?min=${(c[1] - dLat).toFixed(5)},${(c[0] - dLon).toFixed(5)}&max=${(c[1] + dLat).toFixed(5)},${(c[0] + dLon).toFixed(5)}`, 15000);
+    if (sheetView !== 'bikes') return;
+    const prov = Object.fromEntries((j.providers || []).map(p => [p.id, p]));
+    const pname = id => { const p = prov[id]; if (!p) return id; if (/velib/i.test(id)) return 'Vélib’ Métropole'; return p.groupId || p.name || id; };
+    const stations = (j.stations || []).filter(s => s.numVehiclesAvailable > 0).map(s => ({ ...s, name: /^id_|^\d+$|missing/i.test(s.name || '') ? '' : titleCase(s.name || ''), pn: pname(s.providerId), d: hav(c, [s.lon, s.lat]) })).sort((a, b) => a.d - b.d).slice(0, 25);
+    const veh = (j.vehicles || []).filter(v => !v.isDisabled && !v.isReserved).map(v => ({ ...v, pn: pname(v.providerId), d: hav(c, [v.lon, v.lat]) })).sort((a, b) => a.d - b.d);
+    clearPoi();
+    veh.slice(0, 80).forEach(v => { const { el, m } = mk('bv', FF[v.formFactor] || '🚲'); el.style.setProperty('--c', provColor(v.pn)); el.title = v.pn; poiMks.push(m.setLngLat([v.lon, v.lat]).addTo(map)); });
+    stations.forEach((s, i) => { const { el, m } = mk('bk', `${FF[s.formFactors?.[0]] || '🚲'}<b>${s.numVehiclesAvailable}</b>`, 'bottom'); el.addEventListener('click', ev => { ev.stopPropagation(); bikePlace(s); }); poiMks.push(m.setLngLat([s.lon, s.lat]).addTo(map)); });
+    bikeRows = stations;
+    const groups = {};
+    veh.forEach(v => { const g = groups[v.pn] ||= { n: 0, d: v.d, ff: new Set(), url: safeUrl(prov[v.providerId]?.url || '') }; g.n++; g.ff.add(v.formFactor); });
+    const free = Object.entries(groups).sort((a, b) => a[1].d - b[1].d);
+    body.innerHTML = head + (!stations.length && !free.length ? `<p class="note">${t('noBikes')}</p>` : '')
+      + (stations.length ? `<h3>${t('docks')}</h3>` + stations.map((s, i) => `<button class="row" style="padding-inline:0" data-act="bikeGo" data-i="${i}"><span class="ic bkn">${s.numVehiclesAvailable}</span>
+        <span class="grow"><b>${esc(s.name || s.pn)}</b><small>${esc(s.pn)} · ${s.numVehiclesAvailable} ${t('bikesAvail')}</small></span><span class="d">${fmtDist(s.d)}</span></button>`).join('') : '')
+      + (free.length ? `<h3>${t('freeFloat')}</h3>` + free.map(([n, g]) => `<div class="row" style="padding-inline:0"><span class="ic" style="background:${provColor(n)};color:#fff;font-size:18px">${[...g.ff].map(f => FF[f] || '🚲').filter((x, i, a) => a.indexOf(x) === i).join('')}</span>
+        <span class="grow"><b>${esc(n)}</b><small>${g.n} · ${fmtDist(g.d)}</small></span>${g.url ? `<a class="ib" href="${esc(g.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(n)}">${ico('ext')}</a>` : ''}</div>`).join('') : '')
+      + `<p class="sub" style="margin-top:10px">GBFS · Transitous</p>`;
+    const pts = stations.slice(0, 10).map(s => [s.lon, s.lat]).concat(veh.slice(0, 10).map(v => [v.lon, v.lat]));
+    if (pts.length) fitTo(pts.concat([c]));
+  } catch (e) { console.warn(e); if (sheetView === 'bikes') body.innerHTML = head + `<p class="note">${t('bikeErr')}</p>`; }
+}
+function bikePlace(s) {
+  showPlace({ name: s.name || s.pn, addr: `${s.pn} · ${s.numVehiclesAvailable} ${t('bikesAvail')}`, lat: s.lat, lon: s.lon,
+    extra: `<div class="btns"><span class="price" style="--c:#0fbf86">🚲 ${s.numVehiclesAvailable}</span></div>` }, true);
+}
+
+/* ================= weather (Open-Meteo) ================= */
+const WX = c => c === 0 ? [0, '☀️'] : c <= 2 ? [1, '⛅'] : c === 3 ? [2, '☁️'] : c <= 48 ? [3, '🌫️'] : c <= 57 ? [4, '🌦️'] : c <= 67 ? [5, '🌧️'] : c <= 77 ? [6, '❄️'] : c <= 82 ? [7, '🌦️'] : c <= 86 ? [6, '🌨️'] : [8, '⛈️'];
+const wxName = c => (TXT[S.lang].wx || TXT.en.wx)[WX(c)[0]];
+async function getWeather(c) {
+  const u = `${API.meteo}?latitude=${c[1].toFixed(3)}&longitude=${c[0].toFixed(3)}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,is_day,precipitation,relative_humidity_2m`
+    + `&hourly=temperature_2m,weather_code,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=5`;
+  return getJSON(u, 10000);
+}
+/* live weather widget: always on screen, for the open place, the area you are looking at, or where you are */
+const wxCache = {};
+let wxSeq = 0, wxT, wxAt = null;
+function wxTarget() {
+  if (S.place && ['place', 'explore', 'stays', 'bikes'].includes(sheetView)) return { c: [S.place.lon, S.place.lat], name: S.place.name, place: true };
+  if (sheetView === 'board' && boardStop) return { c: [boardStop.lon, boardStop.lat], name: boardStop.name, place: true };
+  if ((sheetView === 'dir' || sheetView === 'steps') && S.to) return { c: [S.to.lon, S.to.lat], name: '→ ' + S.to.name, place: true };
+  const me = here(), mc = map.getCenter().toArray();
+  if (!me || (S.follow === 0 && hav(me, mc) > 4000)) return { c: mc };
+  return { c: me, me: true };
+}
+async function wxFor(c) {
+  const k = c[0].toFixed(2) + ',' + c[1].toFixed(2), hit = wxCache[k];
+  if (hit && Date.now() - hit.t < 10 * 6e4) return hit;
+  const u = `${API.meteo}?latitude=${c[1].toFixed(3)}&longitude=${c[0].toFixed(3)}&current=temperature_2m,apparent_temperature,weather_code,is_day,wind_speed_10m,relative_humidity_2m&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1`;
+  const j = await getJSON(u, 10000);
+  const cu = j.current, w = { t: Date.now(), c, temp: cu.temperature_2m, feels: cu.apparent_temperature, code: cu.weather_code, day: cu.is_day, wind: cu.wind_speed_10m, hum: cu.relative_humidity_2m,
+    hi: j.daily?.temperature_2m_max?.[0], lo: j.daily?.temperature_2m_min?.[0], city: '' };
+  wxCache[k] = w; store.set('wx', w);
+  reverseCity(c).then(city => { w.city = city || ''; store.set('wx', w); if (wxAt === c) updateWx(0); }).catch(() => {});
+  return w;
+}
+const wxIcon = w => w.day === 0 && w.code <= 1 ? '🌙' : WX(w.code)[1];
+function renderWx(w, tg) {
+  const el = $('wxBox'); if (!w) { el.hidden = true; return; }
+  const f = Math.round(w.feels), warn = f >= 32 ? `<em class="hot">🔥 ${t('heatWarn')}</em>` : f <= -3 ? `<em class="cold">🥶 ${t('coldWarn')}</em>` : '';
+  const where = tg?.place ? tg.name : (w.city || '') + (tg?.me ? ' 📍' : '');
+  el.innerHTML = `<span class="wi">${wxIcon(w)}</span><span class="wt"><b>${Math.round(w.temp)}°</b><small>${t('feels')} ${f}°</small></span>${where ? `<span class="wl">${esc(where)}</span>` : ''}${warn}`;
+  el.title = wxName(w.code); el.hidden = false; wxAt = w.c;
+}
+function updateWx(delay = 0) {
+  clearTimeout(wxT);
+  wxT = setTimeout(async () => {
+    wxT = null;
+    const tg = wxTarget(), seq = ++wxSeq;
+    if (!S.online) { const w = store.get('wx', null); if (w) renderWx(w); return; }
+    try { const w = await wxFor(tg.c); if (seq === wxSeq) renderWx(w, tg); } catch (e) { console.warn(e); }
+  }, delay);
+}
+map.on('moveend', () => { if (!S.nav && !wxT) updateWx(1200); });
+setInterval(() => updateWx(0), 10 * 6e4);
+async function weatherSheet(at) {
+  S.tab = 'map'; renderTabs();
+  const c = at || here() || centerOrHere();
+  const head = n => `<div class="hero"><span class="big" style="--c:linear-gradient(135deg,#1ab2ff,#0a6cff);font-size:28px">🌤️</span><span><h2 style="margin:0">${t('weather')}</h2><span class="sub">${esc(n || '…')}</span></span></div>`;
+  openSheet(head() + `<p class="note">…</p>`, 'weather');
+  if (!S.online) { body.innerHTML = head() + `<p class="note">${t('offline')}</p>`; return; }
+  try {
+    const [j, city] = await Promise.all([getWeather(c), reverseCity(c)]);
+    if (sheetView !== 'weather') return;
+    const cu = j.current, loc = S.lang === 'fr' ? 'fr-FR' : S.lang === 'bn' ? 'bn-BD' : 'en-GB';
+    const nowI = Math.max(0, j.hourly.time.findIndex(x => x >= cu.time.slice(0, 13)));
+    const hours = j.hourly.time.slice(nowI, nowI + 12).map((tm, k) => { const i = nowI + k; return `<div class="hr"><small>${k ? tm.slice(11, 16) : t('now')}</small><i>${WX(j.hourly.weather_code[i])[1]}</i><b>${Math.round(j.hourly.temperature_2m[i])}°</b><small class="pp2">${j.hourly.precipitation_probability[i] ?? 0}%</small></div>`; }).join('');
+    const days = j.daily.time.map((d, i) => `<div class="day"><span>${i ? new Date(d + 'T12:00').toLocaleDateString(loc, { weekday: 'short', day: 'numeric' }) : t('today')}</span><i>${WX(j.daily.weather_code[i])[1]}</i>
+      <small>💧${j.daily.precipitation_probability_max[i] ?? 0}%</small><span class="tmm"><b>${Math.round(j.daily.temperature_2m_max[i])}°</b> <small>${Math.round(j.daily.temperature_2m_min[i])}°</small></span></div>`).join('');
+    body.innerHTML = head(city) + `<div class="wxnow"><i>${WX(cu.weather_code)[1]}</i><b>${Math.round(cu.temperature_2m)}°</b><span><b>${esc(wxName(cu.weather_code))}</b><small>${t('feels')} ${Math.round(cu.apparent_temperature)}° · ${t('wind')} ${Math.round(cu.wind_speed_10m)} km/h · 💧${cu.relative_humidity_2m}%</small></span></div>
+      <h3>${t('next12')}</h3><div class="hours">${hours}</div><h3>${t('days5')}</h3>${days}<p class="sub" style="margin-top:10px">Open-Meteo · Météo-France</p>`;
+  } catch (e) { console.warn(e); if (sheetView === 'weather') body.innerHTML = head() + `<p class="note">${t('weatherErr')}</p>`; }
+}
+
+/* ================= SOS / emergency (France) ================= */
+const SOS = [['112', 'sos112', '#e0243a'], ['15', 'sos15', '#ff5d73'], ['17', 'sos17', '#0a6cff'], ['18', 'sos18', '#ff8a1f'], ['114', 'sos114', '#7c4dff'], ['3624', 'sos3624', '#0fbf86'], ['115', 'sos115', '#5b6b82']];
+async function sosSheet() {
+  S.tab = 'map'; renderTabs();
+  const m = here();
+  openSheet(`<div class="hero"><span class="big" style="--c:linear-gradient(135deg,#ff3b4f,#c4102a);font-size:26px">🆘</span><span><h2 style="margin:0">${t('sos')}</h2><span class="sub">${t('sosSub')}</span></span></div>
+    ${SOS.map(([n, k, c]) => `<a class="sos" href="${n === '114' ? 'sms:114' : 'tel:' + n}" style="--c:${c}"><b>${n}</b><span>${t(k)}</span>${ico('phone')}</a>`).join('')}
+    <p class="note" style="padding:6px 0">${t('sosNote')}</p>
+    <h3>${t('myPos')}</h3><p class="sub" id="sosPos">${m ? `${m[1].toFixed(5)}, ${m[0].toFixed(5)}` : t('needLoc')}</p>
+    <div class="btns"><button class="btn pri" style="flex:1" data-act="sosShare">${ico('share')}${t('shareLoc')}</button></div>
+    <div class="btns"><button class="btn" style="flex:1" data-act="cat" data-k="hospital">🏥 ${t('nearHosp')}</button><button class="btn" style="flex:1" data-act="cat" data-k="pharmacy">💊 ${t('nearPharm')}</button></div>`, 'sos', true);
+  if (!m) { startGPS(false); return; }
+  if (S.online) try { const r = await reverse(m[1], m[0]); if (r && $('sosPos') && sheetView === 'sos') $('sosPos').textContent = `${r.name}, ${r.addr} — ${m[1].toFixed(5)}, ${m[0].toFixed(5)}`; } catch {}
+}
 
 /* ================= turn-by-turn ================= */
 function instr(step) {
@@ -1279,11 +1561,14 @@ function menuSheet() {
   const row = (p, icon, i, label) => p ? `<div class="row" style="padding-inline:0"><span class="ic">${ico(icon)}</span><button class="grow" style="border:0;background:none;text-align:start;padding:0" data-act="goSaved" data-i="${i}"><b>${esc(label || p.name)}</b><small>${esc(label ? p.name : p.addr || '')}</small></button><button class="ib" data-act="delSaved" data-i="${i}" aria-label="${t('unsave')}">${ico('trash')}</button></div>`
     : `<div class="row" style="padding-inline:0"><span class="ic">${ico(icon)}</span><span class="grow"><b>${esc(label)}</b><small>${t('notSet')}</small></span></div>`;
   openSheet(`<div class="hero"><span class="big" style="padding:0;overflow:hidden"><img src="icons/icon.svg" alt="" width="52" height="52"></span><span><h2 style="margin:0">Joy Map</h2><span class="sub">${t('settings')}</span></span></div>
+    <div class="grid3 cats svc">${[['stays', '🏠', '#ff5d73'], ['bikes', '🚲', '#0fbf86'], ['explore', '🍽️', '#ff8a1f'], ['weather', '🌤️', '#1ab2ff'], ['tickets', '🎫', '#7c4dff'], ['sos', '🆘', '#e0243a']]
+      .map(([k, e, c]) => `<button class="cat" data-act="${k}" style="--c:${c}"><i>${e}</i>${t(k)}</button>`).join('')}</div>
     <div class="set"><label for="lang">${t('language')}</label><select id="lang"><option value="bn">বাংলা</option><option value="fr">Français</option><option value="en">English</option></select></div>
     <div class="set"><label for="sVoice">${t('voice')}</label><input type="checkbox" class="sw" id="sVoice" ${S.voice ? 'checked' : ''}></div>
     <div class="set"><label for="sBeep">${t('speedAlert')}</label><input type="checkbox" class="sw" id="sBeep" ${S.speedBeep ? 'checked' : ''}></div>
     <div class="set"><label for="sToll">${t('avoidTolls')}</label><input type="checkbox" class="sw" id="sToll" ${S.avoidTolls ? 'checked' : ''}></div>
     <div class="set"><label for="sMw">${t('avoidMotorways')}</label><input type="checkbox" class="sw" id="sMw" ${S.avoidMotorways ? 'checked' : ''}></div>
+    <div class="set"><label for="sWc">♿ ${t('wheelchair')}</label><input type="checkbox" class="sw" id="sWc" ${S.wheelchair ? 'checked' : ''}></div>
     <h3>${t('saved')}</h3>
     ${row(home, 'home', S.saved.indexOf(home), t('home'))}${row(work, 'work', S.saved.indexOf(work), t('work'))}
     ${favs.map(p => row(p, 'star', S.saved.indexOf(p))).join('')}
@@ -1292,7 +1577,7 @@ function menuSheet() {
   const lang = $('lang'); lang.value = S.lang;
   lang.addEventListener('change', () => { S.lang = lang.value; store.set('lang', S.lang); applyLang(); menuSheet(); });
   const sw = (id, key) => $(id).addEventListener('change', e => { S[key] = e.target.checked; store.set(key, S[key]); });
-  sw('sVoice', 'voice'); sw('sBeep', 'speedBeep'); sw('sToll', 'avoidTolls'); sw('sMw', 'avoidMotorways');
+  sw('sVoice', 'voice'); sw('sBeep', 'speedBeep'); sw('sToll', 'avoidTolls'); sw('sMw', 'avoidMotorways'); sw('sWc', 'wheelchair');
 }
 function applyLang() { root.lang = S.lang; $('whereTxt').textContent = t('where'); renderChips(); renderTabs(); setNet(); }
 function savePlace(p, kind) {
@@ -1340,6 +1625,19 @@ const ACT = {
   fuelType: el => { S.fuelType = el.dataset.k; store.set('fuelType', S.fuelType); fuelSheet(); },
   fuelGo: el => { const r = fuelRows[+el.dataset.i]; if (r) fuelPlace(r, fuelLabel); },
   parking: () => parkingSheet(),
+  stays: () => staysSheet(),
+  staysHere: () => S.place && staysSheet([S.place.lon, S.place.lat]),
+  bikes: () => bikesSheet(),
+  bikesHere: () => S.place && bikesSheet([S.place.lon, S.place.lat]),
+  bikeGo: el => { const r = bikeRows[+el.dataset.i]; if (r) bikePlace(r); },
+  explore: () => exploreSheet(),
+  cat: el => catSheet(el.dataset.k),
+  poiGo: el => { const r = exploreRows[+el.dataset.i]; if (r) poiPlace(r, exploreKey); },
+  weather: () => weatherSheet(),
+  wxBox: () => weatherSheet(wxAt || undefined),
+  wxHere: () => S.place && weatherSheet([S.place.lon, S.place.lat]),
+  sos: () => sosSheet(),
+  sosShare: () => { const m = here(); if (!m) { startGPS(false); return toast(t('locating')); } share(`🆘 ${t('myPos')}: ${m[1].toFixed(5)}, ${m[0].toFixed(5)}`, `https://www.openstreetmap.org/?mlat=${m[1].toFixed(5)}&mlon=${m[0].toFixed(5)}#map=18/${m[1].toFixed(5)}/${m[0].toFixed(5)}`, 'Joy Map SOS'); },
   parkHere: () => S.place && parkingSheet([S.place.lon, S.place.lat]),
   parkGo: el => { const r = parkRows[+el.dataset.i]; if (r) parkPlace(r); },
   dirTo: () => S.place && openDirections(S.place),
@@ -1390,6 +1688,7 @@ document.addEventListener('click', e => {
 
 /* ================= start ================= */
 applyLang(); setNet(); drawReports(); voiceBtn(); syncH();
+{ const w = store.get("wx", null); if (w) renderWx(w); } updateWx(1500);
 {
   const m = location.hash.match(/pin=(-?[\d.]+),(-?[\d.]+)/);
   if (m) map.once('load', () => showPlace({ name: t('pinned'), addr: '', lat: +m[1], lon: +m[2] }, true));
