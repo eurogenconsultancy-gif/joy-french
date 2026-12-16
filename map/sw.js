@@ -1,5 +1,5 @@
 /* Joy Map service worker: app works offline, map tiles are cached as you use the map. */
-const VERSION = 'bs-shell-v3';
+const VERSION = 'bs-shell-v4';
 const TILES = 'bs-tiles-v1';
 const SHELL = ['./', 'index.html', 'app.js', 'style.css', 'manifest.webmanifest',
   'vendor/maplibre-gl.js', 'fonts/fonts.css', 'fonts/baloo-da-2-bengali-500-normal.woff2', 'fonts/baloo-da-2-bengali-700-normal.woff2', 'fonts/baloo-da-2-bengali-800-normal.woff2', 'fonts/baloo-da-2-latin-500-normal.woff2', 'fonts/baloo-da-2-latin-700-normal.woff2', 'fonts/baloo-da-2-latin-800-normal.woff2', 'vendor/maplibre-gl.css', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];

@@ -40,7 +40,8 @@ bn: { where:'কোথায় যাবেন?', search:'জায়গা, �
   nearby:'আমার আশেপাশে', favStops:'প্রিয় স্টপ', trafficInfo:'ট্রাফিক তথ্য', noAlerts:'আশেপাশের লাইনে কোনো সমস্যা নেই', now:'এখন', cancelled:'বাতিল', searchStop:'স্টপ বা স্টেশন খুঁজুন', planTrip:'যাত্রা পরিকল্পনা', goThere:'এখানে যান', refresh:'আপডেট',
   all:'সব', metro:'মেট্রো', rer:'RER/ট্রেন', tram:'ট্রাম', bus:'বাস', noDeps:'এখন কোনো যাত্রা নেই', addFav:'প্রিয়তে রাখুন', favAdded:'প্রিয় স্টপে যোগ হয়েছে', nearbyHint:'আশেপাশের স্টপ দেখতে লোকেশন চালু করুন',
   cheapest:'সবচেয়ে কম দাম', updated:'আপডেট', open24:'২৪ ঘণ্টা খোলা', fuelErr:'তেলের দাম আনা যায়নি', parkErr:'পার্কিং তথ্য এখন পাওয়া যাচ্ছে না', free:'ফ্রি', paid:'টাকা লাগে', places:'জায়গা', parkNear:'কাছের পার্কিং',
-  etaShare:'আমি পৌঁছাব', tooFast:'গতি কমান!', km:'কিমি' },
+  etaShare:'আমি পৌঁছাব', tooFast:'গতি কমান!', km:'কিমি',
+  tickets:'টিকিট', buyTicket:'টিকিট কিনুন', ticketTrip:'এই যাত্রার টিকিট কিনুন', ticketInfo:'টিকিট কেনা হবে অফিসিয়াল অ্যাপ বা ওয়েবসাইটে। Joy Map কোনো টাকা নেয় না, আপনার কার্ডের তথ্যও দেখে না।', officialSellers:'অফিসিয়াল টিকিট বিক্রেতা', localNets:'এই এলাকার পরিবহন', idfmDesc:'প্যারিস ও Île-de-France: মেট্রো, RER, ট্রাম, বাস, Navigo পাস', ratpDesc:'প্যারিসের মেট্রো, বাস, ট্রাম', sncfDesc:'সারা ফ্রান্সের ট্রেন: TGV, TER, Intercités, OUIGO', ticketTip:'প্যারিসে সবচেয়ে সহজ: অফিসিয়াল Île-de-France Mobilités অ্যাপ দিয়ে ফোনেই টিকিট কিনে Navigo Easy বা ফোন দিয়ে চলা যায়।' },
 fr: { where:'Où allez-vous ?', search:'Lieu, adresse ou station', myLoc:'Ma position', directions:'Itinéraire', save:'Enregistrer', unsave:'Retirer', share:'Partager', start:'C’est parti !', preview:'Aperçu',
   car:'Voiture', bike:'Vélo', walk:'À pied', transit:'Transports', depAt:'Départ à', steps:'Étapes', noRoute:'Aucun itinéraire trouvé', routeErr:'Itinéraire indisponible — vérifiez la connexion',
   tabMap:'Carte', tabTransit:'Transports', tabMe:'Moi', home:'Domicile', work:'Travail', saved:'Favoris', recent:'Récents', fuel:'Carburant', parking:'Parking', stations:'stations',
@@ -55,7 +56,8 @@ fr: { where:'Où allez-vous ?', search:'Lieu, adresse ou station', myLoc:'Ma pos
   nearby:'Autour de moi', favStops:'Arrêts favoris', trafficInfo:'Info trafic', noAlerts:'Trafic normal sur les lignes proches', now:'à quai', cancelled:'supprimé', searchStop:'Chercher un arrêt ou une gare', planTrip:'Itinéraire', goThere:'Y aller', refresh:'Actualiser',
   all:'Tout', metro:'Métro', rer:'RER/Train', tram:'Tram', bus:'Bus', noDeps:'Aucun départ prochainement', addFav:'Ajouter aux favoris', favAdded:'Arrêt ajouté aux favoris', nearbyHint:'Activez la localisation pour voir les arrêts proches',
   cheapest:'Le moins cher', updated:'mis à jour', open24:'24h/24', fuelErr:'Prix des carburants indisponibles', parkErr:'Parkings indisponibles pour le moment', free:'gratuit', paid:'payant', places:'places', parkNear:'Parkings proches',
-  etaShare:'J’arrive à', tooFast:'Ralentissez !', km:'km' },
+  etaShare:'J’arrive à', tooFast:'Ralentissez !', km:'km',
+  tickets:'Billets', buyTicket:'Acheter un billet', ticketTrip:'Acheter le billet de ce trajet', ticketInfo:'L’achat se fait sur l’application ou le site officiel. Joy Map ne prend aucun paiement et ne voit pas votre carte.', officialSellers:'Vendeurs officiels', localNets:'Réseaux de cette zone', idfmDesc:'Paris et Île-de-France : métro, RER, tram, bus, passe Navigo', ratpDesc:'Métro, bus et tram parisiens', sncfDesc:'Trains dans toute la France : TGV, TER, Intercités, OUIGO', ticketTip:'À Paris, le plus simple : l’application officielle Île-de-France Mobilités pour acheter et valider avec Navigo Easy ou votre téléphone.' },
 en: { where:'Where to?', search:'Place, address or station', myLoc:'My location', directions:'Directions', save:'Save', unsave:'Remove', share:'Share', start:'Go!', preview:'Preview',
   car:'Drive', bike:'Bike', walk:'Walk', transit:'Transit', depAt:'Depart at', steps:'Steps', noRoute:'No route found', routeErr:'Could not get a route — check your connection',
   tabMap:'Map', tabTransit:'Transit', tabMe:'Me', home:'Home', work:'Work', saved:'Saved', recent:'Recent', fuel:'Fuel prices', parking:'Parking', stations:'stations',
@@ -70,7 +72,8 @@ en: { where:'Where to?', search:'Place, address or station', myLoc:'My location'
   nearby:'Near me', favStops:'Favourite stops', trafficInfo:'Service updates', noAlerts:'Good service on nearby lines', now:'now', cancelled:'cancelled', searchStop:'Search a stop or station', planTrip:'Plan a trip', goThere:'Go there', refresh:'Refresh',
   all:'All', metro:'Metro', rer:'RER/Train', tram:'Tram', bus:'Bus', noDeps:'No departures soon', addFav:'Add to favourites', favAdded:'Stop added to favourites', nearbyHint:'Turn on location to see nearby stops',
   cheapest:'Cheapest', updated:'updated', open24:'24/7', fuelErr:'Fuel prices unavailable', parkErr:'Parking info unavailable right now', free:'free', paid:'paid', places:'spaces', parkNear:'Nearby parking',
-  etaShare:'I’ll arrive at', tooFast:'Slow down!', km:'km' }
+  etaShare:'I’ll arrive at', tooFast:'Slow down!', km:'km',
+  tickets:'Tickets', buyTicket:'Buy ticket', ticketTrip:'Buy the ticket for this trip', ticketInfo:'Tickets are bought in the official app or website. Joy Map takes no payment and never sees your card.', officialSellers:'Official ticket sellers', localNets:'Transport networks here', idfmDesc:'Paris & Île-de-France: metro, RER, tram, bus, Navigo passes', ratpDesc:'Paris metro, bus and tram', sncfDesc:'Trains across France: TGV, TER, Intercités, OUIGO', ticketTip:'In Paris the easiest way: the official Île-de-France Mobilités app to buy and validate with Navigo Easy or your phone.' }
 };
 const VOICE_LANG = { bn: 'bn-BD', fr: 'fr-FR', en: 'en-GB' };
 const INS = {
@@ -140,6 +143,8 @@ const P = {
   alert: '<path d="M12 3l10 18H2L12 3zM12 10v4.5m0 3v.5"/>',
   ok: '<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
   dl: '<path d="M12 4v11m-5-5l5 5 5-5M5 20h14"/>',
+  ticket: '<path d="M3 8a2 2 0 002-2h14a2 2 0 002 2v2a2 2 0 000 4v2a2 2 0 00-2 2H5a2 2 0 00-2-2v-2a2 2 0 000-4V8z"/><path d="M14 6v12" stroke-dasharray="2 2"/>',
+  ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/>',
   police: '<path d="M12 3l8 3v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-3z"/>',
   accident: '<path d="M4 15l3-7h10l3 7v3H4v-3zM12 3v2M5 4l1.5 1.5M19 4l-1.5 1.5"/>',
   jam: '<rect x="3" y="10" width="7" height="6" rx="1"/><rect x="14" y="10" width="7" height="6" rx="1"/><path d="M5 19h1m10 0h1"/>',
@@ -450,6 +455,7 @@ function renderChips() {
     `<button class="cp" data-act="chipHome"><i style="--c:#0a6cff">${ico('home')}</i>${t('home')}${d(home)}</button>`,
     `<button class="cp" data-act="chipWork"><i style="--c:#7c4dff">${ico('work')}</i>${t('work')}${d(work)}</button>`,
     `<button class="cp" data-act="tab" data-t="transit"><i style="--c:#0fbf86">${ico('transit')}</i>${t('tabTransit')}</button>`,
+    `<button class="cp" data-act="tickets"><i style="--c:#ff5d73">${ico('ticket')}</i>${t('tickets')}</button>`,
     `<button class="cp" data-act="fuel"><i style="--c:#ff8a1f">${ico('fuel')}</i>${t('fuel')}</button>`,
     `<button class="cp" data-act="parking"><i style="--c:#2a6de0">${ico('park')}</i>${t('parking')}</button>`,
     ...S.saved.filter(s => !s.kind).slice(0, 5).map(p => `<button class="cp" data-act="goSaved" data-i="${S.saved.indexOf(p)}"><i style="--c:#ffc531">${ico('star')}</i>${esc(p.name)}</button>`)
@@ -603,8 +609,7 @@ function renderDirections() {
   let list = '';
   if (S.mode === 'transit') {
     if (!S.online && !S.transit.length) list = `<p class="note">${t('transitOff')}</p>`;
-    list += S.transit.map((it, i) => transitCard(it, i)).join('');
-    if (S.tSel >= 0 && S.transit[S.tSel]) list += transitDetail(S.transit[S.tSel]);
+    list += S.transit.map((it, i) => transitCard(it, i) + (i === S.tSel ? transitDetail(it) : '')).join('');
   } else {
     list = S.routes.map((r, i) => `<button class="opt ${i === S.sel ? 'on' : ''}" data-act="selRoute" data-i="${i}">
       <span class="grow"><span class="t ${i === 0 ? 'fast' : ''}">${fmtDur(r.duration)}</span><small>${fmtDist(r.distance)}${routeVia(r) ? ' · ' + esc(routeVia(r)) : ''}</small>
@@ -725,6 +730,44 @@ function lineBadge(x) {
   return `<span class="ln ${cls}" style="background:${esc(col)};color:${esc(txt)}">${esc(name || '•')}</span>`;
 }
 function modeIco(m) { const k = modeKind(m); return `<span class="mi">${k === 'metro' ? 'M' : k === 'tram' ? 'T' : k === 'rer' ? ico('train') : ico('bus')}</span>`; }
+/* tickets: only official sellers' links (from the timetable data, or the operator's own site) */
+const SELLERS = [
+  { n: 'Île-de-France Mobilités', d: 'idfmDesc', u: 'https://www.iledefrance-mobilites.fr/', c: '#0a6cff' },
+  { n: 'RATP', d: 'ratpDesc', u: 'https://www.ratp.fr/', c: '#0fbf86' },
+  { n: 'SNCF Connect', d: 'sncfDesc', u: 'https://www.sncf-connect.com/', c: '#7c4dff' }
+];
+const safeUrl = u => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch { return ''; } };
+function ticketUrl(l) {
+  const tu = l.ticketUrls || {}, ua = navigator.userAgent;
+  const plat = /iPhone|iPad|iPod/.test(ua) ? tu.ios : /Android/.test(ua) ? tu.android : tu.web;
+  let u = safeUrl(plat || tu.web || l.agencyFareUrl || l.agencyUrl || '');
+  if (!u && /sncf|ter|tgv|ouigo|intercit/i.test((l.agencyName || '') + ' ' + (l.displayName || ''))) u = SELLERS[2].u;
+  if (!u && /idf|ratp|transilien|île-de-france|ile-de-france/i.test(l.agencyName || '')) u = SELLERS[0].u;
+  return u;
+}
+const tkLink = (u, label, cls = '') => u ? `<a class="btn ${cls}" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${ico('ticket')}${esc(label)}${ico('ext')}</a>` : '';
+async function ticketsSheet() {
+  const head = `<div class="hero"><span class="big" style="--c:linear-gradient(135deg,#ff5d73,#e0243a)">${ico('ticket')}</span><span><h2 style="margin:0">${t('tickets')}</h2><span class="sub">${t('officialSellers')}</span></span></div>
+    <div class="alert ok">${ico('ok')}<span><b>${t('ticketInfo')}</b></span></div>`;
+  const sellers = `<h3>${t('officialSellers')}</h3>` + SELLERS.map(x => `<a class="row" style="padding-inline:0" href="${x.u}" target="_blank" rel="noopener noreferrer"><span class="ic" style="background:${x.c};color:#fff">${ico('ticket')}</span><span class="grow"><b>${x.n}</b><small style="white-space:normal">${t(x.d)}</small></span><span class="d">${ico('ext')}</span></a>`).join('')
+    + `<p class="sub" style="margin-top:10px">${t('ticketTip')}</p>`;
+  openSheet(head + sellers, 'tickets', true);
+  const c = here() || map.getCenter().toArray();
+  if (!S.online) return;
+  try {
+    const j = await stoptimes(`center=${c[1]},${c[0]}&radius=1000&exactRadius=true`, 80);
+    if (sheetView !== 'tickets') return;
+    const seen = new Map(), official = new Set(SELLERS.map(x => new URL(x.u).hostname));
+    for (const st of j.stopTimes) {
+      const u = ticketUrl({ agencyFareUrl: st.agencyFareUrl, agencyUrl: st.agencyUrl, agencyName: st.agencyName });
+      if (!u || official.has(new URL(u).hostname)) continue; // already listed above
+      if (!seen.has(u)) seen.set(u, { names: new Set(), modes: new Set() });
+      seen.get(u).names.add(st.agencyName || new URL(u).hostname); seen.get(u).modes.add(t(modeKind(st.mode)));
+    }
+    if (!seen.size) return;
+    body.innerHTML = head + `<h3>${t('localNets')}</h3>` + [...seen].map(([u, x]) => `<a class="row" style="padding-inline:0" href="${esc(u)}" target="_blank" rel="noopener noreferrer"><span class="ic">${ico('transit')}</span><span class="grow"><b>${esc([...x.names].join(', '))}</b><small>${esc([...x.modes].join(', '))} · ${esc(new URL(u).hostname)}</small></span><span class="d">${ico('ext')}</span></a>`).join('') + sellers;
+  } catch {}
+}
 async function transitPlan(a, b) {
   const time = S.depTime ? new Date(S.depTime).toISOString() : new Date().toISOString();
   const j = await getJSON(`${API.motis}/v5/plan?fromPlace=${a[1]},${a[0]}&toPlace=${b[1]},${b[0]}&time=${encodeURIComponent(time)}&arriveBy=false&numItineraries=5&language=${S.lang === 'fr' ? 'fr' : 'en'}`, 20000);
@@ -734,9 +777,9 @@ async function transitPlan(a, b) {
       const coords = l.legGeometry?.points ? decodePoly(l.legGeometry.points, l.legGeometry.precision || 6) : [[l.from.lon, l.from.lat], [l.to.lon, l.to.lat]];
       const walk = ['WALK', 'BIKE', 'CAR', 'FOOT'].includes(l.mode);
       const col = l.routeColor ? '#' + String(l.routeColor).replace('#', '') : (walk ? '#5f6f86' : '#3a4a5c');
-      return { raw: l, mode: l.mode, walk, color: col, head: l.headsign || '', from: l.from?.name, to: l.to?.name, start: l.startTime, end: l.endTime,
+      return { raw: l, mode: l.mode, walk, color: col, head: l.headsign || '', from: l.from?.name === 'START' ? t('myLoc') : l.from?.name, to: l.to?.name === 'END' ? (S.to?.name || '') : l.to?.name, start: l.startTime, end: l.endTime,
         dur: l.duration || (new Date(l.endTime) - new Date(l.startTime)) / 1000, dist: l.distance, stops: (l.intermediateStops || []).length, rt: !!l.realTime, coords,
-        alerts: (l.alerts || []).map(a => a.headerText).filter(Boolean) };
+        alerts: (l.alerts || []).map(a => a.headerText).filter(Boolean), tk: walk ? '' : ticketUrl(l), agency: l.agencyName || '' };
     });
     return { start: it.startTime, end: it.endTime, dur: it.duration, transfers: it.transfers ?? Math.max(0, legs.filter(l => !l.walk).length - 1), legs, coords: legs.flatMap(l => l.coords) };
   });
@@ -748,11 +791,12 @@ function transitCard(it, i) {
     <span class="legs">${chips}</span></span></button>`;
 }
 function transitDetail(it) {
-  return `<h3>${t('steps')}</h3>` + it.legs.map(l => l.walk
+  const first = it.legs.find(l => l.tk);
+  return (first ? `<div class="btns">${tkLink(first.tk, t('ticketTrip'), 'pri full')}</div>` : '') + `<h3>${t('steps')}</h3>` + it.legs.map(l => l.walk
     ? `<div class="tl walk"><b>${ico('walk')} ${t('walkMin')} ${Math.round(l.dur / 60)} min${l.dist ? ' · ' + fmtDist(l.dist) : ''}</b><small>${esc(l.to || '')}</small></div>`
-    : `<div class="tl" style="--c:${esc(l.color)}"><b>${modeIco(l.mode)} ${lineBadge(l.raw)} ${esc(t('dir'))} ${esc(l.head)}</b>
+    : `<div class="tl" style="--c:${esc(l.color)}"><b>${modeIco(l.mode)} ${lineBadge(l.raw)} ${S.lang === 'bn' ? esc(l.head) + ' ' + esc(t('dir')) : esc(t('dir')) + ' ' + esc(l.head)}</b>
        <small>${fmtTime(l.start)} · ${esc(l.from || '')}${l.rt ? ' · ' + t('live') : ''}</small><br><small>${l.stops + 1} ${t('stops')} · ${Math.round(l.dur / 60)} min</small><br>
-       <small>${fmtTime(l.end)} · ${esc(l.to || '')}</small>${l.alerts.map(a => `<div class="alert">${ico('alert')}<b>${esc(a)}</b></div>`).join('')}</div>`).join('');
+       <small>${fmtTime(l.end)} · ${esc(l.to || '')}</small>${l.tk ? `<div class="btns" style="margin:6px 0 0">${tkLink(l.tk, t('buyTicket') + (l.agency ? ' · ' + l.agency : ''))}</div>` : ''}${l.alerts.map(a => `<div class="alert">${ico('alert')}<b>${esc(a)}</b></div>`).join('')}</div>`).join('');
 }
 function drawTransit() {
   const it = S.transit[S.tSel];
@@ -801,7 +845,8 @@ function alertCards(alerts) {
 async function stoptimes(params, n = 40) { return getJSON(`${API.motis}/v6/stoptimes?${params}&n=${n}&language=${S.lang === 'fr' ? 'fr' : 'en'}`, 12000); }
 async function transitHub() {
   const head = `<div class="hero"><span class="big" style="--c:linear-gradient(135deg,#0fbf86,#0a8f6a)">${ico('transit')}</span><span><h2 style="margin:0">${t('tabTransit')}</h2><span class="sub">${t('live')} · Île-de-France & France</span></span></div>
-    <div class="btns"><button class="btn" style="flex:1" data-act="stopSearch">${ico('search')}${t('searchStop')}</button><button class="btn pri" data-act="planTransit">${ico('dir')}${t('planTrip')}</button></div>`;
+    <div class="btns"><button class="btn" style="flex:1" data-act="stopSearch">${ico('search')}${t('searchStop')}</button><button class="btn pri" data-act="planTransit">${ico('dir')}${t('planTrip')}</button></div>
+    <div class="btns" style="margin-top:0"><button class="btn full" data-act="tickets">${ico('ticket')}${t('buyTicket')}</button></div>`;
   if (!S.online) { openSheet(head + `<p class="note">${t('transitOff')}</p>`, 'transit'); return; }
   const keep = sheetView === 'transit' ? body.scrollTop : 0;
   if (sheetView !== 'transit') openSheet(head + `<p class="note">…</p>`, 'transit');
@@ -1291,6 +1336,7 @@ const ACT = {
   chipHome: () => { const p = S.saved.find(s => s.kind === 'home'); p ? openDirections(p) : (toast(t('home') + ': ' + t('notSet')), openSearch('main')); },
   chipWork: () => { const p = S.saved.find(s => s.kind === 'work'); p ? openDirections(p) : (toast(t('work') + ': ' + t('notSet')), openSearch('main')); },
   fuel: () => fuelSheet(),
+  tickets: () => ticketsSheet(),
   fuelType: el => { S.fuelType = el.dataset.k; store.set('fuelType', S.fuelType); fuelSheet(); },
   fuelGo: el => { const r = fuelRows[+el.dataset.i]; if (r) fuelPlace(r, fuelLabel); },
   parking: () => parkingSheet(),
