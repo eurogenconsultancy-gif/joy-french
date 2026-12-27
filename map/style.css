@@ -43,6 +43,17 @@ b,strong{font-weight:700}
 body.sheet-open .rep-fab:not(.nav),body.sheet-open #fabs{bottom:calc(var(--sheet-h) + var(--sb) + 14px)}
 body.sheetfull #fabs,body.sheetfull .rep-fab:not(.nav){display:none}
 
+/* GPS accuracy and compass state */
+#pills{position:fixed;right:72px;bottom:calc(var(--dock-h,170px) + var(--sb) + 21px);z-index:15;display:flex;flex-direction:column;align-items:flex-end;gap:8px;transition:bottom .2s}
+.pill{border:0;background:var(--bg);color:var(--ink);box-shadow:var(--sh2);border-radius:18px;min-height:36px;padding:0 12px;font-size:14px;font-weight:700;white-space:nowrap}
+#gpsPill::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:7px;background:var(--mint)}
+#gpsPill.fair::before{background:var(--sun)}
+#gpsPill.weak::before{background:var(--coral)}
+body.sheet-open #pills{bottom:calc(var(--sheet-h) + var(--sb) + 21px)}
+body.sheetfull #pills{display:none}
+body.navigating #pills{display:flex;right:auto;left:12px;bottom:calc(var(--sb) + 240px);align-items:flex-start}
+@media(min-width:760px){body:not(.navigating) #pills{bottom:31px!important}}
+
 /* dock */
 #dock{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-radius:26px 26px 0 0;box-shadow:0 -6px 24px rgba(19,35,58,.14);padding:14px 14px calc(var(--sb) + 4px)}
 body.sheet-open #dock{display:none}

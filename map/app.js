@@ -35,6 +35,7 @@ bn: { where:'কোথায় যাবেন?', search:'জায়গা, �
   report:'রিপোর্ট', reportInfo:'আপনার এখনকার অবস্থানে চিহ্ন বসবে। নেভিগেশনে কাছে এলে সতর্ক করবে।', police:'পুলিশ', accident:'দুর্ঘটনা', jam:'যানজট', hazard:'বিপদ', works:'রাস্তার কাজ', closed:'রাস্তা বন্ধ', reported:'ধন্যবাদ! রিপোর্ট যোগ হয়েছে', ahead:'সামনে',
   settings:'সেটিংস', language:'ভাষা', voice:'ভয়েস নির্দেশনা', avoidTolls:'টোল (péage) এড়িয়ে চলুন', avoidMotorways:'হাইওয়ে এড়িয়ে চলুন', setHome:'বাসা হিসেবে রাখুন', setWork:'কাজ হিসেবে রাখুন', notSet:'সেট করা নেই', speedAlert:'স্পিড বেশি হলে শব্দ',
   arrived:'আপনি গন্তব্যে পৌঁছে গেছেন', rerouting:'নতুন রুট খোঁজা হচ্ছে…', recenter:'আবার কেন্দ্রে', resume:'শেষ রুট আবার শুরু', copied:'কপি হয়েছে',
+  gpsWeak:'GPS দুর্বল', gpsLost:'GPS সিগন্যাল নেই', gpsAcc:'আপনার অবস্থান এই দূরত্বের মধ্যে:', gpsTip:'খোলা আকাশের নিচে যান, উঁচু দালান থেকে দূরে', cmpBad:'কম্পাস ঠিক করুন', cmpTip:'কম্পাস ঠিক নেই: ফোনটা বাতাসে কয়েকবার 8 (∞) এর মতো ঘোরান, আর চুম্বক বা ধাতু থেকে দূরে রাখুন',
   locating:'অবস্থান খোঁজা হচ্ছে…', locErr:'অবস্থান পাওয়া যায়নি — লোকেশন পারমিশন চালু করুন', needLoc:'আগে আপনার অবস্থান চালু করুন', noResults:'কিছু পাওয়া যায়নি', offlineSearch:'অফলাইন — শুধু সংরক্ষিত জায়গা',
   transitOff:'বাস/মেট্রোর সময় দেখতে ইন্টারনেট লাগবে', transitErr:'যানবাহনের তথ্য এখন পাওয়া যাচ্ছে না', transfers:'বদল', walkMin:'হাঁটা', dir:'দিকে', stops:'স্টপ', live:'লাইভ',
   pinned:'চিহ্নিত জায়গা', away:'দূরে', about:'ম্যাপ © OpenStreetMap, IGN · রুট OSRM, IGN · যানবাহন Transitous (IDFM, SNCF…) · তেলের দাম: prix-carburants.gouv.fr · Open-Meteo · GBFS', offRoute:'অফলাইন — লাইন ধরে চলুন', fastest:'দ্রুততম', via:'হয়ে', noMotorway:'হাইওয়ে ছাড়া',
@@ -51,6 +52,7 @@ fr: { where:'Où allez-vous ?', search:'Lieu, adresse ou station', myLoc:'Ma pos
   report:'Signaler', reportInfo:'Le signalement est placé à votre position. Une alerte vous prévient en approchant.', police:'Police', accident:'Accident', jam:'Bouchon', hazard:'Danger', works:'Travaux', closed:'Route fermée', reported:'Merci ! Signalement ajouté', ahead:'devant',
   settings:'Réglages', language:'Langue', voice:'Guidage vocal', avoidTolls:'Éviter les péages', avoidMotorways:'Éviter les autoroutes', setHome:'Définir comme domicile', setWork:'Définir comme travail', notSet:'Non défini', speedAlert:'Alerte sonore de vitesse',
   arrived:'Vous êtes arrivé', rerouting:'Recalcul de l’itinéraire…', recenter:'Recentrer', resume:'Reprendre le dernier itinéraire', copied:'Copié',
+  gpsWeak:'GPS faible', gpsLost:'Pas de signal GPS', gpsAcc:'Votre position est précise à', gpsTip:'Allez à ciel ouvert, loin des grands immeubles', cmpBad:'Calibrer la boussole', cmpTip:'Boussole peu fiable : faites plusieurs fois un 8 (∞) avec le téléphone, loin des aimants et du métal',
   locating:'Localisation…', locErr:'Position introuvable — autorisez la localisation', needLoc:'Activez d’abord votre position', noResults:'Aucun résultat', offlineSearch:'Hors ligne — favoris uniquement',
   transitOff:'Les horaires nécessitent internet', transitErr:'Infos transports indisponibles', transfers:'corresp.', walkMin:'marche', dir:'vers', stops:'arrêts', live:'temps réel',
   pinned:'Lieu épinglé', away:'', about:'Carte © OpenStreetMap, IGN · Itinéraires OSRM, IGN · Transports Transitous (IDFM, SNCF…) · Prix : prix-carburants.gouv.fr · Open-Meteo · GBFS', offRoute:'Hors ligne — suivez la ligne', fastest:'Le plus rapide', via:'par', noMotorway:'Sans autoroute',
@@ -67,6 +69,7 @@ en: { where:'Where to?', search:'Place, address or station', myLoc:'My location'
   report:'Report', reportInfo:'The report is placed at your position. You get an alert when you approach it.', police:'Police', accident:'Crash', jam:'Traffic jam', hazard:'Hazard', works:'Roadworks', closed:'Road closed', reported:'Thanks! Report added', ahead:'ahead',
   settings:'Settings', language:'Language', voice:'Voice guidance', avoidTolls:'Avoid tolls', avoidMotorways:'Avoid motorways', setHome:'Set as home', setWork:'Set as work', notSet:'Not set', speedAlert:'Speeding sound alert',
   arrived:'You have arrived', rerouting:'Rerouting…', recenter:'Re-centre', resume:'Resume last route', copied:'Copied',
+  gpsWeak:'Weak GPS', gpsLost:'No GPS signal', gpsAcc:'Your position is accurate to', gpsTip:'Move into the open, away from tall buildings', cmpBad:'Calibrate compass', cmpTip:'Compass is unreliable: move the phone in a figure 8 (∞) a few times, away from magnets and metal',
   locating:'Finding your location…', locErr:'Location unavailable — allow location access', needLoc:'Turn on your location first', noResults:'No results', offlineSearch:'Offline — saved places only',
   transitOff:'Timetables need an internet connection', transitErr:'Transit info unavailable right now', transfers:'transfers', walkMin:'walk', dir:'to', stops:'stops', live:'live',
   pinned:'Dropped pin', away:'away', about:'Map © OpenStreetMap, IGN · Routing OSRM, IGN · Transit Transitous (IDFM, SNCF…) · Fuel: prix-carburants.gouv.fr · Open-Meteo · GBFS', offRoute:'Offline — follow the line', fastest:'Fastest', via:'via', noMotorway:'No motorways',
@@ -385,7 +388,7 @@ function drawReports() {
 function clearPoi() { poiMks.forEach(m => m.remove()); poiMks = []; }
 
 /* ================= location ================= */
-let watchId = null, lastFix = null, themeChecked = false;
+let watchId = null, lastFix = null, themeChecked = false, gpsLost = false;
 function startGPS(center) {
   if (!('geolocation' in navigator)) return toast(t('locErr'));
   if (watchId == null) {
@@ -393,6 +396,7 @@ function startGPS(center) {
     watchId = navigator.geolocation.watchPosition(onPos, err => {
       toast(t('locErr'), 4000);
       if (err.code === 1) { navigator.geolocation.clearWatch(watchId); watchId = null; }
+      gpsLost = true; gpsPill();
     }, { enableHighAccuracy: true, maximumAge: 1000, timeout: 20000 });
   }
   if (center) S.follow = 1;
@@ -413,7 +417,7 @@ function onPos(g) {
   const h = p.heading ?? S.heading;
   meEl.classList.toggle('hd', h != null);
   if (h != null) meMk.setRotation(h);
-  updateAcc();
+  gpsLost = false; updateAcc(); gpsPill(); cmpPill();
   if (!themeChecked) { themeChecked = true; updateTheme(false); updateWx(0); }
   if (S.nav) navUpdate();
   else if (S.follow) map.easeTo({ center: [p.lon, p.lat], bearing: S.follow === 2 && h != null ? h : map.getBearing(), duration: 600 });
@@ -425,14 +429,71 @@ function updateAcc() {
   for (let i = 0; i <= n; i++) { const a = i / n * 2 * Math.PI; ring.push([lon + (acc * Math.sin(a)) / (111320 * Math.cos(rad(lat))), lat + (acc * Math.cos(a)) / 110540]); }
   setData('acc', [{ type: 'Feature', geometry: { type: 'Polygon', coordinates: [ring] } }]);
 }
+const GPS_GOOD = 20, GPS_WEAK = 50; // metres
+const fmtAcc = m => '±' + (m < 1000 ? `${Math.max(1, Math.round(m))} m` : fmtDist(m));
+function gpsPill() {
+  const el = $('gpsPill'), acc = S.pos?.acc;
+  const lvl = gpsLost || acc > GPS_WEAK ? 'weak' : acc > GPS_GOOD ? 'fair' : 'good';
+  // while navigating only a problem is worth the screen space
+  el.hidden = !S.pos || !!S.nav?.sim || (!!S.nav && lvl === 'good');
+  if (el.hidden) return;
+  el.className = 'pill ' + lvl;
+  el.textContent = gpsLost ? t('gpsLost') : lvl === 'weak' ? `${t('gpsWeak')} · ${fmtAcc(acc)}` : fmtAcc(acc);
+}
 function locBtnState() { const b = $('locBtn'); b.classList.toggle('on', !!S.follow); b.classList.toggle('head', S.follow === 2); }
 let compassOn = false;
+const angDiff = (a, b) => ((a - b + 540) % 360 + 360) % 360 - 180; // signed shortest turn from b to a
+const CMP_TAU = 250;       // smoothing time constant, ms
+const CMP_IOS_ACC = 30;    // degrees of error reported by iOS
+const CMP_SPREAD = 25;     // degrees the magnetic heading may wander from the gyro
+const CMP_WINDOW = 4000, CMP_HOLD = 5000, CMP_REMIND = 5 * 60000; // ms; hold > window, so one jump never warns
+let cmpBad = false, cmpSince = 0, cmpRemindAt = 0, cmpAt = 0, relAlpha = null, relAt = 0, offs = [];
+/* Android reports no compass accuracy. Its relative orientation comes from the gyro alone, so
+   the gap between the two stays constant however the phone is turned, unless the magnetometer is disturbed. */
+function compassDrift(alpha, now) {
+  if (relAlpha == null || now - relAt > 200) { offs = []; return false; }
+  const o = angDiff(alpha, relAlpha), last = offs[offs.length - 1];
+  if (last && now - last.ts < 100) return cmpDrifting();
+  offs.push({ ts: now, o });
+  while (now - offs[0].ts > CMP_WINDOW) offs.shift();
+  return cmpDrifting();
+}
+function cmpDrifting() {
+  let lo = 0, hi = 0;
+  for (const x of offs) { const d = angDiff(x.o, offs[0].o); lo = Math.min(lo, d); hi = Math.max(hi, d); }
+  return hi - lo > CMP_SPREAD;
+}
+function setCompassState(bad, now) {
+  if (bad === cmpBad) { cmpSince = 0; return; }
+  if (!cmpSince) cmpSince = now;
+  if (now - cmpSince < CMP_HOLD) return; // ignore short glitches both ways
+  cmpBad = bad; cmpSince = 0; cmpPill();
+}
+function cmpPill() {
+  // the compass only steers the marker when GPS gives no direction of travel
+  const show = cmpBad && !!S.pos && S.pos.heading == null && !S.nav;
+  $('cmpPill').hidden = !show;
+  if (!show) return;
+  $('cmpPill').textContent = '🧭 ' + t('cmpBad');
+  if (Date.now() > cmpRemindAt) { cmpRemindAt = Date.now() + CMP_REMIND; toast(t('cmpTip'), 7000); }
+}
 function startCompass() {
   const handler = e => {
-    let h = null;
-    if (e.webkitCompassHeading != null) h = e.webkitCompassHeading; else if (e.absolute && e.alpha != null) h = 360 - e.alpha;
+    const now = performance.now();
+    let h = null, bad = false;
+    if (e.webkitCompassHeading != null) {
+      const acc = e.webkitCompassAccuracy;
+      bad = acc < 0 || acc > CMP_IOS_ACC;
+      if (!(acc < 0)) h = e.webkitCompassHeading; // negative accuracy: the heading is invalid
+    } else if (e.absolute && e.alpha != null) { h = 360 - e.alpha; bad = compassDrift(e.alpha, now); }
+    else { if (e.alpha != null) { relAlpha = e.alpha; relAt = now; } return; }
+    setCompassState(bad, now);
     if (h == null) return;
-    S.heading = (h + (screen.orientation?.angle || 0)) % 360;
+    h = (h + (screen.orientation?.angle || 0)) % 360;
+    // low-pass along the shortest arc, so 359° to 1° does not spin the marker around
+    const k = S.heading == null ? 1 : 1 - Math.exp(-(now - cmpAt) / CMP_TAU);
+    cmpAt = now;
+    S.heading = S.heading == null ? h : (S.heading + angDiff(h, S.heading) * k + 360) % 360;
     if (S.pos && S.pos.heading == null && !S.nav) { meEl.classList.add('hd'); meMk.setRotation(S.heading); if (S.follow === 2) map.setBearing(S.heading); }
   };
   const go = () => { addEventListener('deviceorientationabsolute', handler); addEventListener('deviceorientation', handler); };
@@ -446,7 +507,7 @@ let sheetView = null;
 function syncH() {
   const mobile = innerWidth < 760;
   root.style.setProperty('--sheet-h', (sheet.hidden || !mobile ? 0 : sheet.offsetHeight) + 'px');
-  root.style.setProperty('--dock-h', ($('dock').offsetParent === null || !mobile ? 0 : $('dock').offsetHeight) + 'px');
+  root.style.setProperty('--dock-h', (mobile ? $('dock').offsetHeight : 0) + 'px');
 }
 new ResizeObserver(syncH).observe(sheet); new ResizeObserver(syncH).observe($('dock')); addEventListener('resize', syncH);
 function openSheet(html, view, full) {
@@ -1331,7 +1392,7 @@ function startNav(sim) {
   $('compass').hidden = true;
   meEl.classList.add('nav'); startMk.remove();
   $('recenter').textContent = t('recenter'); voiceBtn();
-  redrawRoutes(); updateAcc(); keepAwake(); unlockAudio(); updateTheme(false);
+  redrawRoutes(); updateAcc(); gpsPill(); cmpPill(); keepAwake(); unlockAudio(); updateTheme(false);
   store.set('last', { to: S.to, mode: S.mode, route });
   if (sim) simulate(); else { startGPS(false); if (S.pos) navUpdate(); }
   speak(instr(route.legs[0].steps[0]));
@@ -1344,7 +1405,7 @@ function stopNav() {
   meEl.classList.remove('nav'); try { wakeLock?.release(); } catch {}
   try { speechSynthesis.cancel(); } catch {}
   map.easeTo({ pitch: 0, bearing: 0, duration: 500, padding: { top: 0, bottom: 0, left: 0, right: 0 } });
-  redrawRoutes(); updateAcc(); renderDirections();
+  redrawRoutes(); updateAcc(); gpsPill(); cmpPill(); renderDirections();
 }
 function lanesHtml(step) {
   const lanes = step?.intersections?.[0]?.lanes;
@@ -1579,7 +1640,7 @@ function menuSheet() {
   const sw = (id, key) => $(id).addEventListener('change', e => { S[key] = e.target.checked; store.set(key, S[key]); });
   sw('sVoice', 'voice'); sw('sBeep', 'speedBeep'); sw('sToll', 'avoidTolls'); sw('sMw', 'avoidMotorways'); sw('sWc', 'wheelchair');
 }
-function applyLang() { root.lang = S.lang; $('whereTxt').textContent = t('where'); renderChips(); renderTabs(); setNet(); }
+function applyLang() { root.lang = S.lang; $('whereTxt').textContent = t('where'); renderChips(); renderTabs(); setNet(); gpsPill(); cmpPill(); }
 function savePlace(p, kind) {
   if (kind) S.saved = S.saved.filter(s => s.kind !== kind);
   const i = S.saved.findIndex(s => s.lat === p.lat && s.lon === p.lon && (s.kind || '') === (kind || ''));
@@ -1618,6 +1679,8 @@ const ACT = {
     if (S.follow === 2) { S.follow = 1; map.easeTo({ bearing: 0 }); locBtnState(); return; }
     startGPS(true); if (sheetView === 'transit') setTimeout(transitHub, 2500);
   },
+  gpsInfo: () => { const m = `${t('gpsAcc')} ${fmtAcc(S.pos.acc)}`; toast(gpsLost ? `${t('gpsLost')}. ${t('gpsTip')}` : S.pos.acc > GPS_GOOD ? `${m}. ${t('gpsTip')}` : m, 5000); },
+  cmpInfo: () => toast(t('cmpTip'), 7000),
   chipHome: () => { const p = S.saved.find(s => s.kind === 'home'); p ? openDirections(p) : (toast(t('home') + ': ' + t('notSet')), openSearch('main')); },
   chipWork: () => { const p = S.saved.find(s => s.kind === 'work'); p ? openDirections(p) : (toast(t('work') + ': ' + t('notSet')), openSearch('main')); },
   fuel: () => fuelSheet(),
