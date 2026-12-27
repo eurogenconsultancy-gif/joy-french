@@ -1319,6 +1319,12 @@ function snap(Rt, p, from) {
   if (best.d > 120) test(0, Rt.c.length);
   return best;
 }
+/* point and direction on the route, `along` metres from its start */
+function routeAt(Rt, along) {
+  let i = 0; while (i < Rt.cum.length - 2 && Rt.cum[i + 1] < along) i++;
+  const A = Rt.c[i], B = Rt.c[i + 1] || A, seg = (Rt.cum[i + 1] - Rt.cum[i]) || 1, u = Math.max(0, Math.min(1, (along - Rt.cum[i]) / seg));
+  return { pt: [A[0] + (B[0] - A[0]) * u, A[1] + (B[1] - A[1]) * u], brg: bearing(A, B) };
+}
 let wakeLock = null;
 async function keepAwake() { try { wakeLock = await navigator.wakeLock?.request('screen'); } catch {} }
 document.addEventListener('visibilitychange', () => { if (S.nav && document.visibilityState === 'visible') keepAwake(); });
@@ -1339,6 +1345,7 @@ function startNav(sim) {
 function stopNav() {
   if (!S.nav) return;
   clearInterval(S.nav.simT); S.nav = null;
+  if (S.pos) meMk.setLngLat(here());
   document.body.classList.remove('navigating');
   ['navTop', 'navBottom', 'speedBox', 'recenter', 'navRep'].forEach(id => $(id).hidden = true);
   meEl.classList.remove('nav'); try { wakeLock?.release(); } catch {}
@@ -1352,11 +1359,14 @@ function lanesHtml(step) {
   return lanes.map(l => { const ind = (l.indications || ['straight']).find(i => i !== 'none') || 'straight'; return `<span class="${l.valid ? 'v' : ''}">${arrow(ind)}</span>`; }).join('');
 }
 function navUpdate() {
-  const N = S.nav, p = here(); if (!N || !p) return;
-  const Rt = N.R, sn = snap(Rt, p, N.idx);
+  const N = S.nav, raw = here(); if (!N || !raw) return;
+  const Rt = N.R, sn = snap(Rt, raw, N.idx);
   N.idx = sn.i;
   const remaining = Math.max(0, Rt.total - sn.along);
-  if (sn.d > Math.max(40, (S.pos.acc || 20) * 1.5)) { if (++N.off >= 3) reroute(); } else N.off = 0;
+  // on the route: draw the arrow on it, so GPS drift does not put it on the next street; off the route: show the real position
+  const onRoute = sn.d <= Math.max(40, (S.pos.acc || 20) * 1.5), p = onRoute ? routeAt(Rt, sn.along).pt : raw;
+  meMk.setLngLat(p);
+  if (!onRoute) { if (++N.off >= 3) reroute(); } else N.off = 0;
   if (remaining < 25 || (sn.i >= Rt.c.length - 2 && sn.d < 40 && remaining < 60)) return arrive();
   let cur = 0; while (cur + 1 < Rt.start.length && Rt.start[cur + 1] <= sn.along + 3) cur++;
   const next = Math.min(cur + 1, Rt.steps.length - 1), st = Rt.steps[next], dNext = Math.max(0, Rt.start[next] - sn.along);
@@ -1376,7 +1386,11 @@ function navUpdate() {
   const kmh = Math.round(v * 3.6), sp = $('speed'), over = N.lastLimit != null && kmh > N.lastLimit + 3;
   sp.querySelector('b').textContent = kmh; sp.classList.toggle('over', over);
   if (over && S.speedBeep && Date.now() - N.lastBeep > 15000) { N.lastBeep = Date.now(); beep(); }
-  if (N.mode === 'car') speedLimit();
+  if (N.mode === 'car') {
+    // just after a turn, look a few metres into the new road so the junction itself is not matched
+    const at = onRoute ? routeAt(Rt, Math.min(Math.max(sn.along, Rt.start[cur] + 10), Math.max(sn.along, Rt.start[next]))) : { pt: raw, brg: S.pos.heading };
+    speedLimit(at, onRoute ? Rt.steps[cur] : null);
+  }
   reportAlerts(sn.along);
   if (!N.free) {
     const brg = S.pos.heading ?? bearing(Rt.c[sn.i], Rt.c[Math.min(sn.i + 1, Rt.c.length - 1)]);
@@ -1401,18 +1415,37 @@ function arrive() { speak(t('arrived')); toast('🏁 ' + t('arrived'), 4000); st
 
 /* speed limit from OpenStreetMap */
 let limitBusy = false, limitAt = null, limitTime = 0;
-async function speedLimit() {
-  if (!S.online || limitBusy || !S.pos) return;
-  const p = here();
-  if (limitAt && hav(limitAt, p) < 120 && Date.now() - limitTime < 60000) return;
+async function speedLimit(at, step) {
+  const N = S.nav; if (!S.online || limitBusy || !N) return;
+  const p = at.pt, sameRoad = N.limitStep === step;
+  if (sameRoad && limitAt && hav(limitAt, p) < 120 && Date.now() - limitTime < 60000) return;
   if (Date.now() - limitTime < 8000) return;
-  limitBusy = true; limitAt = p; limitTime = Date.now();
+  limitBusy = true; limitAt = p; limitTime = Date.now(); N.limitStep = step;
   try {
-    const ql = `[out:json][timeout:8];way(around:20,${p[1]},${p[0]})[highway][maxspeed];out tags 3;`;
+    // roads without a maxspeed are fetched too: if ours has none, show nothing rather than a neighbour's limit
+    const ql = `[out:json][timeout:8];way(around:20,${p[1]},${p[0]})[highway][highway!~"^(footway|cycleway|path|steps|pedestrian|bridleway|corridor|platform|construction|proposed)$"];out tags geom 40;`;
     const j = await getJSON(API.overpass + '?data=' + encodeURIComponent(ql), 9000);
-    const v = (j.elements || []).map(e => parseLimit(e.tags.maxspeed)).find(x => x);
-    if (S.nav) { S.nav.lastLimit = v || null; const el = $('limit'); el.hidden = !v; el.textContent = v || ''; }
+    if (S.nav !== N) return;
+    const v = parseLimit(roadAt(j.elements || [], at, step)?.tags.maxspeed);
+    N.lastLimit = v || null; const el = $('limit'); el.hidden = !v; el.textContent = v || '';
   } catch {} finally { limitBusy = false; }
+}
+/* which of these OSM roads are we driving on? closest one that runs our way, preferring the route's road name/number */
+const roadKey = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+function roadAt(ways, { pt, brg }, step) {
+  const names = [step?.name, ...(step?.ref || '').split(';')].map(roadKey).filter(Boolean);
+  let best = null, bestScore = 25;
+  for (const w of ways) {
+    const c = (w.geometry || []).filter(Boolean).map(g => [g.lon, g.lat]); if (c.length < 2) continue;
+    const same = [w.tags.name, ...(w.tags.ref || '').split(';')].some(n => names.includes(roadKey(n)));
+    for (let i = 0; i < c.length - 1; i++) {
+      const { d } = snap({ c: [c[i], c[i + 1]], cum: [0, 0] }, pt, 0);
+      const turn = brg == null ? 0 : Math.abs((bearing(c[i], c[i + 1]) - brg + 720) % 180), ang = Math.min(turn, 180 - turn);
+      const score = d + ang / 3 - (same ? 15 : 0);
+      if (score < bestScore) { bestScore = score; best = w; }
+    }
+  }
+  return best;
 }
 function parseLimit(s) {
   if (!s) return null;
@@ -1426,10 +1459,8 @@ function simulate() {
   const speed = N.mode === 'car' ? 13.5 : N.mode === 'bike' ? 5 : 1.4;
   N.simT = setInterval(() => {
     along = Math.min(Rt.total, along + speed * 3);
-    let i = 0; while (i < Rt.cum.length - 2 && Rt.cum[i + 1] < along) i++;
-    const A = Rt.c[i], B = Rt.c[i + 1] || A, seg = (Rt.cum[i + 1] - Rt.cum[i]) || 1, u = (along - Rt.cum[i]) / seg;
-    const pt = [A[0] + (B[0] - A[0]) * u, A[1] + (B[1] - A[1]) * u];
-    onPos({ sim: true, timestamp: Date.now(), coords: { latitude: pt[1], longitude: pt[0], accuracy: 5, speed, heading: bearing(A, B) } });
+    const { pt, brg } = routeAt(Rt, along);
+    onPos({ sim: true, timestamp: Date.now(), coords: { latitude: pt[1], longitude: pt[0], accuracy: 5, speed, heading: brg } });
   }, 1000);
 }
 
