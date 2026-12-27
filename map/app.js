@@ -385,7 +385,7 @@ function drawReports() {
 function clearPoi() { poiMks.forEach(m => m.remove()); poiMks = []; }
 
 /* ================= location ================= */
-let watchId = null, lastFix = null, themeChecked = false;
+let watchId = null, themeChecked = false;
 function startGPS(center) {
   if (!('geolocation' in navigator)) return toast(t('locErr'));
   if (watchId == null) {
@@ -399,16 +399,79 @@ function startGPS(center) {
   locBtnState();
   if (S.pos && center) map.easeTo({ center: here(), zoom: Math.max(map.getZoom(), 15.5) });
 }
+/* GPS filter: raw fixes in, steady position + speed out (null = ignore this fix).
+   - rough fixes (worse than 100 m) are only used until a good one arrives, or after a minute without any
+   - impossible jumps are ignored, unless 3 fixes in a row agree on the new place
+   - a constant-velocity Kalman filter smooths the rest; the phone's own speed is used when it gives one
+   - standing still, the dot is held in place until there is real movement */
+function gpsFilter() {
+  const MAX_ACC = 100, MAX_SPEED = 100, GAP = 15; // m, m/s (TGV = 89), s
+  let k = null, out = null, still = null, slowT = 0, fastN = 0, odd = null, oddN = 0, trail = [];
+  const ll = o => [o.lon, o.lat], num = v => (v == null || isNaN(v) || v < 0 ? null : v);
+  const shift = (o, x, y) => { o.lon += x / (111320 * Math.cos(rad(o.lat))); o.lat += y / 110540; };
+  const start = (f, vel) => {
+    k = { lat: f.lat, lon: f.lon, vx: vel ? vel[0] : 0, vy: vel ? vel[1] : 0, p00: f.r, p01: 0, p11: vel ? 1 : 25, ts: f.ts, acc: f.acc };
+    slowT = fastN = oddN = 0; odd = null; trail = [];
+  };
+  return (g, allowRough) => {
+    const c = g.coords, spd = num(c.speed), hdg = num(c.heading), acc = c.accuracy || 30;
+    const f = { lat: c.latitude, lon: c.longitude, acc, ts: g.timestamp || Date.now(), r: (Math.max(acc, 4) * 0.7) ** 2 };
+    if (acc > MAX_ACC) {
+      if (out && !out.rough && (!allowRough || f.ts - k.ts < 60000)) return null;
+      k = still = null;
+      return out = { lat: f.lat, lon: f.lon, acc, ts: f.ts, speed: 0, heading: null, rough: true };
+    }
+    const vel = spd == null ? null : spd < 0.5 ? [0, 0] : hdg == null ? null : [spd * Math.sin(rad(hdg)), spd * Math.cos(rad(hdg))];
+    const dt = k ? (f.ts - k.ts) / 1000 : 0;
+    if (k && dt <= 0 && dt > -5) return null; // same fix again
+    if (!k || dt < 0 || dt > GAP) start(f, vel);
+    else {
+      const q = (Math.hypot(k.vx, k.vy) > 4 ? 2.5 : still && spd == null ? 0.3 : 0.6) ** 2; // expected acceleration: vehicle / held still / on foot
+      const n = { ...k, p00: k.p00 + 2 * dt * k.p01 + dt * dt * k.p11 + q * dt ** 4 / 4, p01: k.p01 + dt * k.p11 + q * dt ** 3 / 2, p11: k.p11 + q * dt * dt, ts: f.ts, acc };
+      shift(n, k.vx * dt, k.vy * dt);
+      const ex = (f.lon - n.lon) * 111320 * Math.cos(rad(n.lat)), ey = (f.lat - n.lat) * 110540, d = Math.hypot(ex, ey);
+      if (d > 5 + 3 * Math.sqrt(n.p00 + f.r) + 1.5 * dt * dt || (hav(ll(k), ll(f)) - k.acc - acc) / dt > MAX_SPEED) {
+        const agrees = odd && hav(ll(odd), ll(f)) < acc + odd.acc + (spd ?? 15) * 1.5 * (f.ts - odd.ts) / 1000;
+        oddN = agrees ? oddN + 1 : 1; odd = f;
+        if (oddN < 3) return null;
+        start(f, vel);
+      } else {
+        odd = null; oddN = 0; k = n;
+        const s = k.p00 + f.r, a = k.p00 / s, b = k.p01 / s;
+        shift(k, a * ex, a * ey); k.vx += b * ex; k.vy += b * ey;
+        k.p11 -= b * k.p01; k.p01 -= a * k.p01; k.p00 -= a * k.p00;
+        if (vel) {
+          const s2 = k.p11 + 0.25, a2 = k.p01 / s2, b2 = k.p11 / s2, ux = vel[0] - k.vx, uy = vel[1] - k.vy;
+          shift(k, a2 * ux, a2 * uy); k.vx += b2 * ux; k.vy += b2 * uy;
+          k.p00 -= a2 * k.p01; k.p01 -= a2 * k.p11; k.p11 -= b2 * k.p11;
+        }
+      }
+    }
+    // without a speed from the phone, believe ours only when it clearly stands out from the noise
+    trail = trail.filter(o => f.ts - o.ts <= 12000); trail.push({ lat: k.lat, lon: k.lon, ts: f.ts });
+    const kv = Math.hypot(k.vx, k.vy), sure = kv > 3 * Math.sqrt(k.p11) || hav(ll(trail[0]), ll(k)) > Math.max(12, acc * 1.5);
+    let speed = spd != null ? (vel ? kv : spd) : sure ? kv : 0;
+    if (speed < 0.5) speed = 0;
+    fastN = spd != null && spd >= 0.8 ? fastN + 1 : 0;
+    if (still) {
+      if (fastN >= 2 || hav(ll(still), ll(k)) > Math.min(40, Math.max(10, spd == null ? acc * 1.5 : acc))) { still = null; slowT = f.ts; }
+      else if (acc < still.acc * 0.6) still = { lat: k.lat, lon: k.lon, acc };
+    } else if (!out || out.rough) still = speed ? null : { lat: k.lat, lon: k.lon, acc };
+    else if (speed) slowT = 0;
+    else if (!slowT) slowT = f.ts;
+    else if (f.ts - slowT >= 3000) still = { lat: k.lat, lon: k.lon, acc };
+    if (still) speed = 0;
+    const at = still || k;
+    return out = { lat: at.lat, lon: at.lon, acc, ts: f.ts, speed, heading: speed > 1.2 ? hdg ?? (kv > 1 ? (Math.atan2(k.vx, k.vy) * 180 / Math.PI + 360) % 360 : null) : null };
+  };
+}
+const gps = gpsFilter();
 function onPos(g) {
   if (S.nav?.sim && !g.sim) return;
-  const c = g.coords;
-  let speed = c.speed, hd = c.heading;
-  const p = { lat: c.latitude, lon: c.longitude, acc: c.accuracy || 30, ts: g.timestamp || Date.now() };
-  if (lastFix && (speed == null || isNaN(speed))) { const dt = (p.ts - lastFix.ts) / 1000; speed = dt > 0 ? hav([lastFix.lon, lastFix.lat], [p.lon, p.lat]) / dt : 0; }
-  if ((hd == null || isNaN(hd)) && lastFix && hav([lastFix.lon, lastFix.lat], [p.lon, p.lat]) > 4) hd = bearing([lastFix.lon, lastFix.lat], [p.lon, p.lat]);
-  p.speed = Math.max(0, speed || 0); p.heading = (p.speed > 1.2 && hd != null && !isNaN(hd)) ? hd : null;
+  const p = g.sim ? { lat: g.coords.latitude, lon: g.coords.longitude, acc: g.coords.accuracy, ts: g.timestamp, speed: g.coords.speed, heading: g.coords.heading } : gps(g, !S.nav);
+  if (!p) return;
   const first = !S.pos;
-  S.pos = p; lastFix = p;
+  S.pos = p;
   meMk.setLngLat([p.lon, p.lat]); if (!meMk._map) meMk.addTo(map);
   const h = p.heading ?? S.heading;
   meEl.classList.toggle('hd', h != null);
