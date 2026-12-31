@@ -76,6 +76,9 @@ en: { where:'Where to?', search:'Place, address or station', myLoc:'My location'
   etaShare:'I’ll arrive at', tooFast:'Slow down!', km:'km',
   tickets:'Tickets', buyTicket:'Buy ticket', ticketTrip:'Buy the ticket for this trip', ticketInfo:'Tickets are bought in the official app or website. Joy Map takes no payment and never sees your card.', officialSellers:'Official ticket sellers', localNets:'Transport networks here', idfmDesc:'Paris & Île-de-France: metro, RER, tram, bus, Navigo passes', ratpDesc:'Paris metro, bus and tram', sncfDesc:'Trains across France: TGV, TER, Intercités, OUIGO', ticketTip:'In Paris the easiest way: the official Île-de-France Mobilités app to buy and validate with Navigo Easy or your phone.' }
 };
+Object.assign(TXT.bn, { whenNow:'এখন', arrAt:'পৌঁছাব', tripDate:'তারিখ', tripTime:'সময়', leaveAt:'রওনা দিন', leavesIn:'ছাড়বে', left:'ছেড়ে গেছে', late:'দেরি', early:'আগে', onTime:'ঠিক সময়ে', sched:'সময়সূচি অনুযায়ী', platform:'প্ল্যাটফর্ম', loading:'খোঁজা হচ্ছে…', depsNow:'এখন যা যা ছাড়ছে', depsAt:'ওই সময়ে যা যা ছাড়বে' });
+Object.assign(TXT.fr, { whenNow:'Maintenant', arrAt:'Arrivée à', tripDate:'Date', tripTime:'Heure', leaveAt:'Partez à', leavesIn:'départ', left:'parti', late:'de retard', early:'d’avance', onTime:'à l’heure', sched:'horaire théorique', platform:'Voie', loading:'Recherche…', depsNow:'Départs en ce moment', depsAt:'Départs à cette heure' });
+Object.assign(TXT.en, { whenNow:'Now', arrAt:'Arrive by', tripDate:'Date', tripTime:'Time', leaveAt:'Leave at', leavesIn:'leaves', left:'left', late:'late', early:'early', onTime:'on time', sched:'scheduled', platform:'Platform', loading:'Searching…', depsNow:'Leaving now', depsAt:'Leaving at that time' });
 Object.assign(TXT.bn, { explore:'আশেপাশে', exploreSub:'কাছের দোকান, খাবার, সেবা', stays:'থাকার জায়গা', staysSub:'হোটেল, গেস্টহাউস, Airbnb', airbnb:'Airbnb-এ খুঁজুন', booking:'Booking-এ খুঁজুন', staysInfo:'বুকিং আর টাকা দেওয়া হবে Airbnb বা Booking-এর অফিসিয়াল সাইট/অ্যাপে। Joy Map টাকা নেয় না।', checkin:'চেক-ইন', checkout:'চেক-আউট', guests:'অতিথি', hotelsNear:'কাছের হোটেল ও গেস্টহাউস', staysHere:'এখানে থাকার জায়গা',
   bikes:'সাইকেল ও স্কুটার', bikesSub:'Vélib\' ও অন্যান্য, লাইভ', bikesAvail:'সাইকেল আছে', docks:'স্টেশন', freeFloat:'রাস্তায় পার্ক করা', noBikes:'কাছে কোনো সাইকেল/স্কুটার পাওয়া যায়নি', bikeErr:'সাইকেল তথ্য এখন পাওয়া যাচ্ছে না',
   weather:'আবহাওয়া', feels:'অনুভূত', wind:'বাতাস', next12:'পরের ১২ ঘণ্টা', days5:'৫ দিনের পূর্বাভাস', rain:'বৃষ্টি', weatherErr:'আবহাওয়া এখন পাওয়া যাচ্ছে না', today:'আজ',
@@ -94,6 +97,13 @@ Object.assign(TXT.en, { explore:'Nearby', exploreSub:'Shops, food, services', st
   sos:'Emergency', sosSub:'Emergency numbers in France', sos112:'European emergency number', sos15:'SAMU — medical emergency', sos17:'Police', sos18:'Fire brigade (Pompiers)', sos114:'Emergency by text (deaf, or if speaking is unsafe)', sos115:'Emergency shelter (Samu social)', sos3624:'SOS Médecins — home doctor visit', shareLoc:'Share my location', myPos:'My position', nearHosp:'Nearest hospital', nearPharm:'Nearest pharmacy', sosNote:'Tap a number to call.',
   restaurant:'Restaurants', cafe:'Cafés', bakery:'Bakeries', supermarket:'Supermarkets', pharmacy:'Pharmacies', hospital:'Hospitals', atm:'ATM / Banks', toilets:'Toilets', ev:'EV charging', halal:'Halal food', desi:'Indian / Bangladeshi', mosque:'Mosques', hotel:'Hotels', wheelchair:'Wheelchair (step-free routes)', exploreErr:'Info unavailable right now', openHours:'Hours',
   heatWarn:'Very hot', coldWarn:'Very cold', wx:['Clear','Partly cloudy','Cloudy','Fog','Drizzle','Rain','Snow','Showers','Thunderstorm'] });
+Object.assign(TXT.bn, { whereFrom:'কোথা থেকে যাবেন?', needStart:'আপনার অবস্থান এখনো পাওয়া যায়নি। শুরুর জায়গা লিখে বা ম্যাপে চেপে দিলেই রুট দেখাবে।', typeStart:'শুরুর জায়গা লিখুন', tapStart:'ম্যাপে চাপুন', tapHint:'ম্যাপে শুরুর জায়গায় চাপুন', useGps:'আমার অবস্থান চালু করুন', fromHere:'এখান থেকে শুরু', pickedStart:'ম্যাপে বাছা জায়গা', retry:'আবার চেষ্টা করুন',
+  noTransit:'এই পথে এখন কোনো বাস, মেট্রো বা ট্রেন পাওয়া যায়নি। অন্যভাবে যেতে পারেন:', ticketsOpt:'টিকিট কিনতে চাইলে (ঐচ্ছিক)', zoneNote:'সময়গুলো ওই জায়গার স্থানীয় সময়ে', loading:'খোঁজা হচ্ছে…' });
+Object.assign(TXT.fr, { whereFrom:'D’où partez-vous ?', needStart:'Position pas encore trouvée. Saisissez le départ ou touchez la carte pour voir l’itinéraire.', typeStart:'Saisir le départ', tapStart:'Toucher la carte', tapHint:'Touchez le point de départ sur la carte', useGps:'Activer ma position', fromHere:'Partir d’ici', pickedStart:'Point choisi sur la carte', retry:'Réessayer',
+  noTransit:'Aucun bus, métro ou train trouvé pour ce trajet. Autres possibilités :', ticketsOpt:'Acheter un billet (facultatif)', zoneNote:'Heures locales du lieu', loading:'Recherche…' });
+Object.assign(TXT.en, { whereFrom:'Where are you starting from?', needStart:'Your location has not been found yet. Type a starting place or tap the map to see the route.', typeStart:'Type a starting place', tapStart:'Tap the map', tapHint:'Tap your starting point on the map', useGps:'Turn on my location', fromHere:'Start from here', pickedStart:'Point picked on the map', retry:'Try again',
+  noTransit:'No bus, metro or train found for this trip. Other ways to get there:', ticketsOpt:'Buy a ticket (optional)', zoneNote:'Times are local to the place', loading:'Searching…' });
+
 const VOICE_LANG = { bn: 'bn-BD', fr: 'fr-FR', en: 'en-GB' };
 const INS = {
   en: { depart:'Head out', arrive:'You have arrived', mod:{ left:'Turn left', right:'Turn right', 'slight left':'Bear left', 'slight right':'Bear right', 'sharp left':'Turn sharp left', 'sharp right':'Turn sharp right', straight:'Continue straight', uturn:'Make a U-turn' },
@@ -121,7 +131,7 @@ const S = {
   saved: store.get('saved', []), recent: store.get('recent', []), favStops: store.get('favStops', []), fuelType: store.get('fuelType', 'gazole'),
   reports: store.get('reports', []).filter(r => Date.now() - r.t < (r.type === 'works' || r.type === 'closed' ? 864e5 : 3 * 36e5)),
   areas: store.get('areas', []),
-  pos: null, follow: 0, heading: null, from: null, to: null, mode: store.get('mode', 'car'), depTime: '',
+  pos: null, follow: 0, heading: null, from: null, to: null, mode: store.get('mode', 'car'), when: 'now', whenAt: 0,
   routes: [], sel: 0, transit: [], tSel: -1, place: null, searchTarget: 'main', nav: null, online: navigator.onLine, tab: 'map', modeFilter: 'all'
 };
 const t = k => (TXT[S.lang] && TXT[S.lang][k]) || TXT.en[k] || k;
@@ -190,7 +200,7 @@ function bearing(a, b) {
 function fmtDist(m) { return m < 1000 ? `${Math.max(10, Math.round(m / 10) * 10)} m` : `${(m / 1000).toFixed(m < 10000 ? 1 : 0)} km`; }
 function sayDist(m) { const L = INS[S.lang]; return m < 1000 ? `${Math.round(m / 50) * 50 || 50} ${L.m}` : `${(m / 1000).toFixed(1).replace('.0', '')} ${L.km}`; }
 function fmtDur(s) { const m = Math.max(1, Math.round(s / 60)); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`; }
-function fmtTime(d) { return new Date(d).toLocaleTimeString(S.lang === 'fr' ? 'fr-FR' : 'en-GB', { hour: '2-digit', minute: '2-digit' }); }
+function fmtTime(d, tz) { return new Date(d).toLocaleTimeString(S.lang === 'fr' ? 'fr-FR' : 'en-GB', { hour: '2-digit', minute: '2-digit', timeZone: tz || undefined }); }
 function decodePoly(str, prec) {
   const f = 10 ** prec, out = []; let i = 0, lat = 0, lon = 0;
   while (i < str.length) {
@@ -343,8 +353,16 @@ function addOverlays() {
 }
 const setData = (id, features) => { const s = map.getSource(id); if (s) s.setData({ type: 'FeatureCollection', features }); };
 map.on('click', 'alt-line', e => { const i = e.features?.[0]?.properties?.i; if (i != null && !S.nav) selRoute(+i); });
-map.on('click', 'stops-c', e => { const p = e.features?.[0]?.properties; if (p) openBoard({ id: p.id, name: p.name, lat: e.features[0].geometry.coordinates[1], lon: e.features[0].geometry.coordinates[0] }); });
+map.on('click', 'stops-c', e => { if (S.pickFrom) return; const p = e.features?.[0]?.properties; if (p) openBoard({ id: p.id, name: p.name, lat: e.features[0].geometry.coordinates[1], lon: e.features[0].geometry.coordinates[0] }); });
 ['alt-line', 'stops-c'].forEach(l => { map.on('mouseenter', l, () => map.getCanvas().style.cursor = 'pointer'); map.on('mouseleave', l, () => map.getCanvas().style.cursor = ''); });
+
+/* choose the starting point of a route by tapping the map */
+map.on('click', e => {
+  if (!S.pickFrom || S.nav || sheetView !== 'dir') return;
+  const { lat, lng: lon } = e.lngLat, from = { name: t('pickedStart'), addr: '', lat, lon };
+  S.pickFrom = false; S.from = from; renderDirections(); computeRoute();
+  reverse(lat, lon).then(p => { if (p?.name && S.from === from) { from.name = p.name; from.addr = p.addr; renderDirections(); } }).catch(() => {});
+});
 
 /* long press = drop pin */
 {
@@ -391,8 +409,10 @@ function startGPS(center) {
   if (watchId == null) {
     toast(t('locating'), 1500);
     watchId = navigator.geolocation.watchPosition(onPos, err => {
-      toast(t('locErr'), 4000);
       if (err.code === 1) { navigator.geolocation.clearWatch(watchId); watchId = null; }
+      // no satellite fix (indoors, or a computer): take the rougher network position instead
+      else if (!S.pos) navigator.geolocation.getCurrentPosition(g => { if (!S.pos) onPos(g); }, () => {}, { enableHighAccuracy: false, maximumAge: 60000, timeout: 15000 });
+      if (sheetView !== 'dir') toast(t('locErr'), 4000);
     }, { enableHighAccuracy: true, maximumAge: 1000, timeout: 20000 });
   }
   if (center) S.follow = 1;
@@ -417,7 +437,7 @@ function onPos(g) {
   if (!themeChecked) { themeChecked = true; updateTheme(false); updateWx(0); }
   if (S.nav) navUpdate();
   else if (S.follow) map.easeTo({ center: [p.lon, p.lat], bearing: S.follow === 2 && h != null ? h : map.getBearing(), duration: 600 });
-  if (first) { renderChips(); if (S.follow) map.easeTo({ center: [p.lon, p.lat], zoom: Math.max(map.getZoom(), 15.5) }); if (sheetView === 'transit') transitHub(); }
+  if (first) { renderChips(); if (S.follow) map.easeTo({ center: [p.lon, p.lat], zoom: Math.max(map.getZoom(), 15.5) }); if (sheetView === 'transit') transitHub(); if (sheetView === 'dir' && S.to && !S.from && dirMsg === 'needStart') { S.pickFrom = false; computeRoute(); } }
 }
 function updateAcc() {
   if (!S.pos || S.nav) return setData('acc', []);
@@ -465,7 +485,7 @@ function closeSheet() {
   if (S.tab !== 'map') { S.tab = 'map'; renderTabs(); setData('stops', []); }
   syncH(); updateWx(300);
 }
-function clearRoute() { S.routes = []; S.transit = []; S.tSel = -1; S.to = null; S.from = null; redrawRoutes(); drawTransit(); pinMk.remove(); startMk.remove(); }
+function clearRoute() { routeSeq++; S.pickFrom = false; dirMsg = ''; S.tzA = S.tzB = ''; S.routes = []; S.transit = []; S.tSel = -1; S.deps = null; S.to = null; S.from = null; redrawRoutes(); drawTransit(); pinMk.remove(); startMk.remove(); }
 
 /* ================= dock: chips + tabs ================= */
 function renderChips() {
@@ -475,12 +495,12 @@ function renderChips() {
     `<button class="cp" data-act="chipHome"><i style="--c:#0a6cff">${ico('home')}</i>${t('home')}${d(home)}</button>`,
     `<button class="cp" data-act="chipWork"><i style="--c:#7c4dff">${ico('work')}</i>${t('work')}${d(work)}</button>`,
     `<button class="cp" data-act="tab" data-t="transit"><i style="--c:#0fbf86">${ico('transit')}</i>${t('tabTransit')}</button>`,
-    `<button class="cp" data-act="tickets"><i style="--c:#ff5d73">${ico('ticket')}</i>${t('tickets')}</button>`,
     `<button class="cp" data-act="stays"><i class="em">🏠</i>${t('stays')}</button>`,
     `<button class="cp" data-act="bikes"><i class="em">🚲</i>${t('bikes')}</button>`,
     `<button class="cp" data-act="explore"><i class="em">🍽️</i>${t('explore')}</button>`,
     `<button class="cp" data-act="fuel"><i style="--c:#ff8a1f">${ico('fuel')}</i>${t('fuel')}</button>`,
     `<button class="cp" data-act="parking"><i style="--c:#2a6de0">${ico('park')}</i>${t('parking')}</button>`,
+    `<button class="cp" data-act="tickets"><i style="--c:#ff5d73">${ico('ticket')}</i>${t('tickets')}</button>`,
     `<button class="cp sosc" data-act="sos"><i class="em">🆘</i>${t('sos')}</button>`,
     ...S.saved.filter(s => !s.kind).slice(0, 5).map(p => `<button class="cp" data-act="goSaved" data-i="${S.saved.indexOf(p)}"><i style="--c:#ffc531">${ico('star')}</i>${esc(p.name)}</button>`)
   ].join('');
@@ -622,37 +642,143 @@ function showPlace(p, fly) {
     ${p.extra || ''}
     <div class="btns"><button class="btn pri" style="flex:1" data-act="dirTo">${ico('dir')}${t('directions')}</button>
       <button class="btn" data-act="savePlace">${ico(isSaved ? 'starF' : 'star')}</button><button class="btn" data-act="sharePlace">${ico('share')}</button></div>
+    <div class="btns"><button class="btn full" data-act="fromHere">${ico('pin')}${t('fromHere')}</button></div>
     <div class="btns"><button class="btn" data-act="setHome">${ico('home')}${t('setHome')}</button><button class="btn" data-act="setWork">${ico('work')}${t('setWork')}</button>
     <button class="btn" data-act="parkHere">${ico('park')}${t('parking')}</button></div>
     <div class="btns"><button class="btn" data-act="staysHere">🏠 ${t('stays')}</button><button class="btn" data-act="wxHere">🌤️ ${t('weather')}</button><button class="btn" data-act="bikesHere">🚲 ${t('bikes')}</button></div>
+    <div id="placeDeps"></div>
     <p class="sub">${p.lat.toFixed(6)}, ${p.lon.toFixed(6)}</p>`, 'place');
+  stopRefresh(); placeDeps(p); refreshT = setInterval(() => { if (document.visibilityState === 'visible') placeDeps(p); }, 30000);
   if (S.online) wxFor([p.lon, p.lat]).then(w => { const el = $('placeWx'); if (el && S.place === p) el.innerHTML = `${wxIcon(w)} <b>${Math.round(w.temp)}°</b> · ${esc(wxName(w.code))} · ${t('feels')} ${Math.round(w.feels)}°${w.hi != null ? ` · ↑${Math.round(w.hi)}° ↓${Math.round(w.lo)}°` : ''}`; }).catch(() => {});
 }
 
+/* buses, metros and trains leaving around the place that was searched, live */
+async function placeDeps(p) {
+  if (!S.online) return;
+  const c = [p.lon, p.lat];
+  try {
+    const j = await stoptimes(`center=${p.lat},${p.lon}&radius=500&exactRadius=true`, 60), el = $('placeDeps');
+    if (!el || sheetView !== 'place' || S.place !== p) return;
+    const html = stopCards(j.stopTimes, c, Date.now(), 4, 4);
+    el.innerHTML = html ? `<h3>${t('depsNow')} · ${t('updated')} ${fmtTime(Date.now())}</h3>${html}` : '';
+  } catch (e) { console.warn(e); }
+}
+
 /* ================= directions ================= */
+/* trip time: 'now' follows the clock by itself; 'dep' / 'arr' keep the date and time the user picked */
+const pad2 = n => String(n).padStart(2, '0');
+/* dates and times are shown in the time zone of the place (tz), or the phone's own when tz is not known */
+function zoned(d, tz) {
+  const p = {}; for (const x of new Intl.DateTimeFormat('en-GB', { timeZone: tz || undefined, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(d)) p[x.type] = x.value;
+  return { date: `${p.year}-${p.month}-${p.day}`, time: `${p.hour}:${p.minute}` };
+}
+const isoDate = (d, tz) => zoned(d, tz).date;
+const isoTime = (d, tz) => zoned(d, tz).time;
+/* the moment when the clock of zone tz shows this date and time */
+function fromZone(date, time, tz) {
+  const want = Date.parse(`${date}T${time}:00Z`); let at = want;
+  for (let i = 0; i < 2; i++) { const z = zoned(new Date(at), tz); at += want - Date.parse(`${z.date}T${z.time}:00Z`); }
+  return at;
+}
+const sameZone = (a, b, at = Date.now()) => { const x = zoned(new Date(at), a), y = zoned(new Date(at), b); return x.date === y.date && x.time === y.time; };
+const tzCache = new Map();
+async function zoneOf(c) {
+  const k = c.map(x => x.toFixed(2)).join();
+  if (tzCache.has(k)) return tzCache.get(k);
+  let tz = '';
+  try { tz = (await getJSON(`${API.motis}/v1/reverse-geocode?place=${c[1]},${c[0]}`, 8000)).find(x => x.tz)?.tz || ''; } catch {}
+  if (!tz) try { tz = (await getJSON(`${API.meteo}?latitude=${c[1]}&longitude=${c[0]}&timezone=auto&current=temperature_2m`, 8000)).timezone || ''; } catch {}
+  try { if (tz) zoned(new Date(), tz); } catch { tz = ''; } // a zone this browser does not know
+  if (tz) tzCache.set(k, tz);
+  return tz;
+}
+async function loadZones(a, b, seq) {
+  const [A, B] = await Promise.all([zoneOf(a), zoneOf(b)]);
+  if (seq !== routeSeq || sheetView !== 'dir' || (A === S.tzA && B === S.tzB)) return;
+  S.tzA = A; S.tzB = B; renderDirections();
+}
+const tripAt = () => S.when === 'now' ? Date.now() : S.whenAt;
+function fmtWhen(x, tz) {
+  const d = new Date(x);
+  return (isoDate(d, tz) === isoDate(new Date(), tz) ? '' : d.toLocaleDateString({ bn: 'bn-BD', fr: 'fr-FR', en: 'en-GB' }[S.lang], { weekday: 'short', day: 'numeric', month: 'short', timeZone: tz || undefined }) + ' ') + fmtTime(d, tz);
+}
+function resetWhen() { S.when = 'now'; S.whenAt = 0; }
+let whenT;
+function setWhen(kind, at) {
+  clearTimeout(whenT);
+  S.whenAt = at || tripAt(); S.when = kind;
+  S.transit = []; S.tSel = -1; S.deps = null; drawTransit(); renderDirections();
+  if (S.mode === 'transit') computeRoute(); // road routes do not depend on the time, only their clock times do
+}
+function whenHtml() {
+  const d = new Date(tripAt());
+  return `<div class="pills when">${[['now', 'whenNow'], ['dep', 'depAt'], ['arr', 'arrAt']].map(([k, l]) => `<button class="${S.when === k ? 'on' : ''}" data-act="when" data-k="${k}">${t(l)}</button>`).join('')}</div>
+    <div class="whenrow"><input class="dt" type="date" id="tDate" aria-label="${t('tripDate')}" value="${isoDate(d, S.tzA)}"><input class="dt" type="time" id="tTime" aria-label="${t('tripTime')}" value="${isoTime(d, S.tzA)}"></div>${[S.tzA, S.tzB].some(z => z && !sameZone(z)) ? `<p class="sub">🕒 ${t('zoneNote')}: ${[...new Set([S.tzA, S.tzB].filter(Boolean))].map(z => `${esc(z.split('/').pop().replace(/_/g, ' '))} ${fmtTime(Date.now(), z)}`).join(' · ')}</p>` : ''}`;
+}
+function bindWhen() {
+  const D = $('tDate'), T = $('tTime');
+  const go = () => {
+    clearTimeout(whenT);
+    whenT = setTimeout(() => { // wait until the user has finished typing or scrolling the picker
+      if (!D.isConnected || !D.value || !T.value) return;
+      const at = fromZone(D.value, T.value, S.tzA);
+      if (at && !(S.when !== 'now' && at === S.whenAt)) setWhen(S.when === 'now' ? 'dep' : S.when, at);
+    }, 600);
+  };
+  [D, T].forEach(el => { el.addEventListener('input', go); el.addEventListener('blur', () => { if (!el.value) { const d = new Date(tripAt()); D.value = isoDate(d, S.tzA); T.value = isoTime(d, S.tzA); } }); });
+}
+function tickDir() {
+  if (sheetView !== 'dir' || S.nav || document.visibilityState !== 'visible') return;
+  const D = $('tDate'), T = $('tTime');
+  if (S.when === 'now' && D && ![D, T].includes(document.activeElement)) { const d = new Date(); D.value = isoDate(d, S.tzA); T.value = isoTime(d, S.tzA); }
+  if (S.mode === 'transit' && S.online && S.to && Date.now() - dirAt > 28000) refreshTrip(); else renderDirections();
+}
 const MODES = ['car', 'bike', 'walk', 'transit'];
+let dirKey = '', dirMsg = '', dirAt = 0;
+/* what to show while there is no route yet: always a way forward, never an empty sheet */
+function dirNote() {
+  const b = (act, icon, label, cls = '', extra = '') => `<button class="btn ${cls}" data-act="${act}" ${extra}>${ico(icon)}${t(label)}</button>`;
+  if (dirMsg === 'needStart') return `<h3>${t('whereFrom')}</h3><p class="sub">${t('needStart')}</p>
+    <div class="btns"><button class="btn pri full" data-act="editFrom">${ico('search')}${t('typeStart')}</button></div>
+    <div class="btns">${b('tapStart', 'pin', 'tapStart')}${b('useGps', 'dir', 'useGps')}</div>`;
+  if (dirMsg === 'noTransit') return `<p class="note">${t('noTransit')}</p><div class="btns">${['car', 'bike', 'walk'].map(m => b('mode', m, m, '', `data-m="${m}"`)).join('')}</div>`;
+  if (dirMsg === 'routeErr' || dirMsg === 'transitErr') return `<p class="note">${t(dirMsg)}</p><div class="btns">${b('retryRoute', 'refresh', 'retry')}</div>`;
+  return dirMsg ? `<p class="note">${t(dirMsg)}</p>` : '';
+}
 function renderDirections() {
-  const from = S.from ? S.from.name : t('myLoc'), to = S.to ? S.to.name : '…';
+  const from = S.from ? S.from.name : dirMsg === 'needStart' ? t('whereFrom') : t('myLoc'), to = S.to ? S.to.name : '…';
   let list = '';
   if (S.mode === 'transit') {
     if (!S.online && !S.transit.length) list = `<p class="note">${t('transitOff')}</p>`;
+    else if (!S.transit.length) list = dirNote();
     list += S.transit.map((it, i) => transitCard(it, i) + (i === S.tSel ? transitDetail(it) : '')).join('');
+    if (S.deps) {
+      const cards = stopCards(S.deps.list, S.deps.c, S.deps.at, 5, 5);
+      if (cards) list += `<h3>${t(S.when === 'now' ? 'depsNow' : 'depsAt')} · ${S.when === 'now' ? `${t('updated')} ${fmtTime(dirAt)}` : esc(fmtWhen(S.deps.at, S.tzA))}</h3>${cards}`;
+    }
   } else {
-    list = S.routes.map((r, i) => `<button class="opt ${i === S.sel ? 'on' : ''}" data-act="selRoute" data-i="${i}">
+    const at = tripAt();
+    list = S.routes.length ? '' : dirNote();
+    list += S.routes.map((r, i) => `<button class="opt ${i === S.sel ? 'on' : ''}" data-act="selRoute" data-i="${i}">
       <span class="grow"><span class="t ${i === 0 ? 'fast' : ''}">${fmtDur(r.duration)}</span><small>${fmtDist(r.distance)}${routeVia(r) ? ' · ' + esc(routeVia(r)) : ''}</small>
       ${i === 0 ? `<span class="tag ok">${t('fastest')}</span>` : ''}${r.ign ? `<span class="tag">${t('noMotorway')}</span>` : ''}</span>
-      <small>${fmtTime(Date.now() + r.duration * 1000)}</small></button>`).join('');
+      <small>${S.when === 'arr' ? `${t('leaveAt')} ${esc(fmtWhen(at - r.duration * 1000, S.tzA))}` : esc(fmtWhen(at + r.duration * 1000, S.tzB))}</small></button>`).join('');
     if (S.routes.length) list += `<div class="btns"><button class="btn go" data-act="startNav">${ico('play')}${t('start')}</button>
       <button class="btn" data-act="previewNav">${t('preview')}</button><button class="btn" data-act="showSteps">${ico('list')}</button></div>`;
   }
+  // when only the results changed, leave the date/time fields and the scroll position alone
+  const key = JSON.stringify([from, to, S.mode, S.when, S.whenAt, S.lang, S.tzA, S.tzB]);
+  if (sheetView === 'dir' && !sheet.hidden && key === dirKey && $('dirList')) { $('dirList').innerHTML = list; return; }
+  dirKey = key;
   openSheet(`<div class="ft"><div class="fields">
       <button class="field" data-act="editFrom"><i></i><span>${esc(from)}</span></button>
       <button class="field" data-act="editTo"><i class="dst"></i><span>${esc(to)}</span></button></div>
       <button class="ib" data-act="swap" aria-label="Swap">${ico('swap')}</button></div>
     <div class="seg">${MODES.map(m => `<button class="${S.mode === m ? 'on' : ''}" data-act="mode" data-m="${m}">${ico(m)}<span>${t(m)}</span></button>`).join('')}</div>
-    ${S.mode === 'transit' ? `<div class="set" style="border:0;min-height:44px"><span>${t('depAt')}</span><input class="dt" type="datetime-local" id="dep" value="${esc(S.depTime)}"></div>` : ''}
+    ${whenHtml()}
     <div id="dirList">${list}</div>`, 'dir');
-  const dep = $('dep'); if (dep) dep.addEventListener('change', () => { S.depTime = dep.value; computeRoute(); });
+  bindWhen();
+  if (!refreshT) refreshT = setInterval(tickDir, 15000);
 }
 function routeVia(r) {
   const steps = r.legs[0].steps.slice().sort((a, b) => b.distance - a.distance), names = [];
@@ -660,48 +786,75 @@ function routeVia(r) {
   return names.length ? `${t('via')} ${names.join(', ')}` : '';
 }
 function openDirections(to, mode) {
-  S.to = to; S.from = null; S.routes = []; S.transit = []; S.tSel = -1; if (mode) S.mode = mode;
-  pinMk.setLngLat([to.lon, to.lat]).addTo(map);
-  renderDirections();
-  if (!S.pos) startGPS(false);
+  S.to = to; S.from = null; S.routes = []; S.transit = []; S.tSel = -1; S.deps = null; resetWhen(); if (mode) S.mode = mode;
+  dirMsg = ''; S.tzA = S.tzB = ''; S.pickFrom = false;
   computeRoute();
 }
 let routeSeq = 0;
 async function computeRoute() {
   if (!S.to) return;
   const a = S.from ? [S.from.lon, S.from.lat] : here();
-  if (!a) { toast(t('needLoc')); startGPS(false); waitForPos(); return; }
   const b = [S.to.lon, S.to.lat], seq = ++routeSeq;
+  pinMk.setLngLat(b).addTo(map);
+  // no position yet: ask for a starting place, and start by itself as soon as GPS answers (see onPos)
+  if (!a) { S.routes = []; S.transit = []; S.tSel = -1; redrawRoutes(); drawTransit(); dirMsg = 'needStart'; renderDirections(); startGPS(false); return; }
+  loadZones(a, b, seq);
   store.set('mode', S.mode);
   if (S.mode === 'transit') {
     S.routes = []; redrawRoutes();
-    if (!S.online) { renderDirections(); return; }
-    try { const its = await transitPlan(a, b); if (seq !== routeSeq) return; S.transit = its; S.tSel = its.length ? 0 : -1; if (!its.length) toast(t('noRoute')); }
-    catch (e) { console.warn(e); if (seq === routeSeq) { S.transit = []; toast(t('transitErr')); } }
-    if (seq === routeSeq) { drawTransit(); renderDirections(); fitTo(S.transit[S.tSel]?.coords || [a, b]); }
+    S.transit = []; S.tSel = -1; S.deps = null; dirMsg = 'loading'; dirAt = Date.now(); drawTransit(); renderDirections();
+    if (!S.online) return;
+    try { const its = await transitPlan(a, b); if (seq !== routeSeq) return; S.transit = its; S.tSel = its.length ? 0 : -1; dirMsg = its.length ? '' : 'noTransit'; }
+    catch (e) { console.warn(e); if (seq !== routeSeq) return; S.transit = []; dirMsg = 'transitErr'; }
+    drawTransit(); renderDirections(); fitTo(S.transit[S.tSel]?.coords || [a, b]);
+    loadDeps(a, seq);
     return;
   }
-  S.transit = []; drawTransit();
+  S.transit = []; drawTransit(); S.routes = []; dirMsg = 'loading'; redrawRoutes(); renderDirections();
   try {
     const routes = await getRoutes(S.mode, a, b);
     if (seq !== routeSeq) return;
     S.routes = routes; S.sel = 0;
-    if (!routes.length) toast(t('noRoute'));
-    store.set('last', { to: S.to, mode: S.mode, route: routes[0] || null });
+    dirMsg = routes.length ? '' : 'noRoute';
+    if (routes.length) store.set('last', { to: S.to, mode: S.mode, route: routes[0] });
   } catch (e) {
     console.warn(e); if (seq !== routeSeq) return; S.routes = [];
     const last = store.get('last', null);
-    toast(S.online ? t('routeErr') : t('offline') + ' — ' + t('routeErr'));
+    dirMsg = 'routeErr';
     if (last?.route && last.to?.lat === S.to.lat && last.to?.lon === S.to.lon && last.mode === S.mode) S.routes = [last.route];
   }
   redrawRoutes(); renderDirections();
   if (S.routes[0]) fitTo(S.routes.flatMap(r => r.geometry.coordinates));
 }
-function waitForPos() { const iv = setInterval(() => { if (S.pos) { clearInterval(iv); if (S.to && !S.routes.length && !S.transit.length && sheetView === 'dir') computeRoute(); } }, 700); setTimeout(() => clearInterval(iv), 30000); }
+const tripKey = it => it.legs.map(l => l.raw.tripId || l.mode).join('|');
+/* quiet update while the sheet is open: newest live times, same selected trip, map does not move */
+async function refreshTrip() {
+  const a = S.from ? [S.from.lon, S.from.lat] : here(), seq = routeSeq; if (!a) return;
+  dirAt = Date.now();
+  try {
+    const its = await transitPlan(a, [S.to.lon, S.to.lat]);
+    if (seq !== routeSeq || sheetView !== 'dir') return;
+    const cur = S.transit[S.tSel] && tripKey(S.transit[S.tSel]);
+    S.transit = its; S.tSel = its.length ? Math.max(0, its.findIndex(it => tripKey(it) === cur)) : -1; dirMsg = its.length ? '' : 'noTransit';
+    drawTransit(); renderDirections(); loadDeps(a, seq);
+  } catch (e) { console.warn(e); }
+}
+/* everything that leaves near the start at the trip time (for "arrive by": when the best trip starts) */
+async function loadDeps(a, seq) {
+  const at = S.when === 'arr' ? (S.transit[0] ? +new Date(S.transit[0].start) : 0) : tripAt(); if (!at) return;
+  try {
+    const j = await stoptimes(`center=${a[1]},${a[0]}&radius=500&exactRadius=true${S.when === 'now' ? '' : '&time=' + encodeURIComponent(new Date(at).toISOString())}`, 80);
+    if (seq !== routeSeq || sheetView !== 'dir') return;
+    S.deps = { list: j.stopTimes, c: a, at }; renderDirections();
+  } catch (e) { console.warn(e); }
+}
 async function getRoutes(mode, a, b) {
   if (mode === 'car' && (S.avoidTolls || S.avoidMotorways)) {
     try { const r = await ignRoute(a, b); if (r) return [r]; } catch (e) { console.warn('IGN', e); }
   }
+  try { return await osrm(mode, a, b); } catch (e) { console.warn('OSRM', e); }
+  // main server did not answer: French routing server for car and walking, otherwise one more try
+  if (mode !== 'bike') try { const r = await ignRoute(a, b, mode); if (r) return [r]; } catch (e) { console.warn('IGN', e); }
   return osrm(mode, a, b);
 }
 async function osrm(mode, a, b) {
@@ -709,16 +862,16 @@ async function osrm(mode, a, b) {
   return j.code === 'Ok' ? j.routes.slice(0, 3) : [];
 }
 /* IGN routing (France): motorways banned ≈ no tolls. Converted to the OSRM shape used everywhere else. */
-async function ignRoute(a, b) {
-  const cons = encodeURIComponent(JSON.stringify({ constraintType: 'banned', key: 'waytype', operator: '=', value: 'autoroute' }));
-  const j = await getJSON(`${API.ign}?resource=bdtopo-osrm&start=${a[0]},${a[1]}&end=${b[0]},${b[1]}&profile=car&optimization=fastest&geometryFormat=geojson&getSteps=true&distanceUnit=meter&timeUnit=second&constraints=${cons}`, 15000);
+async function ignRoute(a, b, plain) {
+  const cons = plain ? '' : '&constraints=' + encodeURIComponent(JSON.stringify({ constraintType: 'banned', key: 'waytype', operator: '=', value: 'autoroute' }));
+  const j = await getJSON(`${API.ign}?resource=bdtopo-osrm&start=${a[0]},${a[1]}&end=${b[0]},${b[1]}&profile=${plain === 'walk' ? 'pedestrian' : 'car'}&optimization=fastest&geometryFormat=geojson&getSteps=true&distanceUnit=meter&timeUnit=second${cons}`, 15000);
   if (!j.geometry) return null;
   const steps = (j.portions || []).flatMap(p => p.steps || []).map(s => ({
     distance: s.distance, duration: s.duration, name: titleCase(s.attributes?.name?.nom_1_droite || s.attributes?.name || ''),
     maneuver: { type: s.instruction?.type || 'turn', modifier: s.instruction?.modifier, exit: s.instruction?.exit, location: s.geometry?.coordinates?.[0] }
   }));
   if (!steps.length || steps.at(-1).maneuver.type !== 'arrive') steps.push({ distance: 0, duration: 0, name: '', maneuver: { type: 'arrive', location: j.geometry.coordinates.at(-1) } });
-  return { distance: j.distance, duration: j.duration, geometry: j.geometry, legs: [{ steps }], ign: true };
+  return { distance: j.distance, duration: j.duration, geometry: j.geometry, legs: [{ steps }], ign: !plain };
 }
 function fitTo(coords) {
   if (!coords?.length) return;
@@ -796,35 +949,55 @@ async function ticketsSheet() {
   } catch {}
 }
 async function transitPlan(a, b) {
-  const time = S.depTime ? new Date(S.depTime).toISOString() : new Date().toISOString();
-  const j = await getJSON(`${API.motis}/v5/plan?fromPlace=${a[1]},${a[0]}&toPlace=${b[1]},${b[0]}&time=${encodeURIComponent(time)}&arriveBy=false&numItineraries=5${S.wheelchair ? '&pedestrianProfile=WHEELCHAIR' : ''}&language=${S.lang === 'fr' ? 'fr' : 'en'}`, 20000);
-  const its = (j.itineraries || []).concat((j.direct || []).slice(0, 1));
+  const time = new Date(tripAt()).toISOString(), arr = S.when === 'arr';
+  const plan = wide => getJSON(`${API.motis}/v5/plan?fromPlace=${a[1]},${a[0]}&toPlace=${b[1]},${b[0]}&time=${encodeURIComponent(time)}&arriveBy=${arr}&numItineraries=5${S.wheelchair ? '&pedestrianProfile=WHEELCHAIR' : ''}&language=${S.lang === 'fr' ? 'fr' : 'en'}${wide ? '&maxPreTransitTime=3600&maxPostTransitTime=3600' : ''}`, 20000);
+  let j = await plan(false);
+  // nothing within a 15 minute walk: look for stops up to an hour away before giving up
+  if (!j.itineraries?.length && hav(a, b) > 1500) { const w = await plan(true).catch(() => null); if (w?.itineraries?.length) j = w; }
+  const trips = j.itineraries || [];
+  if (arr) trips.sort((x, y) => new Date(y.startTime) - new Date(x.startTime)); // latest start that still arrives in time first
+  const its = trips.concat((j.direct || []).slice(0, 1));
   return its.slice(0, 6).map(it => {
     const legs = it.legs.map(l => {
       const coords = l.legGeometry?.points ? decodePoly(l.legGeometry.points, l.legGeometry.precision || 6) : [[l.from.lon, l.from.lat], [l.to.lon, l.to.lat]];
       const walk = ['WALK', 'BIKE', 'CAR', 'FOOT'].includes(l.mode);
       const col = l.routeColor ? '#' + String(l.routeColor).replace('#', '') : (walk ? '#5f6f86' : '#3a4a5c');
-      return { raw: l, mode: l.mode, walk, color: col, head: l.headsign || '', from: l.from?.name === 'START' ? t('myLoc') : l.from?.name, to: l.to?.name === 'END' ? (S.to?.name || '') : l.to?.name, start: l.startTime, end: l.endTime,
-        dur: l.duration || (new Date(l.endTime) - new Date(l.startTime)) / 1000, dist: l.distance, stops: (l.intermediateStops || []).length, rt: !!l.realTime, coords,
+      return { raw: l, mode: l.mode, walk, color: col, head: l.headsign || '', from: l.from?.name === 'START' ? t('myLoc') : l.from?.name, to: l.to?.name === 'END' ? (S.to?.name || '') : l.to?.name, start: l.startTime, end: l.endTime, tz: l.from?.tz || S.tzA, tzTo: l.to?.tz || S.tzB,
+        dur: l.duration || (new Date(l.endTime) - new Date(l.startTime)) / 1000, dist: l.distance, stops: (l.intermediateStops || []).length, rt: !!l.realTime, sched: l.scheduledStartTime, track: l.from?.track || '', cx: !!(l.cancelled || l.from?.cancelled || l.to?.cancelled), coords,
         alerts: (l.alerts || []).map(a => a.headerText).filter(Boolean), tk: walk ? '' : ticketUrl(l), agency: l.agencyName || '' };
     });
     return { start: it.startTime, end: it.endTime, dur: it.duration, transfers: it.transfers ?? Math.max(0, legs.filter(l => !l.walk).length - 1), legs, coords: legs.flatMap(l => l.coords) };
   });
 }
+/* how late (+) or early (-) a live departure is, in minutes */
+const delayMin = (real, sched) => real && sched ? Math.round((new Date(real) - new Date(sched)) / 60000) : 0;
+function delayTag(d) { return d > 0 ? `<span class="tag late">+${d} min ${t('late')}</span>` : d < 0 ? `<span class="tag ok">${-d} min ${t('early')}</span>` : `<span class="tag ok">${t('onTime')}</span>`; }
+function legStatus(l) {
+  if (l.cx) return `<span class="tag late">${t('cancelled')}</span>`;
+  return l.rt ? `<span class="tag ok lv">${t('live')}</span>${delayTag(delayMin(l.start, l.sched))}` : `<span class="tag">${t('sched')}</span>`;
+}
+function leaveTxt(l) {
+  const m = minsTo(l.start);
+  return m < 0 ? `${fmtWhen(l.start, l.tz)} · ${t('left')}` : m === 0 ? `${t('leavesIn')} ${t('whenNow')}` : m < 60 ? `${t('leavesIn')} ${m} min` : `${t('leavesIn')} ${fmtWhen(l.start, l.tz)}`;
+}
 function transitCard(it, i) {
+  const veh = it.legs.find(l => !l.walk);
   const chips = it.legs.filter(l => !l.walk || l.dur > 90).map(l => l.walk ? `<span class="w">${ico('walk')}${Math.round(l.dur / 60)}</span>` : lineBadge(l.raw)).join('<span class="sep">›</span>');
   return `<button class="opt ${i === S.tSel ? 'on' : ''}" data-act="selTransit" data-i="${i}"><span class="grow">
-    <span class="t">${fmtDur(it.dur)}</span><small>${fmtTime(it.start)} → ${fmtTime(it.end)} · ${it.transfers} ${t('transfers')}</small>
-    <span class="legs">${chips}</span></span></button>`;
+    <span class="t">${fmtDur(it.dur)}</span><small>${esc(fmtWhen(it.start, it.legs[0]?.tz))} → ${esc(fmtWhen(it.end, it.legs.at(-1)?.tzTo))} · ${it.transfers} ${t('transfers')}</small>
+    <span class="legs">${chips}</span>${veh ? `<span class="next">${lineBadge(veh.raw)}<b>${esc(leaveTxt(veh))}</b>${legStatus(veh)}</span>` : ''}</span></button>`;
 }
 function transitDetail(it) {
-  const first = it.legs.find(l => l.tk);
-  return (first ? `<div class="btns">${tkLink(first.tk, t('ticketTrip'), 'pri full')}</div>` : '') + `<h3>${t('steps')}</h3>` + it.legs.map(l => l.walk
+  // tickets are an extra: folded away under the steps, one link per seller
+  const sellers = [...new Map(it.legs.filter(l => l.tk).map(l => [l.agency || l.tk, l])).values()];
+  const tickets = sellers.length ? `<details class="tks" ${S.tksOpen ? 'open' : ''}><summary>${ico('ticket')}${t('ticketsOpt')}</summary>${sellers.map(l => `<div class="btns">${tkLink(l.tk, l.agency || t('buyTicket'), 'full')}</div>`).join('')}</details>` : '';
+  return `<h3>${t('steps')}</h3>` + it.legs.map(l => l.walk
     ? `<div class="tl walk"><b>${ico('walk')} ${t('walkMin')} ${Math.round(l.dur / 60)} min${l.dist ? ' · ' + fmtDist(l.dist) : ''}</b><small>${esc(l.to || '')}</small></div>`
     : `<div class="tl" style="--c:${esc(l.color)}"><b>${modeIco(l.mode)} ${lineBadge(l.raw)} ${S.lang === 'bn' ? esc(l.head) + ' ' + esc(t('dir')) : esc(t('dir')) + ' ' + esc(l.head)}</b>
-       <small>${fmtTime(l.start)} · ${esc(l.from || '')}${l.rt ? ' · ' + t('live') : ''}</small><br><small>${l.stops + 1} ${t('stops')} · ${Math.round(l.dur / 60)} min</small><br>
-       <small>${fmtTime(l.end)} · ${esc(l.to || '')}</small>${l.tk ? `<div class="btns" style="margin:6px 0 0">${tkLink(l.tk, t('buyTicket') + (l.agency ? ' · ' + l.agency : ''))}</div>` : ''}${l.alerts.map(a => `<div class="alert">${ico('alert')}<b>${esc(a)}</b></div>`).join('')}</div>`).join('');
+       <small>${l.rt && delayMin(l.start, l.sched) ? `<s>${fmtTime(l.sched, l.tz)}</s> ` : ''}${fmtTime(l.start, l.tz)} · ${esc(l.from || '')}${l.track ? ` · ${t('platform')} ${esc(l.track)}` : ''}</small><br>${legStatus(l)}<br><small>${l.stops + 1} ${t('stops')} · ${Math.round(l.dur / 60)} min</small><br>
+       <small>${fmtTime(l.end, l.tzTo)} · ${esc(l.to || '')}</small>${l.alerts.map(a => `<div class="alert">${ico('alert')}<b>${esc(a)}</b></div>`).join('')}</div>`).join('') + tickets;
 }
+body.addEventListener('toggle', e => { if (e.target.classList?.contains('tks')) S.tksOpen = e.target.open; }, true); // stays open across live updates
 function drawTransit() {
   const it = S.transit[S.tSel];
   setData('transit', it ? it.legs.map(l => ({ type: 'Feature', properties: { walk: l.walk, color: l.color }, geometry: { type: 'LineString', coordinates: l.coords } })) : []);
@@ -837,15 +1010,15 @@ function minsTo(iso) { return Math.round((new Date(iso) - Date.now()) / 60000); 
 function minsLabel(st) {
   const p = st.place, iso = p.departure || p.scheduledDeparture;
   if (!iso) return '';
-  if (st.cancelled || st.tripCancelled || p.cancelled) return `<span class="cx">${fmtTime(iso)}</span>`;
-  const m = minsTo(iso), txt = m <= 0 ? t('now') : m < 60 ? `${m} min` : fmtTime(iso);
-  return `<span class="${st.realTime ? 'live' : ''}">${esc(txt)}</span>`;
+  if (st.cancelled || st.tripCancelled || p.cancelled) return `<span class="cx">${fmtTime(iso, p.tz)}</span>`;
+  const m = minsTo(iso), d = st.realTime ? delayMin(p.departure, p.scheduledDeparture) : 0, txt = m < -1 ? fmtTime(iso, p.tz) : m <= 0 ? t('now') : m < 60 ? `${m} min` : fmtTime(iso, p.tz);
+  return `<span class="${st.realTime ? 'live' : ''}">${esc(txt)}${d > 0 ? `<i>+${d}</i>` : ''}</span>`;
 }
-function groupDeps(stopTimes, filter) {
+function groupDeps(stopTimes, filter, at = Date.now()) {
   const g = new Map();
   for (const st of stopTimes) {
     if (filter && filter !== 'all' && modeKind(st.mode) !== filter) continue;
-    const iso = st.place.departure || st.place.scheduledDeparture; if (!iso || minsTo(iso) < -1) continue;
+    const iso = st.place.departure || st.place.scheduledDeparture; if (!iso || new Date(iso) - at < -90000) continue;
     const k = (st.displayName || st.routeShortName) + '|' + st.headsign;
     if (!g.has(k)) g.set(k, { st, times: [] });
     if (g.get(k).times.length < 3) g.get(k).times.push(st);
@@ -856,6 +1029,14 @@ function groupDeps(stopTimes, filter) {
 function depRows(groups, max = 99) {
   return groups.slice(0, max).map(({ st, times }) => `<div class="dep">${lineBadge(st)}<span class="hs">${esc(st.headsign)}${st.place.track ? `<small>${esc(st.place.track)}</small>` : ''}</span>
     <span class="mins">${times.slice(0, 2).map(minsLabel).join('')}</span></div>`).join('');
+}
+/* one card per stop, nearest first, with its next departures at time `at` */
+function stopCards(stopTimes, c, at, maxStops = 8, rows = 4) {
+  const byStop = new Map();
+  for (const st of stopTimes || []) { const k = st.place.name; if (!byStop.has(k)) byStop.set(k, { p: st.place, list: [] }); byStop.get(k).list.push(st); }
+  return [...byStop.values()].map(x => ({ ...x, d: hav(c, [x.p.lon, x.p.lat]), g: groupDeps(x.list, null, at) })).filter(x => x.g.length).sort((a, b) => a.d - b.d).slice(0, maxStops)
+    .map(x => `<div class="stopcard"><button class="hd" data-act="board" data-id="${esc(x.p.stopId || '')}" data-name="${esc(x.p.name)}" data-lat="${x.p.lat}" data-lon="${x.p.lon}">
+        ${modeIco(x.list[0].mode)}<b>${esc(x.p.name)}</b><small>${fmtDist(x.d)}</small></button>${depRows(x.g, rows)}</div>`).join('');
 }
 function collectAlerts(stopTimes) {
   const seen = new Map();
@@ -872,8 +1053,7 @@ function alertCards(alerts) {
 async function stoptimes(params, n = 40) { return getJSON(`${API.motis}/v6/stoptimes?${params}&n=${n}&language=${S.lang === 'fr' ? 'fr' : 'en'}`, 12000); }
 async function transitHub() {
   const head = `<div class="hero"><span class="big" style="--c:linear-gradient(135deg,#0fbf86,#0a8f6a)">${ico('transit')}</span><span><h2 style="margin:0">${t('tabTransit')}</h2><span class="sub">${t('live')} · Île-de-France & France</span></span></div>
-    <div class="btns"><button class="btn" style="flex:1" data-act="stopSearch">${ico('search')}${t('searchStop')}</button><button class="btn pri" data-act="planTransit">${ico('dir')}${t('planTrip')}</button></div>
-    <div class="btns" style="margin-top:0"><button class="btn full" data-act="tickets">${ico('ticket')}${t('buyTicket')}</button></div>`;
+    <div class="btns"><button class="btn" style="flex:1" data-act="stopSearch">${ico('search')}${t('searchStop')}</button><button class="btn pri" data-act="planTransit">${ico('dir')}${t('planTrip')}</button></div>`;
   if (!S.online) { openSheet(head + `<p class="note">${t('transitOff')}</p>`, 'transit'); return; }
   const keep = sheetView === 'transit' ? body.scrollTop : 0;
   if (sheetView !== 'transit') openSheet(head + `<p class="note">…</p>`, 'transit');
@@ -894,14 +1074,10 @@ async function transitHub() {
   else if (!near) html += `<p class="note">${t('transitErr')}</p>`;
   else {
     all = all.concat(near.stopTimes);
-    const byStop = new Map();
-    for (const st of near.stopTimes) { const k = st.place.name; if (!byStop.has(k)) byStop.set(k, { p: st.place, list: [] }); byStop.get(k).list.push(st); }
-    const stops = [...byStop.values()].map(x => ({ ...x, d: hav(c, [x.p.lon, x.p.lat]) })).sort((a, b) => a.d - b.d).slice(0, 8);
-    html += stops.length ? stops.map(x => `<div class="stopcard"><button class="hd" data-act="board" data-id="${esc(x.p.stopId || '')}" data-name="${esc(x.p.name)}" data-lat="${x.p.lat}" data-lon="${x.p.lon}">
-        ${modeIco(x.list[0].mode)}<b>${esc(x.p.name)}</b><small>${fmtDist(x.d)}</small></button>${depRows(groupDeps(x.list), 4)}</div>`).join('') : `<p class="note">${t('noDeps')}</p>`;
+    html += stopCards(near.stopTimes, c, Date.now()) || `<p class="note">${t('noDeps')}</p>`;
   }
   hubAlerts = collectAlerts(all);
-  html += `<h3>${t('trafficInfo')}</h3>${alertCards(hubAlerts)}<p class="sub" style="margin-top:12px">${t('about')}</p>`;
+  html += `<h3>${t('trafficInfo')}</h3>${alertCards(hubAlerts)}<div class="btns"><button class="btn full" data-act="tickets">${ico('ticket')}${t('ticketsOpt')}</button></div><p class="sub" style="margin-top:12px">${t('about')}</p>`;
   body.innerHTML = html; body.scrollTop = keep;
   stopRefresh(); refreshT = setInterval(() => { if (sheetView === 'transit' && document.visibilityState === 'visible') transitHub(); }, 30000);
 }
@@ -1641,6 +1817,10 @@ const ACT = {
   parkHere: () => S.place && parkingSheet([S.place.lon, S.place.lat]),
   parkGo: el => { const r = parkRows[+el.dataset.i]; if (r) parkPlace(r); },
   dirTo: () => S.place && openDirections(S.place),
+  fromHere: () => { const p = S.place; if (!p) return; clearRoute(); resetWhen(); S.from = p; openSearch('to'); renderDirections(); },
+  tapStart: () => { S.pickFrom = true; toast(t('tapHint'), 5000); },
+  useGps: () => { toast(t('locating')); startGPS(false); },
+  retryRoute: () => computeRoute(),
   savePlace: () => { savePlace(S.place); showPlace(S.place, false); },
   setHome: () => { savePlace(S.place, 'home'); toast(t('home') + ' ✓'); },
   setWork: () => { savePlace(S.place, 'work'); toast(t('work') + ' ✓'); },
@@ -1651,11 +1831,12 @@ const ACT = {
   editTo: () => openSearch('to'),
   swap: () => {
     const m = here(), from = S.from || (m && { name: t('myLoc'), addr: '', lat: m[1], lon: m[0], me: true });
-    if (!from || !S.to) return;
+    if (!from || !S.to) return; S.tzA = S.tzB = '';
     const to = S.to; S.to = from.me ? { name: t('myLoc'), addr: '', lat: from.lat, lon: from.lon } : from; S.from = to;
     renderDirections(); computeRoute();
   },
-  mode: el => { S.mode = el.dataset.m; S.routes = []; S.transit = []; S.tSel = -1; redrawRoutes(); drawTransit(); renderDirections(); computeRoute(); },
+  mode: el => { dirMsg = ''; S.mode = el.dataset.m; S.routes = []; S.transit = []; S.tSel = -1; redrawRoutes(); drawTransit(); renderDirections(); computeRoute(); },
+  when: el => { if (el.dataset.k !== S.when) setWhen(el.dataset.k); },
   selRoute: el => selRoute(+el.dataset.i),
   selTransit: el => { S.tSel = +el.dataset.i; drawTransit(); renderDirections(); fitTo(S.transit[S.tSel].coords); },
   startNav: () => startNav(!!S.from),
@@ -1668,7 +1849,7 @@ const ACT = {
   navOverview: () => { if (!S.nav) return; S.nav.free = true; $('recenter').hidden = false; map.setPadding({ top: 0, bottom: 0, left: 0, right: 0 }); fitTo(S.nav.R.c); },
   recenter: () => { if (S.nav) { S.nav.free = false; $('recenter').hidden = true; navUpdate(); } },
   stopSearch: () => openSearch('stop'),
-  planTransit: () => { S.mode = 'transit'; S.from = null; openSearch('to'); renderDirections(); },
+  planTransit: () => { resetWhen(); S.mode = 'transit'; S.from = null; openSearch('to'); renderDirections(); },
   board: el => openBoard({ id: el.dataset.id, name: el.dataset.name, lat: +el.dataset.lat, lon: +el.dataset.lon }),
   boardGo: () => boardStop && openDirections({ name: boardStop.name, addr: '', lat: boardStop.lat, lon: boardStop.lon }, S.pos && hav(here(), [boardStop.lon, boardStop.lat]) < 2500 ? 'walk' : 'transit'),
   boardRefresh: () => boardStop && openBoard(boardStop),

@@ -301,3 +301,16 @@ body.navigating #wxBox{top:auto;bottom:calc(var(--sb) + 170px);padding:5px 10px 
 body.navigating #wxBox .wl{display:none}
 .placewx{display:block;border:0;background:var(--bg2);color:inherit;font:inherit;font-size:14.5px;border-radius:14px;padding:7px 12px;margin:4px 0 6px;text-align:start;width:100%}
 .placewx:empty{display:none}
+/* trip date & time, live status */
+.when button{flex:1}
+.whenrow{display:grid;grid-template-columns:3fr 2fr;gap:8px;margin:6px 0 10px}
+.whenrow .dt{width:100%;min-height:46px;color:var(--ink)}
+.next{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.next b{font-size:16px}
+.tag.late{background:rgba(255,93,115,.16);color:#c8243c}
+:root[data-theme=night] .tag.late{color:#ff9aa9}
+.tag.lv::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mint);margin-inline-end:5px;vertical-align:1px;animation:pulse 1.6s infinite}
+.mins i{font-style:normal;font-size:12px;color:var(--coral);margin-inline-start:3px}
+.tks{margin-top:14px;border-top:1px solid var(--line,#dfe5ee);padding-top:6px}
+.tks summary{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--mute);font-size:14px;cursor:pointer}
+.tks summary svg{width:18px;height:18px}
